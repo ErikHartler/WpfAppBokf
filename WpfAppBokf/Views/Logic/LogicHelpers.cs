@@ -52,7 +52,7 @@ public static class Prompt
 
     public static DateTime? Date(string title, string label, DateTime? initial = null)
     {
-        var text = Show(title, label, (initial ?? DateTime.Today).ToString("yyyy-MM-dd"));
+        string? text = Show(title, label, (initial ?? DateTime.Today).ToString("yyyy-MM-dd"));
         if (string.IsNullOrWhiteSpace(text))
             return null;
         if (DateTime.TryParse(text, CultureInfo.GetCultureInfo("sv-SE"), DateTimeStyles.None, out var d) ||
@@ -64,11 +64,11 @@ public static class Prompt
 
     public static double? Amount(string title, string label, double initial)
     {
-        var text = Show(title, label, initial.ToString("0.00", CultureInfo.GetCultureInfo("sv-SE")));
+        string? text = Show(title, label, initial.ToString("0.00", CultureInfo.GetCultureInfo("sv-SE")));
         if (string.IsNullOrWhiteSpace(text))
             return null;
-        var s = text.Trim().Replace(" ", "");
-        if (double.TryParse(s, NumberStyles.Any, CultureInfo.GetCultureInfo("sv-SE"), out var d) ||
+        string s = text.Trim().Replace(" ", "");
+        if (double.TryParse(s, NumberStyles.Any, CultureInfo.GetCultureInfo("sv-SE"), out double d) ||
             double.TryParse(s, NumberStyles.Any, CultureInfo.InvariantCulture, out d))
             return d;
         MessageBox.Show($"Ogiltigt belopp: {text}", "Administration", MessageBoxButton.OK, MessageBoxImage.Warning);
@@ -85,7 +85,7 @@ public static class Verifikat
         db.BeginTransaction();
         try
         {
-            var ver = Db.NextNumber("Verifikation", "Verifikation");
+            long ver = Db.NextNumber("Verifikation", "Verifikation");
             db.Execute(
                 "INSERT INTO Verifikation (Verifikation,Beskrivning,Transaktionsdatum,Bokforingsdatum,Kundnummer,Fakturanr) " +
                 "VALUES (@v,'Fakturering',@td,@bd,@kn,@fn)",
@@ -101,7 +101,7 @@ public static class Verifikat
             rows.Add((Db.Setups.KontoUtgMoms, 0, moms));
             rows.Add((Db.Setups.KontoFordranKund, total, 0));
 
-            var number = 0;
+            int number = 0;
             double debit = 0, credit = 0;
             foreach (var row in rows)
             {
@@ -139,21 +139,21 @@ public static class Verifikat
         db.BeginTransaction();
         try
         {
-            var ver = Db.NextNumber("Verifikation", "Verifikation");
-            var beskrivning = Convert.ToString(template.Rows[0]["Anvands"], CultureInfo.InvariantCulture) ?? mall;
+            long ver = Db.NextNumber("Verifikation", "Verifikation");
+            string beskrivning = Convert.ToString(template.Rows[0]["Anvands"], CultureInfo.InvariantCulture) ?? mall;
             db.Execute(
                 "INSERT INTO Verifikation (Verifikation,Beskrivning,Transaktionsdatum,Bokforingsdatum) " +
                 "VALUES (@v,@b,@td,@bd)",
                 ver, beskrivning, date.ToString("yyyy-MM-dd"), DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
 
-            var number = 0;
+            int number = 0;
             double debit = 0, credit = 0;
             foreach (DataRow line in lines.Rows)
             {
                 number++;
-                var d = Math.Round(amount * ToDouble(line["DebetProc"])) / 100.0;
-                var k = Math.Round(amount * ToDouble(line["KreditProc"])) / 100.0;
-                var konto = Convert.ToString(line["Konto"], CultureInfo.InvariantCulture) ?? "";
+                double d = Math.Round(amount * ToDouble(line["DebetProc"])) / 100.0;
+                double k = Math.Round(amount * ToDouble(line["KreditProc"])) / 100.0;
+                string konto = Convert.ToString(line["Konto"], CultureInfo.InvariantCulture) ?? "";
                 db.Execute(
                     "INSERT INTO Transaktion (Verifikation,Radnummer,DebetKr,KreditKr,Konto) VALUES (@v,@r,@d,@k,@a)",
                     ver, number, d, k, konto);
@@ -208,7 +208,7 @@ public static class LogicQuery
     {
         if (row == null || !row.Table.Columns.Contains(column))
             return 0;
-        var value = row[column];
+        object? value = row[column];
         return value is null or DBNull ? 0 : Convert.ToInt64(value, CultureInfo.InvariantCulture);
     }
 
@@ -216,7 +216,7 @@ public static class LogicQuery
     {
         if (row == null || !row.Table.Columns.Contains(column))
             return 0;
-        var value = row[column];
+        object? value = row[column];
         return value is null or DBNull ? 0 : Convert.ToDouble(value, CultureInfo.InvariantCulture);
     }
 

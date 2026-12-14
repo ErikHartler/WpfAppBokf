@@ -8,6 +8,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Shapes;
 using WpfAppBokf.Controls;
+using WpfAppBokf.Controls.Converters;
 using WpfAppBokf.Data;
 
 namespace WpfAppBokf.Views;
@@ -23,7 +24,7 @@ public sealed class AccessForm : FormViewBase
     private readonly Dictionary<string, SubFormHost> _subforms = new(StringComparer.Ordinal);
     private readonly StackPanel _panel = new() { Orientation = Orientation.Vertical };
     private DataTable? _sourceTable;
-    private DataGrid? _grid;
+    private readonly DataGrid? _grid;
     private double _gridHeight;
     private bool _loaded;
     private string? _tableName;
@@ -88,7 +89,7 @@ public sealed class AccessForm : FormViewBase
     {
         get
         {
-            var h = (_model.Header.Count > 0 ? _model.HeaderPx : 0)
+            double h = (_model.Header.Count > 0 ? _model.HeaderPx : 0)
                     + (_model.Footer.Count > 0 ? _model.FooterPx : 0);
             h += _model.IsContinuous ? _gridHeight : Math.Max(_model.DetailPx, 1);
             return h;
@@ -131,7 +132,7 @@ public sealed class AccessForm : FormViewBase
                 continue;
             if (row[i] is not (null or DBNull))
                 continue;
-            var value = ParseDefault(c.DefaultValue, column);
+            object? value = ParseDefault(c.DefaultValue, column);
             if (value != null)
                 row[i] = value;
             i++;
@@ -181,7 +182,7 @@ public sealed class AccessForm : FormViewBase
         Width = width;
         if (_grid != null)
         {
-            var used = (_model.Header.Count > 0 ? _model.HeaderPx : 0)
+            double used = (_model.Header.Count > 0 ? _model.HeaderPx : 0)
                        + (_model.Footer.Count > 0 ? _model.FooterPx : 0);
             _grid.Height = Math.Max(80, height - used - 2);
             _gridHeight = _grid.Height;
@@ -197,7 +198,7 @@ public sealed class AccessForm : FormViewBase
             return;
         try
         {
-            var source = _model.RecordSource.Trim();
+            string source = _model.RecordSource.Trim();
             if (IsObject(source))
                 _tableName = source;
             else
@@ -216,7 +217,7 @@ public sealed class AccessForm : FormViewBase
 
     private static bool IsObject(string name)
     {
-        var type = Db.Connection.Scalar(
+        object? type = Db.Connection.Scalar(
             "SELECT type FROM sqlite_master WHERE name=@n COLLATE NOCASE LIMIT 1", name);
         return type is string;
     }
@@ -226,7 +227,7 @@ public sealed class AccessForm : FormViewBase
     {
         if (_sourceTable == null || string.IsNullOrWhiteSpace(name))
             return null;
-        var wanted = Normalize(name);
+        string wanted = Normalize(name);
         foreach (DataColumn c in _sourceTable.Columns)
         {
             if (Normalize(c.ColumnName) == wanted)
@@ -529,7 +530,7 @@ public sealed class AccessForm : FormViewBase
     {
         if (c.Format.Contains("Date", StringComparison.OrdinalIgnoreCase))
             return true;
-        var n = Normalize(c.ControlSource);
+        string n = Normalize(c.ControlSource);
         return n.Contains("datum") || n.Contains("date");
     }
 
@@ -674,7 +675,7 @@ public sealed class AccessForm : FormViewBase
             .Where(h => h.Type == "Label" && !string.IsNullOrWhiteSpace(h.Caption))
             .OrderBy(h => Math.Abs(h.Left - field.Left))
             .FirstOrDefault(h => Math.Abs(h.Left - field.Left) <= 600);
-        var text = caption?.Caption;
+        string? text = caption?.Caption;
         if (string.IsNullOrWhiteSpace(text))
             return field.ControlSource;
         return text.Trim().Replace(" Label", "", StringComparison.OrdinalIgnoreCase);
@@ -703,7 +704,7 @@ public sealed class AccessForm : FormViewBase
 
     public FrameworkElement? FindControl(string name)
     {
-        var wanted = Normalize(name);
+        string wanted = Normalize(name);
         foreach (var pair in _controls)
             if (Normalize(pair.Key) == wanted)
                 return pair.Value;
@@ -736,7 +737,7 @@ public sealed class AccessForm : FormViewBase
 
     public long ControlLong(string name)
     {
-        var value = ControlValue(name);
+        object? value = ControlValue(name);
         return value is null or DBNull ? 0 : Convert.ToInt64(value, CultureInfo.InvariantCulture);
     }
 
@@ -761,10 +762,10 @@ public sealed class AccessForm : FormViewBase
                 }
                 else if (combo.ItemsSource is IEnumerable items)
                 {
-                    var wanted = Convert.ToString(value, CultureInfo.InvariantCulture);
-                    foreach (var item in items)
+                    string? wanted = Convert.ToString(value, CultureInfo.InvariantCulture);
+                    foreach (object? item in items)
                     {
-                        var actual = item is DataRowView rv && combo.SelectedValuePath is { Length: > 0 } path && rv.DataView.Table.Columns.Contains(path)
+                        string? actual = item is DataRowView rv && combo.SelectedValuePath is { Length: > 0 } path && rv.DataView!.Table!.Columns.Contains(path)
                             ? Convert.ToString(rv[path], CultureInfo.InvariantCulture)
                             : Convert.ToString(item, CultureInfo.InvariantCulture);
                         if (string.Equals(actual, wanted, StringComparison.OrdinalIgnoreCase))
@@ -798,7 +799,7 @@ public sealed class AccessForm : FormViewBase
 
     public AccessForm? SubForm(string name)
     {
-        var wanted = Normalize(name);
+        string wanted = Normalize(name);
         foreach (var pair in _subforms)
             if (Normalize(pair.Key) == wanted)
                 return pair.Value.Form;

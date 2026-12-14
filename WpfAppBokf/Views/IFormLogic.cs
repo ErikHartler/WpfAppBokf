@@ -58,7 +58,7 @@ public abstract class FormLogicBase : IFormLogic
     {
         if (row == null)
             return null;
-        var name = Controls.FormViewBase.Normalize(column);
+        string name = Controls.FormViewBase.Normalize(column);
         foreach (DataColumn c in row.DataView.Table.Columns)
         {
             if (Controls.FormViewBase.Normalize(c.ColumnName) == name)

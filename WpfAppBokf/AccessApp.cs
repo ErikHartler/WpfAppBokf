@@ -54,8 +54,8 @@ public static class AccessApp
     /// <summary>Access' Forms!form!field lookup used by lookup queries.</summary>
     public static object? ResolveField(string formName, string fieldName)
     {
-        var wanted = FormViewBase.Normalize(formName);
-        for (var i = Windows.Count - 1; i >= 0; i--)
+        string wanted = FormViewBase.Normalize(formName);
+        for (int i = Windows.Count - 1; i >= 0; i--)
         {
             var window = Windows[i];
             if (FormViewBase.Normalize(window.Form.Model.Name) != wanted)
@@ -67,8 +67,8 @@ public static class AccessApp
 
     public static void OpenReport(string name, string? where = null)
     {
-        var title = Db.Lookup("Benamning", "Rapport", "lower(Rapport)=lower(@n)", name) as string ?? name;
-        var filter = string.IsNullOrWhiteSpace(where) ? "" : $"\nFilter: {where}";
+        string title = Db.Lookup("Benamning", "Rapport", "lower(Rapport)=lower(@n)", name) as string ?? name;
+        string filter = string.IsNullOrWhiteSpace(where) ? "" : $"\nFilter: {where}";
         MessageBox.Show(
             $"Rapporten \"{title}\" ({name}) är ännu inte konverterad.{filter}\n\n" +
             "Formulären är konverterade i första hand; rapporterna kan läggas till senare.",
@@ -129,14 +129,14 @@ public static class AccessApp
 
     private static bool IsObject(string name)
     {
-        var type = Db.Connection.Scalar(
+        object? type = Db.Connection.Scalar(
             "SELECT type FROM sqlite_master WHERE name=@n COLLATE NOCASE LIMIT 1", name);
         return type is string;
     }
 
     public static FormWindow? FindWindow(string formName)
     {
-        var wanted = FormViewBase.Normalize(formName);
+        string wanted = FormViewBase.Normalize(formName);
         return Windows.FirstOrDefault(w => FormViewBase.Normalize(w.Form.Model.Name) == wanted);
     }
 }

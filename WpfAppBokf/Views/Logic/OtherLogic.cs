@@ -32,15 +32,15 @@ public sealed class FakturaUtskriftLogic : FormLogicBase
     {
         var conditions = new List<string>();
 
-        var number = form.ControlText("SökFakturanr").Trim();
-        if (long.TryParse(number, out var n) && n > 0)
+        string number = form.ControlText("SökFakturanr").Trim();
+        if (long.TryParse(number, out long n) && n > 0)
             conditions.Add($"Fakturanummer={n.ToString(CultureInfo.InvariantCulture)}");
 
-        var kund = form.ControlText("cmbKundnamn").Trim();
+        string kund = form.ControlText("cmbKundnamn").Trim();
         if (kund.Length > 0)
             conditions.Add("Kundnamn=" + Sql.Literal(kund));
 
-        var date = form.ControlText("SökUtskriftsdatum").Trim();
+        string date = form.ControlText("SökUtskriftsdatum").Trim();
         if (DateTime.TryParse(date, CultureInfo.GetCultureInfo("sv-SE"), DateTimeStyles.None, out var d))
             conditions.Add("substr(Utskriftsdatum,1,10)='" + d.ToString("yyyy-MM-dd") + "'");
 
@@ -78,7 +78,7 @@ public sealed class FakturaUtskriftLogic : FormLogicBase
 
     internal static int SortRank(string value)
     {
-        var text = FormViewBase.Normalize(value);
+        string text = FormViewBase.Normalize(value);
         if (text.Contains("forsta")) return 1;
         if (text.Contains("andra")) return 2;
         if (text.Contains("tredje")) return 3;
@@ -88,11 +88,11 @@ public sealed class FakturaUtskriftLogic : FormLogicBase
 
     private static void Approve(AccessForm form)
     {
-        var godkann = Convert.ToInt64(form.Field("Godkann") ?? 0L, CultureInfo.InvariantCulture) != 0;
+        bool godkann = Convert.ToInt64(form.Field("Godkann") ?? 0L, CultureInfo.InvariantCulture) != 0;
         if (!godkann || !string.IsNullOrWhiteSpace(form.Text("Utskriftsdatum")))
             return;
 
-        var number = form.Long("Fakturanummer");
+        long number = form.Long("Fakturanummer");
         if (number <= 0)
             return;
 
@@ -135,8 +135,8 @@ public sealed class MenyvalPersLogic : FormLogicBase
 
     private static void Execute(AccessForm form)
     {
-        var report = form.Text("report");
-        var target = form.Text("form");
+        string report = form.Text("report");
+        string target = form.Text("form");
         if (!string.IsNullOrWhiteSpace(target))
             AccessApp.OpenForm(target);
         else if (!string.IsNullOrWhiteSpace(report))
@@ -146,10 +146,10 @@ public sealed class MenyvalPersLogic : FormLogicBase
     private static void Search(AccessForm form)
     {
         var conditions = new List<string>();
-        var menyval = form.ControlText("cmbMenyval").Trim();
+        string menyval = form.ControlText("cmbMenyval").Trim();
         if (menyval.Length > 0)
             conditions.Add("Menyval=" + Sql.Literal(menyval));
-        var meny = form.ControlText("cmbMeny").Trim();
+        string meny = form.ControlText("cmbMeny").Trim();
         if (meny.Length > 0)
             conditions.Add("Meny=" + Sql.Literal(meny));
 
@@ -211,8 +211,8 @@ public sealed class ValjKontoLogic : FormLogicBase
 
     private static void Search(AccessForm form)
     {
-        var text = form.ControlText("Text_konto_search").Trim();
-        var sql = "SELECT Konto, Benamning FROM Konto";
+        string text = form.ControlText("Text_konto_search").Trim();
+        string sql = "SELECT Konto, Benamning FROM Konto";
         if (text.Length > 0)
             sql += " WHERE Benamning LIKE " + Sql.Literal("%" + text + "%") + " OR Konto LIKE " + Sql.Literal(text + "%");
         sql += " ORDER BY Konto";
@@ -223,7 +223,7 @@ public sealed class ValjKontoLogic : FormLogicBase
     {
         if (form.SelectedRow("List_konto") is not { } row || !row.DataView.Table.Columns.Contains("Konto"))
             return;
-        var konto = Convert.ToString(row["Konto"], CultureInfo.InvariantCulture) ?? "";
+        string konto = Convert.ToString(row["Konto"], CultureInfo.InvariantCulture) ?? "";
         if (konto.Length == 0)
             return;
 
@@ -243,7 +243,7 @@ public sealed class ValjRapportLogic : FormLogicBase
 {
     public override void Click(AccessForm form, ControlModel control)
     {
-        var name = FormViewBase.Normalize(control.Name);
+        string name = FormViewBase.Normalize(control.Name);
         if (name is "cmdprint" or "listrapport")
             Print(form);
     }
@@ -256,7 +256,7 @@ public sealed class ValjRapportLogic : FormLogicBase
 
     private static void Print(AccessForm form)
     {
-        var rapport = form.SelectedRow("ListRapport") is { } row && row.DataView.Table.Columns.Contains("Rapport")
+        string rapport = form.SelectedRow("ListRapport") is { } row && row.DataView.Table.Columns.Contains("Rapport")
             ? Convert.ToString(row["Rapport"], CultureInfo.InvariantCulture) ?? ""
             : "";
         AccessApp.OpenReport("rpt_RapportRad", rapport);
@@ -267,7 +267,7 @@ public sealed class MomsrapportLogic : FormLogicBase
 {
     public override void Click(AccessForm form, ControlModel control)
     {
-        var name = FormViewBase.Normalize(control.Name);
+        string name = FormViewBase.Normalize(control.Name);
         if (name is "cmdprint" or "listmoms")
             AccessApp.OpenReport("rpt_momsdeklaration");
     }
@@ -285,7 +285,7 @@ public sealed class InstallningarLogic : FormLogicBase
     public override void Loaded(AccessForm form)
     {
         if (form.Cursor != null)
-            form.Cursor.Saved += (_, _) =>
+            form.Cursor.Saved += static (_, _) =>
             {
                 Db.RefreshSetups();
                 if (Application.Current?.MainWindow is { } window)
@@ -301,8 +301,8 @@ public sealed class HuvudBokLogic : FormLogicBase
     {
         if (FormViewBase.Normalize(control.Name) != "cmddetalj")
             return;
-        var text = form.Text("Konto");
-        var konto = text.Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? "";
+        string text = form.Text("Konto");
+        string konto = text.Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? "";
         if (konto.Length == 0)
             return;
         try
@@ -368,8 +368,8 @@ public sealed class ArsredovisningLogic : FormLogicBase
                 RunQuery("q_HuvudBokÖversiktPerSkattekonto");
                 break;
             case "cmddebetminuskredit":
-                var any = false;
-                foreach (var name in new[]
+                bool any = false;
+                foreach (string? name in new[]
                          {
                              "q_debet_minus_kredit", "q_ver_olika_deb_kredit", "q_ver_trans_deb_kred_difference",
                              "q_konto_debetochkredit", "q_transaktion_debetochkredit"

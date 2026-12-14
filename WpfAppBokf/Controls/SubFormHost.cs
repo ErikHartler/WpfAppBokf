@@ -26,7 +26,7 @@ public sealed class SubFormHost : Border
         Height = model.HeightPx;
         ClipToBounds = true;
 
-        var source = model.SourceObject;
+        string source = model.SourceObject;
         if (source.StartsWith("Form.", StringComparison.OrdinalIgnoreCase))
             source = source[5..];
 
@@ -56,14 +56,14 @@ public sealed class SubFormHost : Border
             return;
         try
         {
-            var masters = _master.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-            var children = _child.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+            string[] masters = _master.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+            string[] children = _child.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
             var row = DataContext as DataRowView;
             var conditions = new List<string>();
-            for (var i = 0; i < Math.Min(masters.Length, children.Length); i++)
+            for (int i = 0; i < Math.Min(masters.Length, children.Length); i++)
             {
-                var childField = Form.ResolveField(children[i]) ?? children[i];
-                var value = row == null ? null : ValueOf(row, masters[i]);
+                string childField = Form.ResolveField(children[i]) ?? children[i];
+                object? value = row == null ? null : ValueOf(row, masters[i]);
                 conditions.Add(value is null
                     ? $"{Quote(childField)} IS NULL"
                     : $"{Quote(childField)}={Sql.Literal(value)}");
@@ -78,7 +78,7 @@ public sealed class SubFormHost : Border
 
     private static object? ValueOf(DataRowView row, string name)
     {
-        var wanted = FormViewBase.Normalize(name);
+        string wanted = FormViewBase.Normalize(name);
         foreach (DataColumn c in row.DataView.Table.Columns)
         {
             if (FormViewBase.Normalize(c.ColumnName) == wanted)

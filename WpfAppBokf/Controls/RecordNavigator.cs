@@ -85,7 +85,7 @@ public sealed class RecordNavigator : Border
         }
 
         _position.Text = cursor.Count == 0 ? "Inga poster" : $"Post {cursor.Position} av {cursor.Count}";
-        var editable = !cursor.IsReadOnly;
+        bool editable = !cursor.IsReadOnly;
         _new.IsEnabled = editable;
         _save.IsEnabled = editable && cursor.HasChanges;
         _delete.IsEnabled = editable && cursor.Count > 0;

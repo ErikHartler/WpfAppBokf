@@ -34,8 +34,8 @@ public sealed class FakturaLogic : FormLogicBase
 
         form.RefreshCombo("Projekt");
 
-        var number = form.Long("Fakturanummer");
-        var booked = number > 0 && Db.Count("Verifikation", "Fakturanr=@p0", number) > 0;
+        long number = form.Long("Fakturanummer");
+        bool booked = number > 0 && Db.Count("Verifikation", "Fakturanr=@p0", number) > 0;
         form.SetCaptionOf("EtikettBokf", booked ? "Bokförd" : "Ej bokförd");
 
         UpdateTotals(form);
@@ -64,7 +64,7 @@ public sealed class FakturaLogic : FormLogicBase
     {
         if (FormViewBase.Normalize(control.Name) != "projekt")
             return;
-        var projekt = form.Text("Projekt");
+        string projekt = form.Text("Projekt");
         if (string.IsNullOrWhiteSpace(projekt))
             return;
         var row = LogicQuery.Row(
@@ -73,17 +73,17 @@ public sealed class FakturaLogic : FormLogicBase
         if (row == null)
             return;
 
-        var referens = LogicQuery.Text(row, "VarReferens");
+        string referens = LogicQuery.Text(row, "VarReferens");
         if (referens.Length > 0)
         {
             var personal = LogicQuery.Row(
                 "SELECT Fornamn, Efternamn FROM Personal WHERE Signatur=@s LIMIT 1", referens);
-            var name = (LogicQuery.Text(personal, "Fornamn") + " " + LogicQuery.Text(personal, "Efternamn")).Trim();
+            string name = (LogicQuery.Text(personal, "Fornamn") + " " + LogicQuery.Text(personal, "Efternamn")).Trim();
             if (name.Length > 0)
                 form.SetText("VarReferens", name);
         }
 
-        var erReferens = LogicQuery.Long(row, "ErReferens");
+        long erReferens = LogicQuery.Long(row, "ErReferens");
         if (erReferens > 0)
         {
             var kontakt = LogicQuery.Row(
@@ -107,7 +107,7 @@ public sealed class FakturaLogic : FormLogicBase
                 AccessApp.OpenForm("frm_Projekt", "Kundnr=" + form.Long("Kundnummer").ToString(CultureInfo.InvariantCulture));
                 break;
             case "cmdradantal":
-                var count = Db.Count("Fakturarad", "Fakturanummer=@p0", form.Long("Fakturanummer"));
+                long count = Db.Count("Fakturarad", "Fakturanummer=@p0", form.Long("Fakturanummer"));
                 FormViewBase.Info($"Fakturan {form.Long("Fakturanummer")} har {count} fakturarader.");
                 break;
             case "cmdprint":
@@ -128,7 +128,7 @@ public sealed class FakturaLogic : FormLogicBase
             return;
 
         var date = form.Date("Fakturadatum") ?? DateTime.Today;
-        var days = LogicQuery.Long(row, "Forfallodagar");
+        long days = LogicQuery.Long(row, "Forfallodagar");
 
         form.SetField("Kundnummer", LogicQuery.Long(row, "Kundnummer"));
         form.SetText("Kundnamn", LogicQuery.Text(row, "Kundnamn"));
@@ -142,7 +142,7 @@ public sealed class FakturaLogic : FormLogicBase
 
     private static void Approve(AccessForm form)
     {
-        var number = form.Long("Fakturanummer");
+        long number = form.Long("Fakturanummer");
         if (number == 0)
         {
             FormViewBase.Warn("Spara fakturan innan den godkänns.");
@@ -160,8 +160,8 @@ public sealed class FakturaLogic : FormLogicBase
 
         form.Commit();
         UpdateTotals(form);
-        var total = form.Double("BeloppInklMomsKr");
-        var moms = form.Double("MomsKr");
+        double total = form.Double("BeloppInklMomsKr");
+        double moms = form.Double("MomsKr");
         var date = form.Date("Fakturadatum") ?? DateTime.Today;
         form.SetField("Utskriftsdatum", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
 
@@ -174,11 +174,11 @@ public sealed class FakturaLogic : FormLogicBase
     {
         if (form.Cursor is not { IsReadOnly: false })
             return;
-        var number = form.Long("Fakturanummer");
+        long number = form.Long("Fakturanummer");
         if (number <= 0)
             return;
-        var sum = Db.Sum("Fakturarad", "SummaKr", "Fakturanummer=@p0", number);
-        var moms = sum * form.Double("Momssats") / 100.0;
+        double sum = Db.Sum("Fakturarad", "SummaKr", "Fakturanummer=@p0", number);
+        double moms = sum * form.Double("Momssats") / 100.0;
         SetAmount(form, "BeloppExklMoms", Verifikat.Round(sum));
         SetAmount(form, "MomsKr", Verifikat.Round(moms));
         SetAmount(form, "BeloppInklMomsKr", Verifikat.Round(sum + moms));
@@ -188,41 +188,5 @@ public sealed class FakturaLogic : FormLogicBase
     {
         if (Math.Abs(form.Double(field) - value) > 0.004)
             form.SetField(field, value);
-    }
-}
-
-/// <summary>Ported behaviour of frm_sub_Fakturarader.</summary>
-public sealed class FakturaRadLogic : FormLogicBase
-{
-    public override bool BeforeSave(AccessForm form, SavingEventArgs e)
-    {
-        var faktura = form.Long("Fakturanummer");
-        if (faktura == 0)
-        {
-            faktura = Convert.ToInt64(AccessApp.ResolveField("frm_Faktura", "Fakturanummer") ?? 0L, CultureInfo.InvariantCulture);
-            if (faktura == 0)
-            {
-                FormViewBase.Warn("Välj en faktura innan fakturarader registreras.");
-                e.Cancel = true;
-                return false;
-            }
-            form.SetField("Fakturanummer", faktura);
-        }
-
-        if (form.Long("Radnummer") == 0)
-            form.SetField("Radnummer", Db.NextNumber("Fakturarad", "Radnummer", "Fakturanummer=@p0", faktura));
-
-        var antal = form.Double("Antal");
-        var pris = form.Double("Enhetspris");
-        if (antal != 0 || pris != 0)
-            form.SetField("SummaKr", Verifikat.Round(antal * pris));
-        return true;
-    }
-
-    public override void AfterUpdate(AccessForm form, ControlModel control)
-    {
-        var name = FormViewBase.Normalize(control.Name);
-        if (name is "antal" or "enhetspris")
-            form.SetField("SummaKr", Verifikat.Round(form.Double("Antal") * form.Double("Enhetspris")));
     }
 }

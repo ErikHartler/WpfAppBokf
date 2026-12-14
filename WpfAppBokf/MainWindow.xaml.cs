@@ -77,10 +77,10 @@ public partial class MainWindow : Window
                 _user);
 
             foreach (var group in items.Rows.Cast<DataRow>()
-                         .GroupBy(r => Convert.ToString(r["Meny"], CultureInfo.InvariantCulture) ?? ""))
+                         .GroupBy(static r => Convert.ToString(r["Meny"], CultureInfo.InvariantCulture) ?? ""))
             {
                 var first = group.First();
-                var header = Convert.ToString(first["MenyBeskrivning"], CultureInfo.InvariantCulture);
+                string? header = Convert.ToString(first["MenyBeskrivning"], CultureInfo.InvariantCulture);
                 if (string.IsNullOrWhiteSpace(header))
                     header = group.Key;
                 var menu = new MenuItem { Header = header };
@@ -103,13 +103,13 @@ public partial class MainWindow : Window
 
     private MenuItem BuildMenuItem(DataRow row)
     {
-        var text = Convert.ToString(row["Menyval"], CultureInfo.InvariantCulture) ?? "";
+        string text = Convert.ToString(row["Menyval"], CultureInfo.InvariantCulture) ?? "";
         var item = new MenuItem { Header = text };
-        var form = Convert.ToString(row["Form"], CultureInfo.InvariantCulture) ?? "";
-        var report = Convert.ToString(row["Report"], CultureInfo.InvariantCulture) ?? "";
-        var query = Convert.ToString(row["Query"], CultureInfo.InvariantCulture) ?? "";
-        var shell = Convert.ToString(row["ShellFunction"], CultureInfo.InvariantCulture) ?? "";
-        var number = Convert.ToInt64(row["Menyvalsnr"], CultureInfo.InvariantCulture);
+        string form = Convert.ToString(row["Form"], CultureInfo.InvariantCulture) ?? "";
+        string report = Convert.ToString(row["Report"], CultureInfo.InvariantCulture) ?? "";
+        string query = Convert.ToString(row["Query"], CultureInfo.InvariantCulture) ?? "";
+        string shell = Convert.ToString(row["ShellFunction"], CultureInfo.InvariantCulture) ?? "";
+        long number = Convert.ToInt64(row["Menyvalsnr"], CultureInfo.InvariantCulture);
 
         item.Click += (_, _) =>
         {
@@ -152,14 +152,14 @@ public partial class MainWindow : Window
     private static MenuItem BuildFormsMenu()
     {
         var menu = new MenuItem { Header = "Formulär" };
-        foreach (var name in FormStore.Names.OrderBy(n => n, StringComparer.CurrentCultureIgnoreCase))
+        foreach (string? name in FormStore.Names.OrderBy(n => n, StringComparer.CurrentCultureIgnoreCase))
         {
             var model = FormStore.Load(name);
-            var header = model == null || string.IsNullOrWhiteSpace(model.Caption)
+            string header = model == null || string.IsNullOrWhiteSpace(model.Caption)
                 ? name
                 : $"{model.Caption}  ({model.Name})";
             var item = new MenuItem { Header = header };
-            var form = model?.Name ?? name;
+            string form = model?.Name ?? name;
             item.Click += (_, _) => AccessApp.OpenForm(form);
             menu.Items.Add(item);
         }
@@ -175,7 +175,7 @@ public partial class MainWindow : Window
                 "SELECT name FROM sqlite_master WHERE type='view' AND name NOT LIKE 'v_Lookup%' ORDER BY name");
             foreach (DataRow row in table.Rows)
             {
-                var name = Convert.ToString(row["name"], CultureInfo.InvariantCulture) ?? "";
+                string name = Convert.ToString(row["name"], CultureInfo.InvariantCulture) ?? "";
                 var item = new MenuItem { Header = name };
                 item.Click += (_, _) => AccessApp.OpenQuery(name);
                 menu.Items.Add(item);
@@ -196,8 +196,8 @@ public partial class MainWindow : Window
             var table = Db.Connection.Query("SELECT Rapport, Benamning FROM Rapport ORDER BY Rapport");
             foreach (DataRow row in table.Rows)
             {
-                var name = Convert.ToString(row["Rapport"], CultureInfo.InvariantCulture) ?? "";
-                var caption = Convert.ToString(row["Benamning"], CultureInfo.InvariantCulture) ?? name;
+                string name = Convert.ToString(row["Rapport"], CultureInfo.InvariantCulture) ?? "";
+                string caption = Convert.ToString(row["Benamning"], CultureInfo.InvariantCulture) ?? name;
                 var item = new MenuItem { Header = caption };
                 item.Click += (_, _) => AccessApp.OpenReport(name);
                 menu.Items.Add(item);

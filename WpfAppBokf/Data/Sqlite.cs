@@ -33,11 +33,11 @@ public sealed class Sqlite : IDisposable
     public Sqlite(string path)
     {
         Path = path;
-        var bytes = Encoding.UTF8.GetBytes(path + "\0");
-        var rc = sqlite3_open_v2(bytes, out _db, OpenReadWrite | OpenCreate, IntPtr.Zero);
+        byte[] bytes = Encoding.UTF8.GetBytes(path + "\0");
+        int rc = sqlite3_open_v2(bytes, out _db, OpenReadWrite | OpenCreate, IntPtr.Zero);
         if (rc != SqliteOk)
         {
-            var msg = ErrorMessage();
+            string msg = ErrorMessage();
             sqlite3_close_v2(_db);
             _db = IntPtr.Zero;
             throw new SqliteException($"Kunde inte öppna databasen '{path}': {msg}");
@@ -49,7 +49,7 @@ public sealed class Sqlite : IDisposable
 
     public int Execute(string sql, params object?[] args)
     {
-        var stmt = Prepare(sql);
+        nint stmt = Prepare(sql);
         try
         {
             Bind(stmt, args);
@@ -70,11 +70,11 @@ public sealed class Sqlite : IDisposable
 
     public object? Scalar(string sql, params object?[] args)
     {
-        var stmt = Prepare(sql);
+        nint stmt = Prepare(sql);
         try
         {
             Bind(stmt, args);
-            var rc = sqlite3_step(stmt);
+            int rc = sqlite3_step(stmt);
             if (rc == SqliteRow)
                 return ReadValue(stmt, 0, typeof(object));
             if (rc == SqliteDone)
@@ -89,24 +89,24 @@ public sealed class Sqlite : IDisposable
 
     public DataTable Query(string sql, params object?[] args)
     {
-        var stmt = Prepare(sql);
+        nint stmt = Prepare(sql);
         try
         {
             Bind(stmt, args);
             var table = new DataTable();
-            var count = sqlite3_column_count(stmt);
+            int count = sqlite3_column_count(stmt);
             var types = new Type[count];
-            var names = new string[count];
+            string[] names = new string[count];
             var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            for (var i = 0; i < count; i++)
+            for (int i = 0; i < count; i++)
             {
-                var raw = Marshal.PtrToStringUTF8(sqlite3_column_name(stmt, i)) ?? $"Kolumn{i + 1}";
-                var name = raw;
-                var n = 2;
+                string raw = Marshal.PtrToStringUTF8(sqlite3_column_name(stmt, i)) ?? $"Kolumn{i + 1}";
+                string name = raw;
+                int n = 2;
                 while (!seen.Add(name))
                     name = $"{raw}_{n++}";
                 names[i] = name;
-                var decl = Marshal.PtrToStringUTF8(sqlite3_column_decltype(stmt, i));
+                string? decl = Marshal.PtrToStringUTF8(sqlite3_column_decltype(stmt, i));
                 types[i] = MapDeclType(decl);
                 table.Columns.Add(name, types[i]);
             }
@@ -115,9 +115,9 @@ public sealed class Sqlite : IDisposable
             while ((rc = sqlite3_step(stmt)) == SqliteRow)
             {
                 var row = table.NewRow();
-                for (var i = 0; i < count; i++)
+                for (int i = 0; i < count; i++)
                 {
-                    var v = ReadValue(stmt, i, types[i]);
+                    object? v = ReadValue(stmt, i, types[i]);
                     row[i] = v ?? DBNull.Value;
                 }
                 table.Rows.Add(row);
@@ -134,12 +134,12 @@ public sealed class Sqlite : IDisposable
 
     public List<string> Columns(string sql)
     {
-        var stmt = Prepare(sql);
+        nint stmt = Prepare(sql);
         try
         {
             var list = new List<string>();
-            var count = sqlite3_column_count(stmt);
-            for (var i = 0; i < count; i++)
+            int count = sqlite3_column_count(stmt);
+            for (int i = 0; i < count; i++)
                 list.Add(Marshal.PtrToStringUTF8(sqlite3_column_name(stmt, i)) ?? "");
             return list;
         }
@@ -160,7 +160,7 @@ public sealed class Sqlite : IDisposable
     {
         if (string.IsNullOrWhiteSpace(decl))
             return typeof(object);
-        var d = decl.ToUpperInvariant();
+        string d = decl.ToUpperInvariant();
         if (d.Contains("INT")) return typeof(long);
         if (d.Contains("CHAR") || d.Contains("CLOB") || d.Contains("TEXT")) return typeof(string);
         if (d.Contains("BLOB")) return typeof(byte[]);
@@ -171,13 +171,13 @@ public sealed class Sqlite : IDisposable
 
     private static object? ReadValue(IntPtr stmt, int index, Type target)
     {
-        var type = sqlite3_column_type(stmt, index);
+        int type = sqlite3_column_type(stmt, index);
         if (type == SqliteNull)
             return null;
         if (target == typeof(string) || target == typeof(object) && type == SqliteText)
         {
-            var ptr = sqlite3_column_text(stmt, index);
-            var len = sqlite3_column_bytes(stmt, index);
+            nint ptr = sqlite3_column_text(stmt, index);
+            int len = sqlite3_column_bytes(stmt, index);
             return ptr == IntPtr.Zero ? "" : Marshal.PtrToStringUTF8(ptr, len);
         }
         if (target == typeof(long))
@@ -191,9 +191,9 @@ public sealed class Sqlite : IDisposable
         }
         if (target == typeof(byte[]))
         {
-            var ptr = sqlite3_column_blob(stmt, index);
-            var len = sqlite3_column_bytes(stmt, index);
-            var bytes = new byte[len];
+            nint ptr = sqlite3_column_blob(stmt, index);
+            int len = sqlite3_column_bytes(stmt, index);
+            byte[] bytes = new byte[len];
             if (len > 0)
                 Marshal.Copy(ptr, bytes, 0, len);
             return bytes;
@@ -210,8 +210,8 @@ public sealed class Sqlite : IDisposable
 
     private static byte[] ReadBlob(IntPtr stmt, int index)
     {
-        var len = sqlite3_column_bytes(stmt, index);
-        var bytes = new byte[len];
+        int len = sqlite3_column_bytes(stmt, index);
+        byte[] bytes = new byte[len];
         if (len > 0)
             Marshal.Copy(sqlite3_column_blob(stmt, index), bytes, 0, len);
         return bytes;
@@ -221,8 +221,8 @@ public sealed class Sqlite : IDisposable
     {
         if (_db == IntPtr.Zero)
             throw new ObjectDisposedException(nameof(Sqlite));
-        var bytes = Encoding.UTF8.GetBytes(sql + "\0");
-        var rc = sqlite3_prepare_v2(_db, bytes, -1, out var stmt, IntPtr.Zero);
+        byte[] bytes = Encoding.UTF8.GetBytes(sql + "\0");
+        int rc = sqlite3_prepare_v2(_db, bytes, -1, out nint stmt, IntPtr.Zero);
         if (rc != SqliteOk)
             throw Error(sql);
         return stmt;
@@ -230,10 +230,10 @@ public sealed class Sqlite : IDisposable
 
     private void Bind(IntPtr stmt, object?[] args)
     {
-        for (var i = 0; i < args.Length; i++)
+        for (int i = 0; i < args.Length; i++)
         {
-            var index = i + 1;
-            var value = args[i];
+            int index = i + 1;
+            object? value = args[i];
             int rc;
             switch (value)
             {
@@ -361,9 +361,4 @@ public sealed class Sqlite : IDisposable
 
     [DllImport("winsqlite3.dll", CallingConvention = CallingConvention.Cdecl)]
     private static extern long sqlite3_last_insert_rowid(IntPtr db);
-}
-
-public sealed class SqliteException : Exception
-{
-    public SqliteException(string message) : base(message) { }
 }

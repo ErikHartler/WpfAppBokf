@@ -69,8 +69,8 @@ namespace AdministrationDB.Tests
             using var db = CreateContext();
             var entityTypes = db.Model.GetEntityTypes().ToList();
 
-            var tables = entityTypes.Where(e => e.GetViewName() == null).ToList();
-            var views = entityTypes.Where(e => e.GetViewName() != null).ToList();
+            var tables = entityTypes.Where(static e => e.GetViewName() == null).ToList();
+            var views = entityTypes.Where(static e => e.GetViewName() != null).ToList();
 
             Assert.AreEqual(34, tables.Count, "DbContext should map all 34 base tables.");
             Assert.AreEqual(5, views.Count, "DbContext should map all 21 keyless view entities.");
@@ -103,8 +103,8 @@ namespace AdministrationDB.Tests
             using var db = CreateContext();
             var entityTypes = db.Model.GetEntityTypes().ToList();
 
-            var tables = entityTypes.Where(e => e.GetViewName() == null).ToList();
-            var views = entityTypes.Where(e => e.GetViewName() != null).ToList();
+            var tables = entityTypes.Where(static e => e.GetViewName() == null).ToList();
+            var views = entityTypes.Where(static e => e.GetViewName() != null).ToList();
 
             Assert.AreEqual(34, tables.Count, "DbContext should map all 34 base tables.");
             Assert.AreEqual(5, views.Count, "DbContext should map all 5 keyless view entities.");
@@ -337,18 +337,18 @@ namespace AdministrationDB.Tests
             using (var db = CreateContext())
             {
                 var loadedFaktura = await db.Fakturor
-                    .Include(f => f.Kund)
-                    .Include(f => f.Rader)
-                    .FirstAsync(f => f.Fakturanummer == 9001);
+                    .Include(static f => f.Kund)
+                    .Include(static f => f.Rader)
+                    .FirstAsync(static f => f.Fakturanummer == 9001);
 
                 Assert.AreEqual("Nordic Retail AB", loadedFaktura.Kund?.Kundnamn);
                 Assert.AreEqual(1, loadedFaktura.Rader.Count);
                 Assert.AreEqual(14500.0, loadedFaktura.Rader.First().SummaKr);
 
                 var loadedProjekt = await db.Projekt
-                    .Include(p => p.ProjektledareNavigation)
-                    .Include(p => p.Aktiviteter)
-                    .FirstAsync(p => p.Projektnr == 301);
+                    .Include(static p => p.ProjektledareNavigation)
+                    .Include(static p => p.Aktiviteter)
+                    .FirstAsync(static p => p.Projektnr == 301);
 
                 Assert.AreEqual("Erik", loadedProjekt.ProjektledareNavigation?.Fornamn);
                 Assert.AreEqual(1, loadedProjekt.Aktiviteter.Count);
@@ -417,12 +417,12 @@ namespace AdministrationDB.Tests
             using (var db = CreateContext())
             {
                 var loadedLev = await db.Leverantorer
-                    .Include(l => l.Landskod)
-                    .Include(l => l.Kontaktpersoner)
-                    .Include(l => l.Leverantorsfakturor)
-                        .ThenInclude(lf => lf.Rader)
-                    .Include(l => l.ProjektAktiviteter)
-                    .FirstAsync(l => l.Leverantorsnummer == 501);
+                    .Include(static l => l.Landskod)
+                    .Include(static l => l.Kontaktpersoner)
+                    .Include(static l => l.Leverantorsfakturor)
+                        .ThenInclude(static lf => lf.Rader)
+                    .Include(static l => l.ProjektAktiviteter)
+                    .FirstAsync(static l => l.Leverantorsnummer == 501);
 
                 Assert.AreEqual("Sverige", loadedLev.Landskod?.Land);
                 Assert.AreEqual("Sara", loadedLev.Kontaktpersoner.First().Fornamn);
@@ -485,19 +485,19 @@ namespace AdministrationDB.Tests
             using (var db = CreateContext())
             {
                 var loadedMall = await db.MallVerifikat
-                    .Include(m => m.MallTransaktioner)
-                    .FirstAsync(m => m.Kortkod == "FÖRS25");
+                    .Include(static m => m.MallTransaktioner)
+                    .FirstAsync(static m => m.Kortkod == "FÖRS25");
                 Assert.AreEqual(3, loadedMall.MallTransaktioner.Count);
 
                 var loadedRapport = await db.Rapporter
-                    .Include(r => r.Rader)
-                    .FirstAsync(r => r.RapportId == "BR");
+                    .Include(static r => r.Rader)
+                    .FirstAsync(static r => r.RapportId == "BR");
                 Assert.AreEqual("Kassa och bank", loadedRapport.Rader.First().Radbenamning);
 
                 var loadedMenyPers = await db.MenyvalPerson
-                    .Include(mp => mp.Personal)
-                    .Include(mp => mp.Menyval)
-                    .FirstAsync(mp => mp.Anvandare == "AL" && mp.Menyvalsnummer == 10);
+                    .Include(static mp => mp.Personal)
+                    .Include(static mp => mp.Menyval)
+                    .FirstAsync(static mp => mp.Anvandare == "AL" && mp.Menyvalsnummer == 10);
                 Assert.AreEqual("Huvudbok", loadedMenyPers.Menyval?.MenyvalNamn);
             }
         }
@@ -560,15 +560,15 @@ namespace AdministrationDB.Tests
                 var rows = await db.KundreskontraOversikt.ToListAsync();
                 Assert.AreEqual(3, rows.Count);
 
-                var paid = rows.Single(r => r.Fakturanummer == 101);
+                var paid = rows.Single(static r => r.Fakturanummer == 101);
                 Assert.AreEqual("Betald", paid.Status);
                 Assert.AreEqual(0.0, paid.UtestaendeFordr);
 
-                var overdue = rows.Single(r => r.Fakturanummer == 102);
+                var overdue = rows.Single(static r => r.Fakturanummer == 102);
                 Assert.AreEqual("Forfallen", overdue.Status);
                 Assert.AreEqual(4000.0, overdue.UtestaendeFordr);
 
-                var unpaid = rows.Single(r => r.Fakturanummer == 103);
+                var unpaid = rows.Single(static r => r.Fakturanummer == 103);
                 Assert.AreEqual("Obetald", unpaid.Status);
                 Assert.AreEqual(7500.0, unpaid.UtestaendeFordr);
             }
@@ -617,7 +617,7 @@ namespace AdministrationDB.Tests
                 Assert.AreEqual(2, ledgerRows.Count);
                 Assert.AreEqual(12500.0, ledgerRows[0].NettoKr);
                 Assert.AreEqual(-12500.0, ledgerRows[1].NettoKr);
-                Assert.AreEqual(0.0, ledgerRows.Sum(r => r.NettoKr), "General ledger voucher must balance to zero.");
+                Assert.AreEqual(0.0, ledgerRows.Sum(static r => r.NettoKr), "General ledger voucher must balance to zero.");
 
                 var lookupKonton = await db.LookupKonton.ToListAsync();
                 Assert.AreEqual(2, lookupKonton.Count);

@@ -118,9 +118,9 @@ public static class FormStore
             return;
         if (!Directory.Exists(Folder))
             return;
-        foreach (var file in Directory.GetFiles(Folder, "*.json"))
+        foreach (string file in Directory.GetFiles(Folder, "*.json"))
         {
-            var name = System.IO.Path.GetFileNameWithoutExtension(file);
+            string name = System.IO.Path.GetFileNameWithoutExtension(file);
             Paths[Controls.FormViewBase.Normalize(name)] = file;
         }
     }
@@ -137,13 +137,13 @@ public static class FormStore
     public static FormModel? Load(string name)
     {
         EnsureIndex();
-        if (!Paths.TryGetValue(Controls.FormViewBase.Normalize(name), out var path))
+        if (!Paths.TryGetValue(Controls.FormViewBase.Normalize(name), out string? path))
             return null;
         if (Cache.TryGetValue(path, out var cached))
             return cached;
         try
         {
-            var json = File.ReadAllText(path);
+            string json = File.ReadAllText(path);
             var model = JsonSerializer.Deserialize<FormModel>(json, Options);
             if (model == null)
                 return null;

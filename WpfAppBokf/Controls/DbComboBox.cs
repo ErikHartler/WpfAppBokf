@@ -63,7 +63,7 @@ public sealed class DbComboBox : ComboBox
         get => (string)GetValue(BoundFieldProperty);
         set => SetValue(BoundFieldProperty, value);
     }
-    private ControlModel _formModel;
+    private readonly ControlModel _formModel;
     public DbComboBox(ControlModel formModel)
     {
         _formModel= formModel;
@@ -76,7 +76,7 @@ public sealed class DbComboBox : ComboBox
     public void RefreshItems( bool force = false)
     {
         var row = DataContext as DataRowView;
-        var field = ResolveField(row);
+        string? field = ResolveField(row);
         object? current = field != null && row != null ? DbValue(row[field]) : null;
 
         _updating = true;
@@ -84,7 +84,7 @@ public sealed class DbComboBox : ComboBox
         {
             if (!string.IsNullOrWhiteSpace(ValueList))
             {
-                var items = ValueList.Split(';')
+                string[] items = ValueList.Split(';')
                     .Select(s => s.Trim().Trim('"'))
                     .Where(s => s.Length > 0)
                     .ToArray();
@@ -97,7 +97,7 @@ public sealed class DbComboBox : ComboBox
             if (string.IsNullOrWhiteSpace(Query))
                 return;
 
-            var sql = Sql.Translate(Sql.ResolveFormReferences(Query, AccessApp.ResolveField));
+            string sql = Sql.Translate(Sql.ResolveFormReferences(Query, AccessApp.ResolveField));
             if (force || _cacheSql != sql)
             {
                 _cacheTable = Db.Connection.Query(sql);
@@ -107,8 +107,8 @@ public sealed class DbComboBox : ComboBox
             if (table == null || table.Columns.Count == 0)
                 return;
 
-            var widthIndex = VisibleColumnIndex();
-            var boundColumn = Math.Max(_formModel.BoundColumn,1);
+            int widthIndex = VisibleColumnIndex();
+            int boundColumn = Math.Max(_formModel.BoundColumn,1);
 
             ValueMember = table.Columns[
                 Math.Min(boundColumn - 1, table.Columns.Count - 1)
@@ -143,13 +143,13 @@ public sealed class DbComboBox : ComboBox
     {
         if (string.IsNullOrWhiteSpace(ColumnWidths))
             return 0;
-        var widths = ColumnWidths.Split(';');
-        for (var i = 0; i < widths.Length; i++)
+        string[] widths = ColumnWidths.Split(';');
+        for (int i = 0; i < widths.Length; i++)
         {
-            var text = widths[i].Trim();
+            string text = widths[i].Trim();
             if (text.Length == 0)
                 continue;
-            if (text != "0" && double.TryParse(text, NumberStyles.Any, CultureInfo.InvariantCulture, out var w) && w > 0)
+            if (text != "0" && double.TryParse(text, NumberStyles.Any, CultureInfo.InvariantCulture, out double w) && w > 0)
                 return i;
         }
         return 0;
@@ -161,7 +161,7 @@ public sealed class DbComboBox : ComboBox
     {
         if (row == null || string.IsNullOrWhiteSpace(BoundField))
             return null;
-        var wanted = FormViewBase.Normalize(BoundField);
+        string wanted = FormViewBase.Normalize(BoundField);
         foreach (DataColumn c in row.DataView.Table.Columns)
         {
             if (FormViewBase.Normalize(c.ColumnName) == wanted)
@@ -174,10 +174,10 @@ public sealed class DbComboBox : ComboBox
 
     private void SelectByValue(object value)
     {
-        var wanted = Convert.ToString(value, CultureInfo.InvariantCulture);
+        string? wanted = Convert.ToString(value, CultureInfo.InvariantCulture);
         if (ItemsSource is not IEnumerable items)
             return;
-        foreach (var item in items)
+        foreach (object? item in items)
         {
             if (item is DataRowView rv && rv.DataView.Table.Columns.Contains(ValueMember))
             {
@@ -201,12 +201,12 @@ public sealed class DbComboBox : ComboBox
             return;
         if (DataContext is not DataRowView row)
             return;
-        var field = ResolveField(row);
+        string? field = ResolveField(row);
         if (field == null)
             return;
         try
         {
-            var value = SelectedValue;
+            object? value = SelectedValue;
             if (!string.IsNullOrWhiteSpace(ValueList) && value == null)
                 value = SelectedItem;
             if (value is null or DBNull)
@@ -217,14 +217,14 @@ public sealed class DbComboBox : ComboBox
             var column = row.DataView.Table.Columns[field]!;
             if (column.DataType == typeof(long) || column.DataType == typeof(int))
             {
-                if (long.TryParse(Convert.ToString(value, CultureInfo.InvariantCulture), out var l))
+                if (long.TryParse(Convert.ToString(value, CultureInfo.InvariantCulture), out long l))
                     row[field] = l;
                 else
                     row[field] = value;
             }
             else if (column.DataType == typeof(double) || column.DataType == typeof(decimal))
             {
-                if (double.TryParse(Convert.ToString(value, CultureInfo.InvariantCulture), NumberStyles.Any, CultureInfo.InvariantCulture, out var d))
+                if (double.TryParse(Convert.ToString(value, CultureInfo.InvariantCulture), NumberStyles.Any, CultureInfo.InvariantCulture, out double d))
                     row[field] = d;
                 else
                     row[field] = value;

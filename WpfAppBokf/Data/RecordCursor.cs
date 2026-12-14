@@ -4,13 +4,6 @@ using System.Globalization;
 
 namespace WpfAppBokf.Data;
 
-public sealed class SavingEventArgs : EventArgs
-{
-    public SavingEventArgs(DataRowView row) => Row = row;
-    public DataRowView Row { get; }
-    public bool Cancel { get; set; }
-}
-
 /// <summary>
 /// A record cursor that emulates the behaviour of an Access bound form:
 /// one current row, navigation, add/delete and automatic save on record change.
@@ -33,13 +26,13 @@ public sealed class RecordCursor : INotifyPropertyChanged
     public event PropertyChangedEventHandler? PropertyChanged;
 
     public string FilterSql { get; private set; } = "";
-    public object?[] FilterArgs { get; private set; } = Array.Empty<object?>();
+    public object?[] FilterArgs { get; private set; } = [];
 
     public RecordCursor(string sql, string? table, string[]? keys, bool readOnly)
     {
         _baseSql = Sql.Translate(sql);
         _table = string.IsNullOrWhiteSpace(table) ? null : table;
-        _keys = keys is { Length: > 0 } ? keys : (_table != null ? Db.KeyFields(_table) : Array.Empty<string>());
+        _keys = keys is { Length: > 0 } ? keys : (_table != null ? Db.KeyFields(_table) : []);
         _readOnly = readOnly || _table == null || !Db.IsTable(_table);
     }
 
@@ -66,8 +59,8 @@ public sealed class RecordCursor : INotifyPropertyChanged
 
     public void Load(bool keepPosition = false)
     {
-        var oldKey = keepPosition ? KeyOf(Current) : null;
-        var sql = _baseSql;
+        object? oldKey = keepPosition ? KeyOf(Current) : null;
+        string sql = _baseSql;
         if (!string.IsNullOrWhiteSpace(FilterSql))
         {
             sql = $"SELECT * FROM ({sql}) AS q WHERE {FilterSql}";
@@ -81,7 +74,7 @@ public sealed class RecordCursor : INotifyPropertyChanged
         _position = 0;
         if (oldKey != null)
         {
-            for (var i = 0; i < View.Count; i++)
+            for (int i = 0; i < View.Count; i++)
             {
                 if (KeyEquals(KeyOf(View[i]), oldKey))
                 {
@@ -101,7 +94,7 @@ public sealed class RecordCursor : INotifyPropertyChanged
 
     public void Requery()
     {
-        var key = KeyOf(Current);
+        object? key = KeyOf(Current);
         try
         {
             Commit();
@@ -110,7 +103,7 @@ public sealed class RecordCursor : INotifyPropertyChanged
         {
             // ignore, requery reloads
         }
-        var sql = _baseSql;
+        string sql = _baseSql;
         if (!string.IsNullOrWhiteSpace(FilterSql))
             sql = $"SELECT * FROM ({sql}) AS q WHERE {FilterSql}";
         Table = Db.Connection.Query(sql, FilterArgs);
@@ -118,7 +111,7 @@ public sealed class RecordCursor : INotifyPropertyChanged
         _position = 0;
         if (key != null)
         {
-            for (var i = 0; i < View.Count; i++)
+            for (int i = 0; i < View.Count; i++)
             {
                 if (KeyEquals(KeyOf(View[i]), key))
                 {
@@ -133,8 +126,8 @@ public sealed class RecordCursor : INotifyPropertyChanged
 
     public void ApplyFilter(string? where, object?[]? args = null)
     {
-        var sql = where ?? "";
-        var parameters = args ?? Array.Empty<object?>();
+        string sql = where ?? "";
+        object?[] parameters = args ?? [];
         if (FilterSql == sql && ArgsEqual(FilterArgs, parameters))
             return;
         FilterSql = sql;
@@ -153,7 +146,7 @@ public sealed class RecordCursor : INotifyPropertyChanged
             return false;
         if (!Commit())
             return false;
-        var target = Math.Clamp(index, 0, View.Count - 1);
+        int target = Math.Clamp(index, 0, View.Count - 1);
         if (target == _position)
             return true;
         _position = target;
@@ -213,8 +206,8 @@ public sealed class RecordCursor : INotifyPropertyChanged
         var row = rv.Row;
         if (row.RowState != DataRowState.Added && _table != null)
         {
-            var where = string.Join(" AND ", _keys.Select((k, i) => $"\"{k}\"=@p{i}"));
-            var args = _keys.Select(k => row[k, DataRowVersion.Original]).ToArray();
+            string where = string.Join(" AND ", _keys.Select((k, i) => $"\"{k}\"=@p{i}"));
+            object[] args = _keys.Select(k => row[k, DataRowVersion.Original]).ToArray();
             Db.Connection.Execute($"DELETE FROM \"{_table}\" WHERE {where}", args);
         }
         Table.Rows.Remove(row);
@@ -256,12 +249,12 @@ public sealed class RecordCursor : INotifyPropertyChanged
         if (_table == null)
             return true;
 
-        var columns = Table.Columns.Cast<DataColumn>().Select(c => c.ColumnName).ToArray();
+        string[] columns = Table.Columns.Cast<DataColumn>().Select(c => c.ColumnName).ToArray();
         if (row.RowState == DataRowState.Added)
         {
-            var colSql = string.Join(",", columns.Select(c => $"\"{c}\""));
-            var parSql = string.Join(",", columns.Select((_, i) => $"@p{i}"));
-            var values = columns.Select(c => ToDbValue(row[c])).ToArray();
+            string colSql = string.Join(",", columns.Select(c => $"\"{c}\""));
+            string parSql = string.Join(",", columns.Select((_, i) => $"@p{i}"));
+            object?[] values = columns.Select(c => ToDbValue(row[c])).ToArray();
             Db.Connection.Execute($"INSERT INTO \"{_table}\" ({colSql}) VALUES ({parSql})", values);
             row.AcceptChanges();
         }
@@ -269,11 +262,11 @@ public sealed class RecordCursor : INotifyPropertyChanged
         {
             if (_keys.Length == 0)
                 return true;
-            var setSql = string.Join(",", columns.Select((c, i) => $"\"{c}\"=@s{i}"));
-            var whereSql = string.Join(" AND ", _keys.Select((k, i) => $"\"{k}\"=@k{i}"));
+            string setSql = string.Join(",", columns.Select((c, i) => $"\"{c}\"=@s{i}"));
+            string whereSql = string.Join(" AND ", _keys.Select((k, i) => $"\"{k}\"=@k{i}"));
             var setValues = columns.Select(c => ToDbValue(row[c])).ToList();
             var keyValues = _keys.Select(k => ToDbValue(row[k, DataRowVersion.Original])).ToList();
-            var all = setValues.Concat(keyValues).ToArray();
+            object?[] all = setValues.Concat(keyValues).ToArray();
             Db.Connection.Execute($"UPDATE \"{_table}\" SET {setSql} WHERE {whereSql}", all);
             row.AcceptChanges();
         }
@@ -307,7 +300,7 @@ public sealed class RecordCursor : INotifyPropertyChanged
     {
         foreach (DataColumn c in row.Table.Columns)
         {
-            var v = row[c];
+            object? v = row[c];
             if (v is null or DBNull)
                 continue;
             if (v is string s && s.Length == 0)
@@ -336,7 +329,7 @@ public sealed class RecordCursor : INotifyPropertyChanged
     private static bool ArgsEqual(object?[] a, object?[] b)
     {
         if (a.Length != b.Length) return false;
-        for (var i = 0; i < a.Length; i++)
+        for (int i = 0; i < a.Length; i++)
             if (!Equals(a[i], b[i]))
                 return false;
         return true;
@@ -347,7 +340,7 @@ public sealed class RecordCursor : INotifyPropertyChanged
         var rv = Current;
         if (rv == null || !rv.DataView.Table.Columns.Contains(column))
             return null;
-        var value = rv[column];
+        object value = rv[column];
         return value is DBNull ? null : value;
     }
 

@@ -34,7 +34,7 @@ public sealed class VerifikationLogic : FormLogicBase
 
     public override bool BeforeSave(AccessForm form, SavingEventArgs e)
     {
-        var number = form.Long("Verifikation");
+        long number = form.Long("Verifikation");
         if (number <= 0)
             return true;
 
@@ -71,7 +71,7 @@ public sealed class VerifikationLogic : FormLogicBase
                 NewFromTemplate(form);
                 break;
             case "cmdedit":
-                var mall = form.ControlText("cmbMall");
+                string mall = form.ControlText("cmbMall");
                 if (string.IsNullOrWhiteSpace(mall))
                 {
                     FormViewBase.Warn("Välj en mall först.");
@@ -87,7 +87,7 @@ public sealed class VerifikationLogic : FormLogicBase
 
     private static void NewFromTemplate(AccessForm form)
     {
-        var mall = form.ControlText("cmbMall");
+        string mall = form.ControlText("cmbMall");
         if (string.IsNullOrWhiteSpace(mall))
         {
             FormViewBase.Warn("Välj en verifikatsmall först.");
@@ -99,8 +99,8 @@ public sealed class VerifikationLogic : FormLogicBase
             return;
 
         var template = LogicQuery.Row("SELECT * FROM MallVerifikat WHERE Kortkod=@m LIMIT 1", mall);
-        var belopp = LogicQuery.Double(template, "Belopp100Proc");
-        var amount = Prompt.Amount("Nya verifikat", $"Ange belopp för mallen {mall}:", belopp);
+        double belopp = LogicQuery.Double(template, "Belopp100Proc");
+        double? amount = Prompt.Amount("Nya verifikat", $"Ange belopp för mallen {mall}:", belopp);
         if (amount == null)
             return;
 
@@ -112,7 +112,7 @@ public sealed class VerifikationLogic : FormLogicBase
     {
         if (form.Cursor is not { IsReadOnly: false })
             return;
-        var number = form.Long("Verifikation");
+        long number = form.Long("Verifikation");
         if (number <= 0)
             return;
         var (debet, credit) = Verifikat.Sums(number);
@@ -128,7 +128,7 @@ public sealed class TransaktionLogic : FormLogicBase
 {
     public override bool BeforeSave(AccessForm form, SavingEventArgs e)
     {
-        var number = form.Long("Verifikation");
+        long number = form.Long("Verifikation");
         if (number == 0)
         {
             number = Convert.ToInt64(AccessApp.ResolveField("frm_Verifikation", "Verifikation") ?? 0L, CultureInfo.InvariantCulture);
@@ -152,7 +152,7 @@ public sealed class MallTransaktionLogic : FormLogicBase
 {
     public override bool BeforeSave(AccessForm form, SavingEventArgs e)
     {
-        var mall = form.Text("Kortkod");
+        string mall = form.Text("Kortkod");
         if (string.IsNullOrWhiteSpace(mall))
         {
             mall = Convert.ToString(AccessApp.ResolveField("frm_MallVerifikat", "Kortkod"), CultureInfo.InvariantCulture) ?? "";
@@ -175,7 +175,7 @@ public sealed class KontaktpersonLogic : FormLogicBase
             return;
         if (form.Long("Radnummer") != 0)
             return;
-        var kund = form.Long("Kundnummer");
+        long kund = form.Long("Kundnummer");
         if (kund == 0)
             kund = Convert.ToInt64(AccessApp.ResolveField("frm_Kund", "Kundnummer") ?? 0L, CultureInfo.InvariantCulture);
         if (kund > 0)

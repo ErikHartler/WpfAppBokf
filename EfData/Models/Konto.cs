@@ -22,5 +22,10 @@ namespace EfData.Models
         public ICollection<MallVerifikat> MallVerifikat { get; set; } = new List<MallVerifikat>();
         public ICollection<MallTransaktioner> MallTransaktioner { get; set; } = new List<MallTransaktioner>();
         public ICollection<Transaktion> Transaktioner { get; set; } = new List<Transaktion>();
+
+        public override string ToString()
+        {
+            return $"{KontoNr} - {Benamning}";
+        }
     }
 }

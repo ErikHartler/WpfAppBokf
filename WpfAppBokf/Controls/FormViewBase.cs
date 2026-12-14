@@ -86,7 +86,7 @@ public abstract class FormViewBase : UserControl
     {
         if (_list == null)
             return;
-        var listHeight = Math.Max(_detailHeight, total - _headerHeight - _footerHeight);
+        double listHeight = Math.Max(_detailHeight, total - _headerHeight - _footerHeight);
         _list.Height = listHeight;
         if (Content is FrameworkElement root)
             root.Height = _headerHeight + listHeight + _footerHeight;
@@ -123,7 +123,7 @@ public abstract class FormViewBase : UserControl
             Cursor.ApplyFilter(null);
             return;
         }
-        var translated = Sql.Translate(where);
+        string translated = Sql.Translate(where);
         Cursor.ApplyFilter(translated);
     }
 
@@ -154,10 +154,10 @@ public abstract class FormViewBase : UserControl
         var row = Cursor?.Current;
         if (row == null)
             return null;
-        var column = FindColumn(row, name);
+        string? column = FindColumn(row, name);
         if (column == null)
             return null;
-        var value = row[column];
+        object value = row[column];
         return value is DBNull ? null : value;
     }
 
@@ -169,7 +169,7 @@ public abstract class FormViewBase : UserControl
 
     public DateTime? Date(string name)
     {
-        var s = Text(name);
+        string s = Text(name);
         if (string.IsNullOrWhiteSpace(s))
             return null;
         return DateTime.TryParse(s, CultureInfo.InvariantCulture, DateTimeStyles.None, out var d) ? d : null;
@@ -180,7 +180,7 @@ public abstract class FormViewBase : UserControl
         var row = Cursor?.Current;
         if (row == null)
             return;
-        var column = FindColumn(row, name);
+        string? column = FindColumn(row, name);
         if (column == null)
             return;
         row[column] = value ?? DBNull.Value;
@@ -190,7 +190,7 @@ public abstract class FormViewBase : UserControl
 
     private static string? FindColumn(DataRowView row, string name)
     {
-        var wanted = Normalize(name);
+        string wanted = Normalize(name);
         foreach (DataColumn c in row.DataView.Table.Columns)
         {
             if (string.Equals(c.ColumnName, name, StringComparison.OrdinalIgnoreCase))
@@ -206,9 +206,9 @@ public abstract class FormViewBase : UserControl
 
     public static string Normalize(string name)
     {
-        var s = name.Normalize(NormalizationForm.FormD);
+        string s = name.Normalize(NormalizationForm.FormD);
         var sb = new StringBuilder(s.Length);
-        foreach (var c in s)
+        foreach (char c in s)
         {
             if (CharUnicodeInfo.GetUnicodeCategory(c) == UnicodeCategory.NonSpacingMark)
                 continue;
@@ -227,7 +227,7 @@ public abstract class FormViewBase : UserControl
     public static Brush BrushFromAccess(string? value)
     {
         if (!string.IsNullOrWhiteSpace(value) &&
-            long.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var ole))
+            long.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out long ole))
         {
             if (ole < 0)
             {
@@ -241,9 +241,9 @@ public abstract class FormViewBase : UserControl
                 };
             }
             // Access stores colours as 0x00BBGGRR.
-            var r = (byte)((ole >> 16) & 0xFF);
-            var g = (byte)((ole >> 8) & 0xFF);
-            var b = (byte)(ole & 0xFF);
+            byte r = (byte)((ole >> 16) & 0xFF);
+            byte g = (byte)((ole >> 8) & 0xFF);
+            byte b = (byte)(ole & 0xFF);
             return new SolidColorBrush(Color.FromRgb(r, g, b));
         }
         return Brushes.Transparent;

@@ -65,7 +65,7 @@ namespace EfData.Data
 
             // Column mapping where property name differs from SQLite table name
             modelBuilder.Entity<Betalsatt>()
-                .Property(e => e.BetalsattId)
+                .Property(static e => e.BetalsattId)
                 .HasColumnName("Betalsatt");
 
             // Map Keyless Entities to SQLite Views
@@ -88,13 +88,13 @@ namespace EfData.Data
             modelBuilder.Entity<RapportRad>()
                 .HasOne<Konto>()
                 .WithMany()
-                .HasForeignKey(r => r.KontoFrom)
+                .HasForeignKey(static r => r.KontoFrom)
                 .OnDelete(DeleteBehavior.Restrict);
 
             modelBuilder.Entity<RapportRad>()
                 .HasOne<Konto>()
                 .WithMany()
-                .HasForeignKey(r => r.KontoTom)
+                .HasForeignKey(static r => r.KontoTom)
                 .OnDelete(DeleteBehavior.Restrict);
         }
 
@@ -104,7 +104,7 @@ namespace EfData.Data
         {
             await Database.EnsureCreatedAsync(cancellationToken);
 
-            foreach (var ddl in SqliteViewStatements)
+            foreach (string ddl in SqliteViewStatements)
             {
                 await Database.ExecuteSqlRawAsync(ddl, cancellationToken);
             }

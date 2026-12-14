@@ -13,11 +13,11 @@ public partial class App : Application
     {
         base.OnStartup(e);
         DispatcherUnhandledException += OnUnhandledException;
-        AppDomain.CurrentDomain.UnhandledException += (_, args) => Log(args.ExceptionObject as Exception);
+        AppDomain.CurrentDomain.UnhandledException += static (_, args) => Log(args.ExceptionObject as Exception);
 
         try
         {
-            var dbPath = Path.Combine(AppContext.BaseDirectory, "AdminDBProd.db");
+            string dbPath = Path.Combine(AppContext.BaseDirectory, "AdminDBProd.db");
             if (!File.Exists(dbPath))
             {
                 MessageBox.Show($"Databasen hittades inte:\n{dbPath}", "Administration",
@@ -56,7 +56,7 @@ public partial class App : Application
             return;
         try
         {
-            var path = Path.Combine(Path.GetTempPath(), "WpfAppBokf.log");
+            string path = Path.Combine(Path.GetTempPath(), "WpfAppBokf.log");
             lock (LogLock)
                 File.AppendAllText(path, $"{DateTime.Now:yyyy-MM-dd HH:mm:ss}  {ex}\n\n");
         }
