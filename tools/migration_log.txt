@@ -1,0 +1,38 @@
+Source: C:\erikAdm\bokföring\AB2026\AdminDBProd.mdb
+Target: C:\temp\WpfAppBokf\WpfAppBokf\WpfAppBokf\AdminDBProd.db
+Betalsatt: 2 rows
+Bokforingsar: 1 rows
+Enhet: 6 rows
+Konto: 58 rows
+Kostnadsbarare: 0 rows
+Kund: 9 rows
+Landskod: 0 rows
+Meny: 5 rows
+Momsperioder: 4 rows
+Personalfunktion: 3 rows
+Rapport: 2 rows
+Verifikation: 73 rows
+Kontoutdrag: 14 rows
+Betalning: 0 rows
+Installningar: 1 rows
+Faktura: 163 rows
+Kontaktperson_Kund: 10 rows
+Leverantor: 0 rows
+MallVerifikat: 34 rows
+Menyval: 29 rows
+Personal: 2 rows
+Menyval_Pers_funkt: 24 rows
+Produkt: 1 rows
+RapportRad: 52 rows
+Transaktion: 214 rows
+Fakturarad: 226 rows
+Kontaktperson_Leverantor: 0 rows
+LevFaktura: 0 rows
+MallTransaktioner: 88 rows
+Menyval_Person: 29 rows
+Projekt: 7 rows
+LevFakturaRad: 0 rows
+ProjektAktivitet: 0 rows
+SKIP table LeverantorProjektAktivitet: not found in Access
+WARN foreign key mismatches: 52
+Done. 1057 rows migrated.

@@ -1,0 +1,1173 @@
+== Formul├ñr1 | view=single | w=8625 inH=None | nav=NotDefault recsel=NotDefault
+   RS: 
+   ORD: 
+   [Label] h=
+   [CommandButton] h=283
+   [OptionGroup] h=1701
+   [Section] h=2704
+      OptionGroup  'F├ñlt0'                      L=10 T=10 W= H=1815 cs=''
+      CommandButton 'cmdtest1'                   L=20 T=350 W=1531 H= cs=''
+      CommandButton 'cmdtest2'                   L=20 T=643 W=1531 H= cs=''
+      CommandButton 'cmdtest3'                   L=20 T=936 W=1531 H= cs=''
+      CommandButton 'cmdtest4'                   L=20 T=1229 W=1531 H= cs=''
+      CommandButton 'cmdtest5'                   L=20 T=1522 W=1531 H= cs=''
+      OptionGroup  'F├ñlt7'                      L=1721 T=10 W= H=2108 cs=''
+      CommandButton 'cmdtest6'                   L=1731 T=350 W=1531 H= cs=''
+      CommandButton 'cmdtest7'                   L=1731 T=643 W=1531 H= cs=''
+      CommandButton 'cmdtest8'                   L=1731 T=936 W=1531 H= cs=''
+      CommandButton 'cmdtest9'                   L=1731 T=1229 W=1531 H= cs=''
+      CommandButton 'cmdtest10'                  L=1731 T=1522 W=1531 H= cs=''
+      CommandButton 'cmdtest11'                  L=1731 T=1815 W=1531 H= cs=''
+      OptionGroup  'F├ñlt15'                     L=3442 T=10 W= H=1229 cs=''
+      CommandButton 'cmdtest12'                  L=3452 T=350 W=1531 H= cs=''
+      CommandButton 'cmdtest13'                  L=3452 T=643 W=1531 H= cs=''
+      CommandButton 'cmdtest14'                  L=3452 T=936 W=1531 H= cs=''
+      OptionGroup  'F├ñlt20'                     L=5163 T=10 W= H=2694 cs=''
+      CommandButton 'cmdtest15'                  L=5173 T=350 W=1531 H= cs=''
+      CommandButton 'cmdtest16'                  L=5173 T=643 W=1531 H= cs=''
+      CommandButton 'cmdtest17'                  L=5173 T=936 W=1531 H= cs=''
+      CommandButton 'cmdtest18'                  L=5173 T=1229 W=1531 H= cs=''
+      CommandButton 'cmdtest19'                  L=5173 T=1522 W=1531 H= cs=''
+      CommandButton 'cmdtest20'                  L=5173 T=1815 W=1531 H= cs=''
+      CommandButton 'cmdtest21'                  L=5173 T=2108 W=1531 H= cs=''
+      CommandButton 'cmdtest22'                  L=5173 T=2401 W=1531 H= cs=''
+      OptionGroup  'F├ñlt30'                     L=6884 T=10 W= H=2401 cs=''
+      CommandButton 'cmdtest23'                  L=6894 T=350 W=1531 H= cs=''
+      CommandButton 'cmdtest24'                  L=6894 T=643 W=1531 H= cs=''
+      CommandButton 'cmdtest25'                  L=6894 T=936 W=1531 H= cs=''
+      CommandButton 'cmdtest26'                  L=6894 T=1229 W=1531 H= cs=''
+      CommandButton 'cmdtest27'                  L=6894 T=1522 W=1531 H= cs=''
+      CommandButton 'cmdtest28'                  L=6894 T=1815 W=1531 H= cs=''
+      CommandButton 'cmdtest29'                  L=6894 T=2108 W=1531 H= cs=''
+== frmErrors | view=single | w=5669 inH=None | nav=- recsel=-
+   RS: 
+   ORD: 
+   [Label] h=
+   [CommandButton] h=283
+   [TextBox] h=
+   [Section] h=3401
+      TextBox      'TextErr'                    L=566 T=453 W=4649 H=2324 cs=''
+      CommandButton 'cmdOK'                      L=2267 T=2891 W=1077 H=397 cs=''
+== frmHuvudBok | view=single | w=8593 inH=None | nav=- recsel=-
+   RS: SELECT * FROM q_HuvudBok├ûversikt; 
+   ORD: 
+   [Label] h=
+   [Rectangle] h=850
+   [Line] h=
+   [Image] h=1701
+   [CommandButton] h=283
+   [OptionButton] h=
+   [CheckBox] h=
+   [OptionGroup] h=1701
+   [BoundObjectFrame] h=2835
+   [TextBox] h=
+   [ListBox] h=1417
+   [ComboBox] h=
+   [Subform] h=1701
+   [UnboundObjectFrame] h=2835
+   [ToggleButton] h=283
+   [Tab] h=3402
+   [FormHeader] h=793
+      Label        'Uttryck1 Etikett'           L=56 T=510 W=1989 H=255 cs=''
+      Label        'IB Debet Etikett'           L=2097 T=510 W=1254 H=255 cs=''
+      Label        'IB Kredit Etikett'          L=3408 T=510 W=1254 H=255 cs=''
+      Label        'Debet UB Etikett'           L=4719 T=510 W=1254 H=255 cs=''
+      Label        'Kredit UB Etikett'          L=6030 T=510 W=1254 H=255 cs=''
+      Label        'UB Etikett'                 L=7341 T=510 W=1251 H=255 cs=''
+      CommandButton 'cmdDetalj'                  L=7540 T=56 W=1020 H=330 cs=''
+   [Section] h=384
+      TextBox      'Konto'                      L=57 T=57 W=1989 H=270 cs='Konto'
+      TextBox      'IB Debet'                   L=2098 T=57 W=1254 H=270 cs='IB Debet'
+      TextBox      'IB Kredit'                  L=3409 T=57 W=1254 H=270 cs='IB Kredit'
+      TextBox      'Debet UB'                   L=4720 T=57 W=1254 H=270 cs='Debet UB'
+      TextBox      'Kredit UB'                  L=6031 T=57 W=1254 H=270 cs='Kredit UB'
+      TextBox      'UB'                         L=7342 T=57 W=1251 H=270 cs='UB'
+   [FormFooter] h=0
+== frmTmp | view=single | w=8625 inH=None | nav=NotDefault recsel=NotDefault
+   RS: 
+   ORD: 
+   [Label] h=
+   [CommandButton] h=283
+   [OptionGroup] h=1701
+   [Section] h=3061
+      OptionGroup  'F├ñlt0'                      L=10 T=10 W= H=1815 cs=''
+      CommandButton 'cmdtest1'                   L=20 T=350 W=1531 H= cs=''
+      CommandButton 'cmdtest2'                   L=20 T=643 W=1531 H= cs=''
+      CommandButton 'cmdtest3'                   L=20 T=936 W=1531 H= cs=''
+      CommandButton 'cmdtest4'                   L=20 T=1229 W=1531 H= cs=''
+      CommandButton 'cmdtest5'                   L=20 T=1522 W=1531 H= cs=''
+      OptionGroup  'F├ñlt7'                      L=1721 T=10 W= H=2108 cs=''
+      CommandButton 'cmdtest6'                   L=1731 T=350 W=1531 H= cs=''
+      CommandButton 'cmdtest7'                   L=1731 T=643 W=1531 H= cs=''
+      CommandButton 'cmdtest8'                   L=1731 T=936 W=1531 H= cs=''
+      CommandButton 'cmdtest9'                   L=1731 T=1229 W=1531 H= cs=''
+      CommandButton 'cmdtest10'                  L=1731 T=1522 W=1531 H= cs=''
+      CommandButton 'cmdtest11'                  L=1731 T=1815 W=1531 H= cs=''
+      OptionGroup  'F├ñlt15'                     L=3442 T=10 W= H=1229 cs=''
+      CommandButton 'cmdtest12'                  L=3452 T=350 W=1531 H= cs=''
+      CommandButton 'cmdtest13'                  L=3452 T=643 W=1531 H= cs=''
+      CommandButton 'cmdtest14'                  L=3452 T=936 W=1531 H= cs=''
+      OptionGroup  'F├ñlt20'                     L=5163 T=10 W= H=2694 cs=''
+      CommandButton 'cmdtest15'                  L=5173 T=350 W=1531 H= cs=''
+      CommandButton 'cmdtest16'                  L=5173 T=643 W=1531 H= cs=''
+      CommandButton 'cmdtest17'                  L=5173 T=936 W=1531 H= cs=''
+      CommandButton 'cmdtest18'                  L=5173 T=1229 W=1531 H= cs=''
+      CommandButton 'cmdtest19'                  L=5173 T=1522 W=1531 H= cs=''
+      CommandButton 'cmdtest20'                  L=5173 T=1815 W=1531 H= cs=''
+      CommandButton 'cmdtest21'                  L=5173 T=2108 W=1531 H= cs=''
+      CommandButton 'cmdtest22'                  L=5173 T=2401 W=1531 H= cs=''
+      OptionGroup  'F├ñlt30'                     L=6884 T=10 W= H=2401 cs=''
+      CommandButton 'cmdtest23'                  L=6894 T=350 W=1531 H= cs=''
+      CommandButton 'cmdtest24'                  L=6894 T=643 W=1531 H= cs=''
+      CommandButton 'cmdtest25'                  L=6894 T=936 W=1531 H= cs=''
+      CommandButton 'cmdtest26'                  L=6894 T=1229 W=1531 H= cs=''
+      CommandButton 'cmdtest27'                  L=6894 T=1522 W=1531 H= cs=''
+      CommandButton 'cmdtest28'                  L=6894 T=1815 W=1531 H= cs=''
+      CommandButton 'cmdtest29'                  L=6894 T=2108 W=1531 H= cs=''
+      CommandButton 'cmdArsRedovisn'             L=5159 T=2777 W=1531 H= cs=''
+== frmTmp_ | view=single | w=8625 inH=None | nav=NotDefault recsel=NotDefault
+   RS: 
+   ORD: 
+   [Label] h=
+   [CommandButton] h=283
+   [OptionGroup] h=1701
+   [Section] h=2704
+      OptionGroup  'F├ñlt0'                      L=10 T=10 W= H=1815 cs=''
+      CommandButton 'cmdtest1'                   L=20 T=350 W=1531 H= cs=''
+      CommandButton 'cmdtest2'                   L=20 T=643 W=1531 H= cs=''
+      CommandButton 'cmdtest3'                   L=20 T=936 W=1531 H= cs=''
+      CommandButton 'cmdtest4'                   L=20 T=1229 W=1531 H= cs=''
+      CommandButton 'cmdtest5'                   L=20 T=1522 W=1531 H= cs=''
+      OptionGroup  'F├ñlt7'                      L=1721 T=10 W= H=2108 cs=''
+      CommandButton 'cmdtest6'                   L=1731 T=350 W=1531 H= cs=''
+      CommandButton 'cmdtest7'                   L=1731 T=643 W=1531 H= cs=''
+      CommandButton 'cmdtest8'                   L=1731 T=936 W=1531 H= cs=''
+      CommandButton 'cmdtest9'                   L=1731 T=1229 W=1531 H= cs=''
+      CommandButton 'cmdtest10'                  L=1731 T=1522 W=1531 H= cs=''
+      CommandButton 'cmdtest11'                  L=1731 T=1815 W=1531 H= cs=''
+      OptionGroup  'F├ñlt15'                     L=3442 T=10 W= H=1229 cs=''
+      CommandButton 'cmdtest12'                  L=3452 T=350 W=1531 H= cs=''
+      CommandButton 'cmdtest13'                  L=3452 T=643 W=1531 H= cs=''
+      CommandButton 'cmdtest14'                  L=3452 T=936 W=1531 H= cs=''
+      OptionGroup  'F├ñlt20'                     L=5163 T=10 W= H=2694 cs=''
+      CommandButton 'cmdtest15'                  L=5173 T=350 W=1531 H= cs=''
+      CommandButton 'cmdtest16'                  L=5173 T=643 W=1531 H= cs=''
+      CommandButton 'cmdtest17'                  L=5173 T=936 W=1531 H= cs=''
+      CommandButton 'cmdtest18'                  L=5173 T=1229 W=1531 H= cs=''
+      CommandButton 'cmdtest19'                  L=5173 T=1522 W=1531 H= cs=''
+      CommandButton 'cmdtest20'                  L=5173 T=1815 W=1531 H= cs=''
+      CommandButton 'cmdtest21'                  L=5173 T=2108 W=1531 H= cs=''
+      CommandButton 'cmdtest22'                  L=5173 T=2401 W=1531 H= cs=''
+      OptionGroup  'F├ñlt30'                     L=6884 T=10 W= H=2401 cs=''
+      CommandButton 'cmdtest23'                  L=6894 T=350 W=1531 H= cs=''
+      CommandButton 'cmdtest24'                  L=6894 T=643 W=1531 H= cs=''
+      CommandButton 'cmdtest25'                  L=6894 T=936 W=1531 H= cs=''
+      CommandButton 'cmdtest26'                  L=6894 T=1229 W=1531 H= cs=''
+      CommandButton 'cmdtest27'                  L=6894 T=1522 W=1531 H= cs=''
+      CommandButton 'cmdtest28'                  L=6894 T=1815 W=1531 H= cs=''
+      CommandButton 'cmdtest29'                  L=6894 T=2108 W=1531 H= cs=''
+== frm_Arsredovisning | view=single | w=6994 inH=None | nav=- recsel=-
+   RS: 
+   ORD: 
+   [Label] h=
+   [CommandButton] h=283
+   [OptionGroup] h=1701
+   [Section] h=5952
+      CommandButton 'cmddebetminuskredit'        L=2554 T=687 W=1531 H= cs=''
+      OptionGroup  'Frame1'                     L=2381 T=460 W=1930 H=1007 cs=''
+      OptionGroup  'Frame3'                     L=2267 T=1757 W=2710 H=1082 cs=''
+      CommandButton 'cmdArsRedovRad'             L=2834 T=2040 W=1531 H= cs=''
+      CommandButton 'cmdPerArsredoKonto'         L=2834 T=2324 W=1531 H= cs=''
+      CommandButton 'cmdPerSkattekonto'          L=2834 T=3118 W=1531 H= cs=''
+== frm_Betalsatt | view=single | w=3396 inH=None | nav=- recsel=-
+   RS: Betalsatt
+   ORD: 
+   [Label] h=
+   [Rectangle] h=850
+   [Line] h=
+   [Image] h=1701
+   [CommandButton] h=283
+   [OptionButton] h=
+   [CheckBox] h=
+   [OptionGroup] h=1701
+   [BoundObjectFrame] h=2835
+   [TextBox] h=
+   [ListBox] h=1417
+   [ComboBox] h=
+   [Subform] h=1701
+   [UnboundObjectFrame] h=2835
+   [ToggleButton] h=283
+   [FormHeader] h=414
+      Label        'Betalsatt Label'            L=57 T=57 W=915 H=300 cs=''
+      Label        'Beskrivning Label'          L=1029 T=57 W=2310 H=300 cs=''
+   [Section] h=384
+      TextBox      'Betalsatt'                  L=57 T=57 W=915 H=270 cs='Betalsatt'
+      TextBox      'Beskrivning'                L=1029 T=57 W=2310 H=270 cs='Beskrivning'
+   [FormFooter] h=0
+== frm_Bokf├╢rings├Ñr | view=single | w=3435 inH=None | nav=- recsel=-
+   RS: Bokf├╢ringsar
+   ORD: Bokf├╢ringsar.Bokforingsar
+   [Label] h=
+   [Rectangle] h=850
+   [Line] h=
+   [Image] h=1701
+   [CommandButton] h=283
+   [OptionButton] h=
+   [CheckBox] h=
+   [OptionGroup] h=1701
+   [BoundObjectFrame] h=2835
+   [TextBox] h=
+   [ListBox] h=1417
+   [ComboBox] h=
+   [Subform] h=1701
+   [UnboundObjectFrame] h=2835
+   [ToggleButton] h=283
+   [FormHeader] h=354
+      Label        'Bokf├╢rings├Ñr Label'         L=57 T=57 W=960 H=240 cs=''
+      Label        'Start Label'                L=1074 T=57 W=825 H=240 cs=''
+      Label        'Slut Label'                 L=1956 T=57 W=825 H=240 cs=''
+      Label        'St├ñngt Label'               L=2838 T=57 W=540 H=240 cs=''
+   [Section] h=369
+      TextBox      'Bokf├╢rings├Ñr'               L=57 T=57 W=960 H=255 cs='Bokforingsar'
+      TextBox      'Start'                      L=1074 T=57 W=825 H=255 cs='Start'
+      TextBox      'Slut'                       L=1956 T=57 W=825 H=255 cs='Slut'
+      CheckBox     'St├ñngt'                     L=2838 T=57 W= H= cs='OmStangt'
+   [FormFooter] h=0
+== frm_Enhet | view=single | w=3666 inH=None | nav=- recsel=-
+   RS: Enhet
+   ORD: 
+   [Label] h=
+   [Rectangle] h=850
+   [Line] h=
+   [Image] h=1701
+   [CommandButton] h=283
+   [OptionButton] h=
+   [CheckBox] h=
+   [OptionGroup] h=1701
+   [BoundObjectFrame] h=2835
+   [TextBox] h=
+   [ListBox] h=1417
+   [ComboBox] h=
+   [Subform] h=1701
+   [UnboundObjectFrame] h=2835
+   [ToggleButton] h=283
+   [FormHeader] h=354
+      Label        'Enhet Label'                L=57 T=57 W=1185 H=240 cs=''
+      Label        'Beskrivning Label'          L=1299 T=57 W=2310 H=240 cs=''
+   [Section] h=369
+      TextBox      'Enhet'                      L=57 T=57 W=1185 H=255 cs='Enhet'
+      TextBox      'Beskrivning'                L=1299 T=57 W=2310 H=255 cs='Beskrivning'
+   [FormFooter] h=0
+== frm_Faktura | view=single | w=8091 inH=None | nav=- recsel=-
+   RS: SELECT DISTINCTROW Faktura.* FROM Faktura ORDER BY Faktura.Fakturanummer DESC; 
+   ORD: [frm_Faktura].[Fakturadatum] DESC, [frm_Faktura].[Fakturanummer] DESC, [frm_Fakt
+   [Label] h=
+   [Rectangle] h=850
+   [Line] h=
+   [Image] h=1701
+   [CommandButton] h=283
+   [OptionButton] h=
+   [CheckBox] h=
+   [OptionGroup] h=1701
+   [BoundObjectFrame] h=2835
+   [TextBox] h=
+   [ListBox] h=1417
+   [ComboBox] h=
+   [Subform] h=1701
+   [UnboundObjectFrame] h=2835
+   [ToggleButton] h=283
+   [FormHeader] h=283
+      CommandButton 'cmdPrint'                   L=5272 T= W=891 H= cs=''
+      CommandButton 'cmd_godkann'                L=6122 T= W=891 H= cs=''
+      CommandButton 'cmd_projekt'                L=7029 T= W=891 H= cs=''
+      CommandButton 'cmd_radantal'               L=4365 T= W=891 H= cs=''
+   [Section] h=5739
+      TextBox      'Fakturanummer'              L=1677 T=397 W=1215 H=255 cs='Fakturanummer'
+      TextBox      'Fakturadatum'               L=1677 T=739 W=1245 H=255 cs='Fakturadatum'
+      TextBox      'F├╢rfallodatum'              L=5702 T=736 W=1155 H=255 cs='Forfallodatum'
+      ComboBox     'Kundnummer'                 L=5702 T=396 W=930 H=255 cs='Kundnummer' rowsrc=SELECT DISTINCTROW Kund.Kundnummer, Kund.Kundnamn FROM Kund ORDER BY K bound= cols=2
+      TextBox      'Box'                        L=1677 T=1362 W=2310 H=255 cs='Box'
+      TextBox      'Postnummer'                 L=1677 T=1692 W=645 H=255 cs='Postnummer'
+      TextBox      'Ort'                        L=2381 T=1692 W=1590 H=255 cs='Ort'
+      Subform      'Fakturarader'               L=56 T=3174 W=7425 H=2565 cs='' src=Form.frm_sub_Fakturarader link=Fakturanummer/Fakturanummer
+      ComboBox     'Kundnamn'                   L=1701 T=1020 W=2271 H= cs='Kundnamn' rowsrc=SELECT DISTINCTROW Kund.Kundnamn, Kund.Kundnummer FROM Kund ORDER BY K bound= cols=2
+      ComboBox     'Projekt'                    L=5721 T=1065 W=1146 H= cs='Projekt' rowsrc=SELECT Projekt.Kod, Projekt.Kundnr, Projekt.StartFrom, Projekt.TillOch bound= cols=3
+      TextBox      'VarReferens'                L=5726 T=1360 W= H= cs='VarReferens'
+      TextBox      'ErRefForN'                  L=5726 T=1700 W= H= cs='ErRefForN'
+      TextBox      'ErRefEfterN'                L=5726 T=2040 W= H= cs='ErRefEfterN'
+      TextBox      'Kommentar'                  L=56 T=2370 W=7491 H=690 cs='Kommentar'
+      Label        'EtikettBokf'                L=56 T=56 W=1474 H=284 cs=''
+   [FormFooter] h=1133
+      TextBox      'Belopp Exkl moms'           L=5757 T= W=1560 H=255 cs='Belopp Exkl moms'
+      TextBox      'Moms Kr'                    L=5755 T=340 W=1560 H=255 cs='Moms Kr'
+      TextBox      'Belopp Inkl Moms Kr'        L=5782 T=680 W=1521 H= cs='Belopp Inkl Moms Kr'
+      TextBox      'Momssats'                   L=4365 T=340 W=846 H= cs='Momssats'
+      Label        'Etikett43'                  L=5272 T=340 W=435 H=225 cs=''
+== frm_Faktura_ok_utskrift | view=single | w=8841 inH=None | nav=- recsel=-
+   RS: SELECT Faktura.*, * FROM Faktura ORDER BY Faktura.Kundnamn; 
+   ORD: 
+   [Label] h=
+   [Rectangle] h=850
+   [Line] h=
+   [Image] h=1701
+   [CommandButton] h=283
+   [OptionButton] h=
+   [CheckBox] h=
+   [OptionGroup] h=1701
+   [BoundObjectFrame] h=2835
+   [TextBox] h=
+   [ListBox] h=1417
+   [ComboBox] h=
+   [Subform] h=1701
+   [UnboundObjectFrame] h=2835
+   [ToggleButton] h=283
+   [FormHeader] h=1590
+      Label        'Fakturanummer Label'        L=-45 T=60 W=1020 H=510 cs=''
+      Label        'Kundnamn Label'             L=1275 T=60 W=1350 H=510 cs=''
+      Label        'Label54'                    L=4110 T=75 W=975 H=510 cs=''
+      CommandButton 'cmdPrint'                   L=7426 T=850 W=891 H= cs=''
+      ComboBox     'cmbKundnamn'                L=1275 T=630 W=1686 H= cs='' rowsrc=SELECT DISTINCTROW kund.Kundnamn, kund.Kundnummer, kund.Ort FROM kund  bound= cols=3
+      CommandButton 'cmdS├╢k'                     L=6406 T=850 W=891 H= cs=''
+      CommandButton 'cmdSortera'                 L=6406 T=1165 W=891 H= cs=''
+      ComboBox     'cmbSortKundnamn'            L=1275 T=945 W=1716 H= cs='' rowsrc=\"I f├╢rsta hand\";\"I andra hand\";\"I tredje hand\";\"I fj├ñrde hand\" bound= cols=
+      ComboBox     'cmbSortUtskriftsdatum'      L=5175 T=960 W=891 H= cs='' rowsrc=\"I f├╢rsta hand\";\"I andra hand\";\"I tredje hand\";\"I fj├ñrde hand\" bound= cols=
+      CheckBox     'cbx_Fakturanr'              L=120 T=1245 W= H= cs=''
+      CheckBox     'cbx_Kundnamn'               L=1275 T=1245 W= H= cs=''
+      CheckBox     'cbx_Utskriftsdatum'         L=5175 T=1305 W= H= cs=''
+      TextBox      'S├╢kFakturanr'               L=45 T=645 W=561 H= cs=''
+      ComboBox     'cmbSortFakturanr'           L=30 T=930 W=846 H= cs='' rowsrc=\"I f├╢rsta hand\";\"I andra hand\";\"I tredje hand\";\"I fj├ñrde hand\" bound= cols=
+      TextBox      'S├╢kUtskriftsdatum'          L=5175 T=690 W=891 H= cs=''
+      CommandButton 'cmd_godkann'                L=7455 T=1185 W=891 H= cs=''
+   [Section] h=405
+      TextBox      'Fakturanummer'              L=57 T=57 W=570 H=270 cs='Fakturanummer'
+      TextBox      'Kundnamn'                   L=1275 T=57 W=2913 H=270 cs='Kundnamn'
+      CheckBox     'Godkann'                    L=4785 T=75 W= H= cs='Godkann'
+      TextBox      'Utskriftsdatum'             L=5175 T=75 W=891 H= cs='Utskriftsdatum'
+      TextBox      'Belopp Inkl Moms Kr'        L=4155 T=75 W=246 H= cs='Belopp Inkl Moms Kr'
+      TextBox      'Moms Kr'                    L=4455 T=150 W=201 H= cs='Moms Kr'
+   [FormFooter] h=0
+== frm_Inst├ñllningar | view=single | w=7380 inH=None | nav=NotDefault recsel=NotDefault
+   RS: Installningar
+   ORD: 
+   [Label] h=
+   [Rectangle] h=850
+   [Line] h=
+   [Image] h=1701
+   [CommandButton] h=283
+   [OptionButton] h=
+   [CheckBox] h=
+   [OptionGroup] h=1701
+   [BoundObjectFrame] h=2835
+   [TextBox] h=
+   [ListBox] h=1417
+   [ComboBox] h=
+   [Subform] h=1701
+   [UnboundObjectFrame] h=2835
+   [ToggleButton] h=283
+   [FormHeader] h=0
+   [Section] h=4094
+      TextBox      'Bokf├╢rings├Ñr from'          L=2180 T=120 W=1515 H=255 cs='Bokforingsar from'
+      TextBox      'Bokf├╢rings├Ñr tom'           L=2180 T=462 W=1515 H=255 cs='Bokforingsar tom'
+      TextBox      'Bolagsnamn'                 L=2180 T=804 W=2310 H=255 cs='Bolagsnamn'
+      TextBox      'Organisationsnr'            L=2180 T=1146 W=1560 H=255 cs='Organisationsnr'
+      OptionGroup  'Frame8'                     L=90 T=1673 W=6996 H=2421 cs=''
+      ComboBox     'KontoIngMoms'               L=2180 T=1816 W=1221 H= cs='KontoIngMoms' rowsrc=SELECT DISTINCTROW konto.Konto, konto.Benamning FROM konto ORDER BY ko bound= cols=2
+      ComboBox     'KontoUtgMoms'               L=2180 T=2111 W=1221 H= cs='KontoUtgMoms' rowsrc=SELECT DISTINCTROW konto.Konto, konto.Benamning FROM konto ORDER BY ko bound= cols=2
+      ComboBox     'KontoMomsAvstamning'        L=2180 T=2421 W=1221 H= cs='KontoMomsAvstamning' rowsrc=SELECT DISTINCTROW konto.Konto, konto.Benamning FROM konto ORDER BY ko bound= cols=2
+      ComboBox     'KontoIntakterFrom'          L=2180 T=2715 W=1221 H= cs='KontoIntakterFrom' rowsrc=SELECT DISTINCTROW konto.Konto, konto.Benamning FROM konto ORDER BY ko bound= cols=2
+      ComboBox     'KontoIntakterTom'           L=2180 T=3035 W=1221 H= cs='KontoIntakterTom' rowsrc=SELECT DISTINCTROW konto.Konto, konto.Benamning FROM konto ORDER BY ko bound= cols=2
+      ComboBox     'KontoFordranFrom'           L=2153 T=3345 W=1221 H= cs='KontoFordranFrom' rowsrc=SELECT DISTINCTROW konto.Konto, konto.Benamning FROM konto ORDER BY ko bound= cols=2
+      ComboBox     'KontoFordranTom'            L=2153 T=3675 W=1251 H= cs='KontoFordranTom' rowsrc=SELECT DISTINCTROW konto.Konto, konto.Benamning FROM konto ORDER BY ko bound= cols=2
+      ComboBox     'KontoFordranKund'           L=5220 T=3345 W=1326 H= cs='KontoFordranKund' rowsrc=SELECT DISTINCTROW konto.Konto, konto.Benamning FROM konto ORDER BY ko bound= cols=2
+      ComboBox     'KontoIntakterKund'          L=5205 T=2715 W=1326 H= cs='KontoIntakterKund' rowsrc=SELECT DISTINCTROW konto.Konto, konto.Benamning FROM konto ORDER BY ko bound= cols=2
+   [FormFooter] h=0
+== frm_Konto | view=single | w=9626 inH=None | nav=- recsel=-
+   RS: Konto
+   ORD: [Konto].[Konto]
+   [Label] h=
+   [Rectangle] h=850
+   [Line] h=
+   [Image] h=1701
+   [CommandButton] h=283
+   [OptionButton] h=
+   [CheckBox] h=
+   [OptionGroup] h=1701
+   [BoundObjectFrame] h=2835
+   [TextBox] h=
+   [ListBox] h=1417
+   [ComboBox] h=
+   [Subform] h=1701
+   [UnboundObjectFrame] h=2835
+   [ToggleButton] h=283
+   [FormHeader] h=360
+      Label        'Konto Label'                L=57 T=57 W=900 H=240 cs=''
+      Label        'Ben├ñmning Label'            L=2777 T=57 W=2280 H=240 cs=''
+      Label        'IB Debet Kr Label'          L=5114 T=57 W=2280 H=240 cs=''
+      Label        'IB Kredit Kr Label'         L=7451 T=57 W=2175 H=240 cs=''
+      Label        'Label11'                    L=1080 T=60 W=1635 H=240 cs=''
+   [Section] h=375
+      TextBox      'Konto'                      L=57 T=57 W=900 H=255 cs='Konto'
+      TextBox      'Ben├ñmning'                  L=2777 T=57 W=2280 H=255 cs='Benamning'
+      TextBox      'IB Debet Kr'                L=5114 T=57 W=2280 H=255 cs='IB Debet Kr'
+      TextBox      'IB Kredit Kr'               L=7451 T=57 W=2175 H=255 cs='IB Kredit Kr'
+      TextBox      'arsredovisningsrad'         L=1080 T=60 W=1635 H=255 cs='arsredovisningsrad'
+   [FormFooter] h=0
+== frm_Kostnadsbarare | view=single | w=3666 inH=None | nav=- recsel=-
+   RS: Kostnadsbarare
+   ORD: 
+   [Label] h=
+   [Rectangle] h=850
+   [Line] h=
+   [Image] h=1701
+   [CommandButton] h=283
+   [OptionButton] h=
+   [CheckBox] h=
+   [OptionGroup] h=1701
+   [BoundObjectFrame] h=2835
+   [TextBox] h=
+   [ListBox] h=1417
+   [ComboBox] h=
+   [Subform] h=1701
+   [UnboundObjectFrame] h=2835
+   [ToggleButton] h=283
+   [FormHeader] h=354
+      Label        'Kostnadsbarare Label'       L=57 T=57 W=1185 H=240 cs=''
+      Label        'Beskrivning Label'          L=1299 T=57 W=2310 H=240 cs=''
+   [Section] h=369
+      TextBox      'Kostnadsbarare'             L=57 T=57 W=1185 H=255 cs='Kostnadsbarare'
+      TextBox      'Beskrivning'                L=1299 T=57 W=2310 H=255 cs='Beskrivning'
+   [FormFooter] h=0
+== frm_Kund | view=single | w=8981 inH=None | nav=- recsel=-
+   RS: SELECT DISTINCTROW Kund.* FROM Kund ORDER BY Kund.Kundnummer; 
+   ORD: Kundnummer DESC
+   [Label] h=
+   [Rectangle] h=850
+   [Line] h=
+   [Image] h=1701
+   [CommandButton] h=283
+   [OptionButton] h=
+   [CheckBox] h=
+   [OptionGroup] h=1701
+   [BoundObjectFrame] h=2835
+   [TextBox] h=
+   [ListBox] h=1417
+   [ComboBox] h=
+   [Subform] h=1701
+   [UnboundObjectFrame] h=2835
+   [ToggleButton] h=283
+   [FormHeader] h=0
+   [Section] h=5399
+      TextBox      'Kundnummer'                 L=1677 T=114 W=900 H=255 cs='Kundnummer'
+      TextBox      'Kundnamn'                   L=6122 T=170 W=2310 H=255 cs='Kundnamn'
+      TextBox      'Box'                        L=1677 T=540 W=2310 H=255 cs='Box'
+      TextBox      'Postnummer'                 L=1677 T=882 W=705 H=255 cs='Postnummer'
+      TextBox      'Ort'                        L=2437 T=875 W=1545 H=255 cs='Ort'
+      TextBox      'Kont Pers F├╢rnamn'          L=1677 T=1556 W=1830 H=255 cs='Kont Pers Fornamn'
+      TextBox      'Kont PersEfternamn'         L=6122 T=1612 W=1815 H=255 cs='Kont PersEfternamn'
+      Label        'Label19'                    L=56 T=1272 W=840 H=210 cs=''
+      Subform      'frm_sub_Kontaktperson'      L=60 T=2759 W=8415 H=2550 cs='' src=Form.frm_sub_Kontaktperson link=Kundnummer/Kundnummer
+      TextBox      'F├╢rfallodagar'              L=6122 T=566 W=681 H= cs='Forfallodagar'
+      TextBox      'IBKredit'                   L=6122 T=907 W= H= cs='IBKredit'
+      TextBox      'Kommentar'                  L=1677 T=1875 W=6315 H=510 cs='Kommentar'
+   [FormFooter] h=0
+== frm_Landskod | view=single | w=3261 inH=None | nav=- recsel=-
+   RS: Landskod
+   ORD: 
+   [Label] h=
+   [Rectangle] h=850
+   [Line] h=
+   [Image] h=1701
+   [CommandButton] h=283
+   [OptionButton] h=
+   [CheckBox] h=
+   [OptionGroup] h=1701
+   [BoundObjectFrame] h=2835
+   [TextBox] h=
+   [ListBox] h=1417
+   [ComboBox] h=
+   [Subform] h=1701
+   [UnboundObjectFrame] h=2835
+   [ToggleButton] h=283
+   [FormHeader] h=354
+      Label        'Landskod Label'             L=57 T=57 W=780 H=240 cs=''
+      Label        'Land Label'                 L=894 T=57 W=2310 H=240 cs=''
+   [Section] h=369
+      TextBox      'Landskod'                   L=57 T=57 W=780 H=255 cs='Landskod'
+      TextBox      'Land'                       L=894 T=57 W=2310 H=255 cs='Land'
+   [FormFooter] h=0
+== frm_LevFaktura | view=single | w=9435 inH=None | nav=- recsel=-
+   RS: LevFaktura
+   ORD: 
+   [Label] h=
+   [Rectangle] h=850
+   [Line] h=
+   [Image] h=1701
+   [CommandButton] h=283
+   [OptionButton] h=
+   [CheckBox] h=
+   [OptionGroup] h=1701
+   [BoundObjectFrame] h=2835
+   [TextBox] h=
+   [ListBox] h=1417
+   [ComboBox] h=
+   [Subform] h=1701
+   [UnboundObjectFrame] h=2835
+   [ToggleButton] h=283
+   [FormHeader] h=0
+   [Section] h=4755
+      TextBox      'LevFakturanummer'           L=1833 T=126 W=1035 H=270 cs='LevFakturanummer'
+      TextBox      'Fakturadatum'               L=1848 T=471 W=960 H=270 cs='Fakturadatum'
+      TextBox      'Forfallodatum'              L=5811 T=450 W=1140 H=270 cs='Forfallodatum'
+      TextBox      'Utskriftsdatum'             L=5811 T=792 W=1140 H=270 cs='Utskriftsdatum'
+      ComboBox     'Leverant├╢rsnummer'          L=1854 T=786 W=960 H=270 cs='Leverant├╢rsnummer' rowsrc=SELECT DISTINCTROW leverantor.Leverantorsnummer, leverantor.Adress FRO bound= cols=2
+      TextBox      'Belopp Exkl moms'           L=1854 T=1158 W=1215 H=270 cs='Belopp Exkl moms'
+      TextBox      'Moms Kr'                    L=1854 T=1500 W=1215 H=270 cs='Moms Kr'
+      TextBox      'Belopp Inkl Moms Kr'        L=1854 T=1866 W=1215 H=270 cs='Belopp Inkl Moms Kr'
+      CheckBox     'Godkann'                    L=5811 T=105 W= H= cs='Godkann'
+      Subform      'rader'                      L=105 T=2610 W=8445 H=1590 cs='' src=Form.frm_sub_LevFakturaRad link=LevFakturanummer/LevFakturanummer
+   [FormFooter] h=0
+== frm_Leverantor | view=single | w=5499 inH=None | nav=- recsel=-
+   RS: Leverantor
+   ORD: 
+   [Label] h=
+   [Rectangle] h=850
+   [Line] h=
+   [Image] h=1701
+   [CommandButton] h=283
+   [OptionButton] h=
+   [CheckBox] h=
+   [OptionGroup] h=1701
+   [BoundObjectFrame] h=2835
+   [TextBox] h=
+   [ListBox] h=1417
+   [ComboBox] h=
+   [Subform] h=1701
+   [UnboundObjectFrame] h=2835
+   [ToggleButton] h=283
+   [FormHeader] h=0
+   [Section] h=3004
+      TextBox      'Leverantorsnummer'          L=2073 T=113 W=915 H=270 cs='Leverantorsnummer'
+      TextBox      'Namn'                       L=2073 T=455 W=3060 H=270 cs='Namn'
+      TextBox      'Adress'                     L=2073 T=797 W=3060 H=270 cs='Adress'
+      TextBox      'Postnummer'                 L=2073 T=1139 W=915 H=270 cs='Postnummer'
+      TextBox      'Ort'                        L=2073 T=1481 W=3060 H=270 cs='Ort'
+      ComboBox     'Land'                       L=2073 T=1823 W=810 H=270 cs='Land' rowsrc=SELECT DISTINCTROW landskod.Landskod, landskod.Land FROM landskod ORDE bound= cols=2
+      TextBox      'Telefonnummer'              L=2073 T=2165 W=1560 H=270 cs='Telefonnummer'
+      TextBox      'Telefax'                    L=2073 T=2507 W=1560 H=270 cs='Telefax'
+   [FormFooter] h=0
+== frm_MallVerifikat | view=single | w=8160 inH=None | nav=- recsel=-
+   RS: MallVerifikat
+   ORD: [MallVerifikat].[Anvands], [MallVerifikat].[Kortkod], [MallVerifikat].[Belopp100
+   [Label] h=
+   [Rectangle] h=850
+   [Line] h=
+   [Image] h=1701
+   [CommandButton] h=283
+   [OptionButton] h=
+   [CheckBox] h=
+   [OptionGroup] h=1701
+   [BoundObjectFrame] h=2835
+   [TextBox] h=
+   [ListBox] h=1417
+   [ComboBox] h=
+   [Subform] h=1701
+   [UnboundObjectFrame] h=2835
+   [ToggleButton] h=283
+   [FormHeader] h=0
+   [Section] h=6009
+      CheckBox     'OmDebet100Proc'             L=1676 T=510 W= H= cs='OmDebet100Proc'
+      TextBox      'Anv├ñnds'                    L=1676 T=857 W=4560 H=450 cs='Anvands'
+      TextBox      'Belopp100Proc'              L=1680 T=1380 W=1725 H=255 cs='Belopp100Proc'
+      TextBox      'Kortkod'                    L=1676 T=113 W=1035 H=270 cs='Kortkod'
+      CheckBox     'OmKundnrSpec'               L=3943 T=510 W= H= cs='OmKundnrSpec'
+      Subform      'frm_sub_MallTransaktioner'  L=120 T=2010 W=8040 H=3945 cs='' src=Form.frm_sub_MallTransaktioner link=Kortkod/Kortkod
+      ComboBox     'Konto100Proc'               L=4479 T=113 W=1821 H= cs='Konto100Proc' rowsrc=SELECT DISTINCTROW Konto, Konto & \" - \" & Benamning FROM konto ORDER bound= cols=2
+   [FormFooter] h=0
+== frm_Menyval | view=single | w=8964 inH=None | nav=- recsel=-
+   RS: SELECT DISTINCTROW Menyval.* FROM Menyval ORDER BY Menyval.Meny, Menyval.Menyval
+   ORD: Meny
+   [Label] h=
+   [Rectangle] h=850
+   [Line] h=
+   [Image] h=1701
+   [CommandButton] h=283
+   [OptionButton] h=
+   [CheckBox] h=
+   [OptionGroup] h=1701
+   [BoundObjectFrame] h=2835
+   [TextBox] h=
+   [ListBox] h=1417
+   [ComboBox] h=
+   [Subform] h=1701
+   [UnboundObjectFrame] h=2835
+   [ToggleButton] h=283
+   [FormHeader] h=1305
+      Label        'Menyvalsnr Label'           L=45 T=60 W=630 H=510 cs=''
+      Label        'Menyval Label'              L=741 T=57 W=855 H=300 cs=''
+      Label        'Meny Label'                 L=2250 T=57 W=1197 H=300 cs=''
+      Label        'Beskrivning Label'          L=4095 T=57 W=2394 H=300 cs=''
+      Label        'form1 Label'                L=6546 T=57 W=1197 H=300 cs=''
+      Label        'report Label'               L=6528 T=360 W=1251 H=300 cs=''
+      Label        'Label13'                    L=6525 T=675 W=1251 H=300 cs=''
+      Label        'Etikett15'                  L=6525 T=1005 W=1455 H=300 cs=''
+   [Section] h=1247
+      TextBox      'Menyvalsnr'                 L=57 T=57 W=627 H=270 cs='Menyvalsnr'
+      TextBox      'Menyval'                    L=741 T=57 W=1485 H=270 cs='Menyval'
+      ComboBox     'Meny'                       L=2250 T=57 W=1767 H=270 cs='Meny' rowsrc=SELECT DISTINCTROW meny.Meny, meny.Beskrivning FROM meny ORDER BY meny bound= cols=2
+      TextBox      'Beskrivning'                L=4095 T=57 W=2394 H=480 cs='Beskrivning'
+      TextBox      'form1'                      L=6546 T=57 W=2367 H=270 cs='form'
+      TextBox      'report'                     L=6543 T=345 W=2421 H=270 cs='report'
+      TextBox      'query'                      L=6540 T=645 W=2421 H=270 cs='query'
+      TextBox      'ShellFunction'              L=6540 T=945 W=2421 H=270 cs='ShellFunction'
+   [FormFooter] h=0
+== frm_Menyval_Pers_funkt | view=single | w=4860 inH=None | nav=- recsel=-
+   RS: SELECT DISTINCTROW Menyval_Pers_funkt.Personalfunktion, Menyval_Pers_funkt.Menyv
+   ORD: 
+   [Label] h=
+   [Rectangle] h=850
+   [Line] h=
+   [Image] h=1701
+   [CommandButton] h=283
+   [OptionButton] h=
+   [CheckBox] h=
+   [OptionGroup] h=1701
+   [BoundObjectFrame] h=2835
+   [TextBox] h=
+   [ListBox] h=1417
+   [ComboBox] h=
+   [Subform] h=1701
+   [UnboundObjectFrame] h=2835
+   [ToggleButton] h=283
+   [FormHeader] h=414
+      Label        'Personalfunktion Label'     L=57 T=57 W=2310 H=300 cs=''
+      Label        'Menyvalsnummer Label'       L=2424 T=57 W=2310 H=300 cs=''
+   [Section] h=384
+      ComboBox     'Personalfunktion'           L=57 T=57 W=2310 H=270 cs='Personalfunktion' rowsrc=SELECT DISTINCTROW personalfunktion.Personalfunktion AS Expr1, persona bound= cols=2
+      ComboBox     'Menyvalsnummer'             L=2424 T=57 W=2310 H=270 cs='Menyvalsnummer' rowsrc=SELECT DISTINCTROW Menyval.Menyvalsnr, Menyval.Menyval, Menyval.Meny,  bound= cols=4
+   [FormFooter] h=0
+== frm_Menyval_Person_underh├Ñll | view=single | w=6690 inH=None | nav=- recsel=-
+   RS: SELECT DISTINCTROW Menyval_Person.* FROM Menyval_Person; 
+   ORD: 
+   [Label] h=
+   [Rectangle] h=850
+   [Line] h=
+   [Image] h=1701
+   [CommandButton] h=283
+   [OptionButton] h=
+   [CheckBox] h=
+   [OptionGroup] h=1701
+   [BoundObjectFrame] h=2835
+   [TextBox] h=
+   [ListBox] h=1417
+   [ComboBox] h=
+   [Subform] h=1701
+   [UnboundObjectFrame] h=2835
+   [ToggleButton] h=283
+   [FormHeader] h=615
+      Label        'Anvandare Label'            L=57 T=57 W=1260 H=300 cs=''
+      Label        'Menyvalsnummer Label'       L=1341 T=60 W=1560 H=495 cs=''
+      Label        'AnvandAntal Label'          L=3765 T=30 W=1410 H=495 cs=''
+      Label        'AnvandSenast Label'         L=5130 T=30 W=1560 H=495 cs=''
+      Label        'Label8'                     L=3105 T=75 W=1200 H=540 cs=''
+   [Section] h=384
+      ComboBox     'Anvandare'                  L=57 T=57 W=1260 H=270 cs='Anvandare' rowsrc=SELECT DISTINCTROW Personal.Signatur, Personal.Fornamn, Personal.Efter bound= cols=
+      ComboBox     'Menyvalsnummer'             L=1335 T=57 W=1620 H=270 cs='Menyvalsnummer' rowsrc=SELECT DISTINCTROW [Menyval] & \" i meny \" & menyval.meny AS Val, Men bound=1 cols=3
+      TextBox      'AnvandAntal'                L=3861 T=57 W=1305 H=270 cs='AnvandAntal'
+      TextBox      'AnvandSenast'               L=5223 T=57 W=1455 H=270 cs='AnvandSenast'
+      CheckBox     'MakeCmd'                    L=3180 T=90 W= H= cs='MakeCmd'
+   [FormFooter] h=0
+== frm_Menyval_pers | view=single | w=8931 inH=None | nav=- recsel=-
+   RS: SELECT Menyval.Menyval, Menyval.Meny, Menyval.Beskrivning, Menyval_Person.Anvand
+   ORD: 
+   [Label] h=
+   [Rectangle] h=850
+   [Line] h=
+   [Image] h=1701
+   [CommandButton] h=283
+   [OptionButton] h=
+   [CheckBox] h=
+   [OptionGroup] h=1701
+   [BoundObjectFrame] h=2835
+   [TextBox] h=
+   [ListBox] h=1417
+   [ComboBox] h=
+   [Subform] h=1701
+   [UnboundObjectFrame] h=2835
+   [ToggleButton] h=283
+   [FormHeader] h=1725
+      Label        'Menyval Label'              L=45 T=390 W=1752 H=300 cs=''
+      Label        'Meny Label'                 L=1860 T=390 W=1479 H=300 cs=''
+      Label        'Beskrivning Label'          L=3375 T=390 W=2034 H=300 cs=''
+      Label        'AnvandAntal Label'          L=5472 T=390 W=795 H=510 cs=''
+      Label        'AnvandSenast Label'         L=6495 T=390 W=1110 H=510 cs=''
+      CommandButton 'cmdexecute'                 L=7695 T=375 W=1146 H= cs=''
+      ComboBox     'cmbMenyval'                 L=75 T=735 W= H= cs='' rowsrc=SELECT DISTINCTROW menyval.Menyval, menyval.Meny FROM menyval ORDER BY bound= cols=2
+      ComboBox     'cmbMeny'                    L=1830 T=750 W=1551 H= cs='' rowsrc=SELECT DISTINCTROW meny.Meny, meny.Beskrivning FROM meny ORDER BY meny bound= cols=2
+      CommandButton 'cmdS├╢k'                     L=7680 T=690 W=1146 H= cs=''
+      CommandButton 'cmdSortera'                 L=7650 T=1005 W=1146 H= cs=''
+      ComboBox     'cmbSortMenyval'             L=75 T=1065 W=1671 H= cs='' rowsrc=\"I f├╢rsta hand\";\"I andra hand\";\"I tredje hand\";\"I fj├ñrde hand\" bound= cols=
+      ComboBox     'cmbSortMeny'                L=1800 T=1065 W=1596 H= cs='' rowsrc=\"I f├╢rsta hand\";\"I andra hand\";\"I tredje hand\";\"I fj├ñrde hand\" bound= cols=
+      ComboBox     'cmbSortTimes'               L=5475 T=1065 W=786 H= cs='' rowsrc=\"I f├╢rsta hand\";\"I andra hand\";\"I tredje hand\";\"I fj├ñrde hand\" bound= cols=
+      ComboBox     'cmbSortUsed'                L=6495 T=1065 W=786 H= cs='' rowsrc=\"I f├╢rsta hand\";\"I andra hand\";\"I tredje hand\";\"I fj├ñrde hand\" bound= cols=
+      CheckBox     'cb_Menyval'                 L=105 T=1365 W= H= cs=''
+      CheckBox     'cb_Meny'                    L=1770 T=1365 W= H= cs=''
+      CheckBox     'cb_Times'                   L=5445 T=1395 W= H= cs=''
+      CheckBox     'cb_Used'                    L=6495 T=1410 W= H= cs=''
+   [Section] h=378
+      TextBox      'form1'                      L=7068 T=108 W=159 H=270 cs='form'
+      TextBox      'report'                     L=7038 T=108 W=264 H=270 cs='report'
+      TextBox      'Menyval'                    L=75 T=75 W=1737 H=270 cs='Menyval'
+      TextBox      'Beskrivning'                L=3375 T=57 W=2034 H=285 cs='Beskrivning'
+      TextBox      'AnvandAntal'                L=5475 T=75 W=720 H=270 cs='AnvandAntal'
+      TextBox      'AnvandSenast'               L=6510 T=60 W=1140 H=270 cs='AnvandSenast'
+      TextBox      'Meny'                       L=1860 T=60 W=1512 H=270 cs='Meny'
+   [FormFooter] h=60
+== frm_Personal | view=single | w=7920 inH=None | nav=- recsel=-
+   RS: Personal
+   ORD: 
+   [Label] h=
+   [Rectangle] h=850
+   [Line] h=
+   [Image] h=1701
+   [CommandButton] h=283
+   [OptionButton] h=
+   [CheckBox] h=
+   [OptionGroup] h=1701
+   [BoundObjectFrame] h=2835
+   [TextBox] h=
+   [ListBox] h=1417
+   [ComboBox] h=
+   [Subform] h=1701
+   [UnboundObjectFrame] h=2835
+   [ToggleButton] h=283
+   [FormHeader] h=414
+      Label        'Signatur Label'             L=57 T=57 W=798 H=300 cs=''
+      Label        'Fornamn Label'              L=912 T=57 W=1995 H=300 cs=''
+      Label        'Efternamn Label'            L=2964 T=57 W=1995 H=300 cs=''
+      Label        'Telefonnummer Label'        L=5016 T=57 W=1425 H=300 cs=''
+      Label        'Mobiltelefon Label'         L=6498 T=57 W=1365 H=300 cs=''
+   [Section] h=384
+      TextBox      'Signatur'                   L=57 T=57 W=798 H=270 cs='Signatur'
+      TextBox      'Fornamn'                    L=912 T=57 W=1995 H=270 cs='Fornamn'
+      TextBox      'Efternamn'                  L=2964 T=57 W=1995 H=270 cs='Efternamn'
+      TextBox      'Telefonnummer'              L=5016 T=57 W=1425 H=270 cs='Telefonnummer'
+      TextBox      'Mobiltelefon'               L=6498 T=57 W=1365 H=270 cs='Mobiltelefon'
+   [FormFooter] h=0
+== frm_Produkt | view=single | w=7920 inH=None | nav=- recsel=-
+   RS: Produkt
+   ORD: 
+   [Label] h=
+   [Rectangle] h=850
+   [Line] h=
+   [Image] h=1701
+   [CommandButton] h=283
+   [OptionButton] h=
+   [CheckBox] h=
+   [OptionGroup] h=1701
+   [BoundObjectFrame] h=2835
+   [TextBox] h=
+   [ListBox] h=1417
+   [ComboBox] h=
+   [Subform] h=1701
+   [UnboundObjectFrame] h=2835
+   [ToggleButton] h=283
+   [FormHeader] h=354
+      Label        'Produkt/Tj├ñnst Label'       L=57 T=57 W=1938 H=240 cs=''
+      Label        'Beskrivning Label'          L=2052 T=57 W=1938 H=240 cs=''
+      Label        'Enhet Label'                L=4047 T=57 W=1938 H=240 cs=''
+      Label        'Enhetspris Label'           L=6042 T=57 W=1821 H=240 cs=''
+   [Section] h=369
+      TextBox      'Produkt/Tj├ñnst'             L=57 T=57 W=1938 H=255 cs='Produkt/Tjanst'
+      TextBox      'Beskrivning'                L=2052 T=57 W=1938 H=255 cs='Beskrivning'
+      ComboBox     'Enhet'                      L=4047 T=57 W=1938 H=255 cs='Enhet' rowsrc=SELECT DISTINCTROW Enhet.Enhet, Enhet.Beskrivning FROM Enhet ORDER BY  bound= cols=2
+      TextBox      'Enhetspris'                 L=6042 T=57 W=1821 H=255 cs='Enhetspris'
+   [FormFooter] h=0
+== frm_Projekt | view=single | w=4815 inH=None | nav=- recsel=-
+   RS: Projekt
+   ORD: Projekt.Projektnr DESC
+   [Label] h=
+   [Rectangle] h=850
+   [Line] h=
+   [Image] h=1701
+   [CommandButton] h=283
+   [OptionButton] h=
+   [CheckBox] h=
+   [OptionGroup] h=1701
+   [BoundObjectFrame] h=2835
+   [TextBox] h=
+   [ListBox] h=1417
+   [ComboBox] h=
+   [Subform] h=1701
+   [UnboundObjectFrame] h=2835
+   [ToggleButton] h=283
+   [FormHeader] h=0
+   [Section] h=3898
+      TextBox      'Projektnummer'              L=1644 T=114 W=915 H=270 cs='Projektnr'
+      TextBox      'Beskrivning'                L=1644 T=850 W=2310 H=270 cs='Beskrivning'
+      ComboBox     'Kundnr'                     L=1644 T=1192 W=2925 H=270 cs='Kundnr' rowsrc=SELECT DISTINCTROW kund.Kundnummer, kund.Kundnamn, kund.Ort FROM kund  bound= cols=3
+      ComboBox     'Projektledare'              L=1644 T=1534 W=2925 H=270 cs='Projektledare' rowsrc=SELECT DISTINCTROW personal.Signatur, personal.Fornamn, personal.Efter bound= cols=3
+      TextBox      'StartFrom'                  L=1644 T=1876 W=2895 H=270 cs='StartFrom'
+      TextBox      'TillOchMed'                 L=1644 T=2218 W=2895 H=270 cs='TillOchMed'
+      TextBox      'timpris'                    L=1644 T=2608 W=2895 H=270 cs='Timpris'
+      TextBox      'Kod'                        L=1644 T=504 W=915 H=270 cs='Kod'
+      ComboBox     'VarReferens'                L=1644 T=2948 W=3051 H= cs='VarReferens' rowsrc=SELECT Personal.Signatur, [Fornamn] & \" \" & [Efternamn] AS Namn FROM bound= cols=2
+      ComboBox     'ErReferens'                 L=1644 T=3288 W=3171 H= cs='ErReferens' rowsrc=SELECT Kontaktperson_Kund.Radnummer, [Fornamn] & \" \" & [Efternamn] & bound= cols=2
+   [FormFooter] h=0
+== frm_Rapport | view=single | w=8617 inH=None | nav=- recsel=-
+   RS: Rapport
+   ORD: 
+   [Label] h=
+   [Rectangle] h=850
+   [Line] h=
+   [Image] h=1701
+   [CommandButton] h=283
+   [OptionButton] h=
+   [CheckBox] h=
+   [OptionGroup] h=1701
+   [BoundObjectFrame] h=2835
+   [TextBox] h=
+   [ListBox] h=1417
+   [ComboBox] h=
+   [Subform] h=1701
+   [UnboundObjectFrame] h=2835
+   [ToggleButton] h=283
+   [FormHeader] h=0
+   [Section] h=5725
+      TextBox      'Rapport'                    L=1677 T=114 W=975 H=270 cs='Rapport'
+      TextBox      'Ben├ñmning'                  L=1677 T=510 W=4560 H=450 cs='Benamning'
+      CheckBox     'OmTeckenv├ñndning'           L=1677 T=1023 W= H= cs='OmTeckenv├ñndning'
+      CheckBox     'OmKol2IB'                   L=3887 T=1016 W= H= cs='OmKol2IB'
+      TextBox      'Kommentar'                  L=1676 T=1357 W=4560 H=450 cs='Kommentar'
+      Subform      'RapportRad subform'         L= T=2110 W=8445 H=3450 cs='' src=Form.frm_sub_RapportRad link=Rapport/Rapport
+   [FormFooter] h=0
+== frm_Verifikation | view=single | w=9977 inH=None | nav=- recsel=-
+   RS: SELECT * FROM Verifikation ORDER BY Verifikation DESC; 
+   ORD: [frm_Verifikation].[Verifikation] DESC, [frm_Verifikation].[transaktionsdatum] D
+   [Label] h=
+   [Rectangle] h=850
+   [Line] h=
+   [Image] h=1701
+   [CommandButton] h=283
+   [OptionButton] h=
+   [CheckBox] h=
+   [OptionGroup] h=1701
+   [BoundObjectFrame] h=2835
+   [TextBox] h=
+   [ListBox] h=1417
+   [ComboBox] h=
+   [Subform] h=1701
+   [UnboundObjectFrame] h=2835
+   [ToggleButton] h=283
+   [FormHeader] h=1190
+      CommandButton 'cmdNy'                      L=510 T=793 W=966 H= cs=''
+      ComboBox     'cmbMall'                    L=516 T=480 W=3396 H= cs='' rowsrc=SELECT DISTINCTROW mallverifikat.Kortkod, mallverifikat.Anvands FROM m bound= cols=2
+      OptionGroup  'Frame22'                    L=225 T=60 W=3921 H=1101 cs=''
+      CommandButton 'cmd_Edit'                   L=1530 T=793 W=966 H= cs=''
+      OptionGroup  'F├ñlt25'                     L=4762 T=56 W=2736 H=1101 cs=''
+      CommandButton 'cmd_konto'                  L=4819 T=340 W=966 H= cs=''
+   [Section] h=4875
+      TextBox      'Verifikation'               L=1680 T=90 W=900 H=255 cs='Verifikation'
+      TextBox      'Beskrivning'                L=1620 T=680 W=7785 H=255 cs='Beskrivning'
+      TextBox      'transaktionsdatum'          L=1620 T=1022 W=1065 H=255 cs='transaktionsdatum'
+      TextBox      'Bokf├╢ringsdatum'            L=4535 T=1020 W=1140 H=255 cs='Bokforingsdatum'
+      Subform      'frm_sub_Transaktion'        L= T=1700 W=9930 H=2565 cs='' src=Form.frm_sub_Transaktion link=Verifikation/Verifikation
+      ComboBox     'Kundnummer'                 L=4530 T=90 W=2286 H= cs='Kundnummer' rowsrc=SELECT DISTINCTROW kund.Kundnummer, Kundnamn & \" - \" & Kundnummer AS bound= cols=2
+      ComboBox     'Fakturanr'                  L=4535 T=396 W=2271 H=255 cs='Fakturanr' rowsrc=SELECT DISTINCTROW faktura.Fakturanummer, faktura.Fakturadatum, faktur bound= cols=3
+      TextBox      'DebetKr'                    L=3401 T=4534 W=1320 H=255 cs='DebetKr'
+      TextBox      'KreditKr'                   L=4789 T=4528 W=1305 H=255 cs='KreditKr'
+      Label        'Label14'                    L=3401 T=4266 W=1320 H=255 cs=''
+   [FormFooter] h=0
+== frm_momsperioder | view=single | w=5295 inH=None | nav=- recsel=-
+   RS: SELECT DISTINCTROW Momsperioder.* FROM Momsperioder ORDER BY Momsperioder.Momspe
+   ORD: 
+   [Label] h=
+   [Rectangle] h=850
+   [Line] h=
+   [Image] h=1701
+   [CommandButton] h=283
+   [OptionButton] h=
+   [CheckBox] h=
+   [OptionGroup] h=1701
+   [BoundObjectFrame] h=2835
+   [TextBox] h=
+   [ListBox] h=1417
+   [ComboBox] h=
+   [Subform] h=1701
+   [UnboundObjectFrame] h=2835
+   [ToggleButton] h=283
+   [FormHeader] h=354
+      Label        'MomsperiodStart Label'      L=57 T=57 W=1260 H=240 cs=''
+      Label        'MomsperiodSlut Label'       L=1374 T=57 W=1200 H=240 cs=''
+      Label        'SenasteInbetDatum Label'    L=2631 T=57 W=1485 H=240 cs=''
+      Label        'Verifikationsnr Label'      L=4173 T=57 W=1065 H=240 cs=''
+   [Section] h=369
+      TextBox      'MomsperiodStart'            L=57 T=57 W=1260 H=255 cs='MomsperiodStart'
+      TextBox      'MomsperiodSlut'             L=1374 T=57 W=1200 H=255 cs='MomsperiodSlut'
+      TextBox      'SenasteInbetDatum'          L=2631 T=57 W=1485 H=255 cs='SenasteInbetDatum'
+      TextBox      'Verifikationsnr'            L=4173 T=57 W=1065 H=255 cs='Verifikationsnr'
+   [FormFooter] h=0
+== frm_skriv_momsrapport | view=single | w=3798 inH=None | nav=NotDefault recsel=NotDefault
+   RS: 
+   ORD: 
+   [Label] h=
+   [CommandButton] h=283
+   [TextBox] h=
+   [ListBox] h=1417
+   [Section] h=2551
+      ListBox      'ListMoms'                   L=226 T=623 W=3000 H= cs=''
+      CommandButton 'cmdPrint'                   L=2154 T=2154 W=1071 H= cs=''
+== frm_startup | view=single | w=4422 inH=None | nav=NotDefault recsel=NotDefault
+   RS: Installningar
+   ORD: 
+   [Label] h=
+   [CommandButton] h=283
+   [OptionGroup] h=1701
+   [TextBox] h=
+   [ListBox] h=1417
+   [ComboBox] h=
+   [Section] h=3458
+      TextBox      'Bolagsnamn'                 L=113 T=56 W= H= cs='Bolagsnamn'
+      OptionGroup  'Frame2'                     L=56 T=283 W=1311 H=2976 cs=''
+      CommandButton 'cmdFaktura'                 L=1625 T=930 W=1071 H= cs=''
+      CommandButton 'cmdInstallningar'           L=105 T=615 W=1071 H= cs=''
+      CommandButton 'cmdKund'                    L=1625 T=615 W=1071 H= cs=''
+      CommandButton 'cmdVer'                     L=1625 T=1240 W=1071 H= cs=''
+      OptionGroup  'Frame12'                    L=1470 T=283 W=1356 H=2976 cs=''
+      CommandButton 'cmdHuvudbok'                L=3105 T=930 W=1101 H= cs=''
+      CommandButton 'cmdReport'                  L=3105 T=615 W=1101 H= cs=''
+      OptionGroup  'Frame17'                    L=2948 T=288 W=1356 H=2961 cs=''
+      CommandButton 'cmdRepRad'                  L=3105 T=1590 W=1101 H= cs=''
+      ComboBox     'cmbReport'                  L=3090 T=1920 W=1116 H= cs='' rowsrc=SELECT DISTINCTROW Rapport.Rapport, Rapport.Benamning FROM Rapport ORD bound= cols=2
+      CommandButton 'cmdMomsRapport'             L=3105 T=1245 W=1116 H= cs=''
+      CommandButton 'cmdKundreskontra'           L=3030 T=2220 W=1221 H= cs=''
+      CommandButton 'cmdBokf├╢ring'               L=105 T=930 W=1056 H= cs=''
+      CommandButton 'cmdFakturering'             L=105 T=1275 W=1041 H= cs=''
+== frm_sub_Fakturarader | view=single | w=6916 inH=None | nav=- recsel=-
+   RS: SELECT DISTINCTROW Fakturarad.* FROM Fakturarad ORDER BY Fakturarad.Fakturanumme
+   ORD: 
+   [Label] h=
+   [Rectangle] h=850
+   [Line] h=
+   [Image] h=1701
+   [CommandButton] h=283
+   [OptionButton] h=
+   [CheckBox] h=
+   [OptionGroup] h=1701
+   [BoundObjectFrame] h=2835
+   [TextBox] h=
+   [ListBox] h=1417
+   [ComboBox] h=
+   [Subform] h=1701
+   [UnboundObjectFrame] h=2835
+   [ToggleButton] h=283
+   [FormHeader] h=453
+      Label        'Fakturanummer Label'        L=60 T=34 W=690 H=405 cs=''
+      Label        'Radnummer Label'            L=905 T=34 W=405 H=240 cs=''
+      Label        'Produkt/Tj├ñnst Label'       L=1360 T=31 W=1533 H=240 cs=''
+      Label        'Enhetspris Label'           L=3004 T=31 W=858 H=240 cs=''
+      Label        'Enhet Label'                L=3968 T=31 W=963 H=240 cs=''
+      Label        'Summa Kr Label'             L=5732 T=34 W=1140 H=405 cs=''
+      Label        'Etikett12'                  L=5045 T=30 W=480 H=240 cs=''
+   [Section] h=369
+      ComboBox     'Fakturanummer'              L=57 T=57 W=693 H=255 cs='Fakturanummer' rowsrc=SELECT DISTINCTROW Faktura.Fakturanummer, Faktura.Kundnummer, Faktura. bound= cols=3
+      TextBox      'Radnummer'                  L=737 T=57 W=570 H=255 cs='Radnummer'
+      ComboBox     'Produkt/Tj├ñnst'             L=1360 T=57 W=1353 H=255 cs='Produkt/Tjanst' rowsrc=SELECT DISTINCTROW Produkt.* FROM Produkt ORDER BY Produkt.[Produkt/Tj bound= cols=4
+      TextBox      'Enhetspris'                 L=2839 T=57 W=1023 H=255 cs='Enhetspris'
+      ComboBox     'Enhet'                      L=3968 T=57 W=963 H=255 cs='Enhet' rowsrc=SELECT DISTINCTROW Enhet.Enhet, Enhet.Beskrivning FROM Enhet ORDER BY  bound= cols=2
+      TextBox      'Summa Kr'                   L=5726 T=57 W=1149 H=255 cs='Summa Kr'
+      TextBox      'Antal'                      L=4989 T=56 W=681 H= cs='Antal'
+   [FormFooter] h=0
+== frm_sub_Kontaktperson | view=continuous | w=7884 inH=None | nav=- recsel=-
+   RS: SELECT DISTINCTROW * FROM Kontaktperson_kund; 
+   ORD: 
+   [Label] h=
+   [Rectangle] h=850
+   [Line] h=
+   [Image] h=1701
+   [CommandButton] h=283
+   [OptionButton] h=
+   [CheckBox] h=
+   [OptionGroup] h=1701
+   [BoundObjectFrame] h=2835
+   [TextBox] h=
+   [ListBox] h=1417
+   [ComboBox] h=
+   [Subform] h=1701
+   [UnboundObjectFrame] h=2835
+   [ToggleButton] h=283
+   [FormHeader] h=354
+      Label        'F├╢rnamn Label'              L=57 T=57 W=2223 H=240 cs=''
+      Label        'Efternamn Label'            L=2337 T=57 W=2223 H=240 cs=''
+      Label        'Kundnummer Label'           L=4617 T=57 W=2223 H=240 cs=''
+      Label        'Radnummer Label'            L=6897 T=57 W=930 H=240 cs=''
+   [Section] h=369
+      TextBox      'F├╢rnamn'                    L=57 T=57 W=2223 H=255 cs='Fornamn'
+      TextBox      'Efternamn'                  L=2337 T=57 W=2223 H=255 cs='Efternamn'
+      ComboBox     'Kundnummer'                 L=4617 T=57 W=2223 H=255 cs='Kundnummer' rowsrc=SELECT DISTINCTROW Kund.Kundnummer, Kund.Kundnamn FROM Kund ORDER BY K bound= cols=2
+      TextBox      'Radnummer'                  L=6897 T=57 W=930 H=255 cs='Radnummer'
+   [FormFooter] h=0
+== frm_sub_LevFakturaRad | view=single | w=7920 inH=None | nav=- recsel=-
+   RS: LevFakturaRad
+   ORD: 
+   [Label] h=
+   [Rectangle] h=850
+   [Line] h=
+   [Image] h=1701
+   [CommandButton] h=283
+   [OptionButton] h=
+   [CheckBox] h=
+   [OptionGroup] h=1701
+   [BoundObjectFrame] h=2835
+   [TextBox] h=
+   [ListBox] h=1417
+   [ComboBox] h=
+   [Subform] h=1701
+   [UnboundObjectFrame] h=2835
+   [ToggleButton] h=283
+   [FormHeader] h=570
+      Label        'Radnummer Label'            L=60 T=60 W=735 H=510 cs=''
+      Label        'Produkt/Tjanst Label'       L=840 T=60 W=1260 H=510 cs=''
+      Label        'Enhetspris Label'           L=2157 T=57 W=1254 H=300 cs=''
+      Label        'Enhet Label'                L=3468 T=57 W=1254 H=300 cs=''
+      Label        'Summa Kr Label'             L=5385 T=57 W=1254 H=300 cs=''
+      Label        'Antal Label'                L=4830 T=57 W=510 H=300 cs=''
+   [Section] h=384
+      TextBox      'Radnummer'                  L=105 T=57 W=684 H=270 cs='Radnummer'
+      ComboBox     'Produkt/Tjanst'             L=846 T=57 W=1254 H=270 cs='Produkt/Tjanst' rowsrc=SELECT DISTINCTROW Produkt.[Produkt/Tjanst], Produkt.Beskrivning FROM  bound= cols=2
+      TextBox      'Enhetspris'                 L=2157 T=57 W=1254 H=270 cs='Enhetspris'
+      ComboBox     'Enhet'                      L=3468 T=57 W=1254 H=270 cs='Enhet' rowsrc=SELECT DISTINCTROW Enhet.Enhet, Enhet.Beskrivning FROM Enhet ORDER BY  bound= cols=2
+      TextBox      'Summa Kr'                   L=5385 T=57 W=1254 H=270 cs='Summa Kr'
+      TextBox      'Antal'                      L=4830 T=57 W=510 H=270 cs='Antal'
+   [FormFooter] h=0
+== frm_sub_MallTransaktioner | view=single | w=6737 inH=None | nav=- recsel=-
+   RS: MallTransaktioner
+   ORD: 
+   [Label] h=
+   [Rectangle] h=850
+   [Line] h=
+   [Image] h=1701
+   [CommandButton] h=283
+   [OptionButton] h=
+   [CheckBox] h=
+   [OptionGroup] h=1701
+   [BoundObjectFrame] h=2835
+   [TextBox] h=
+   [ListBox] h=1417
+   [ComboBox] h=
+   [Subform] h=1701
+   [UnboundObjectFrame] h=2835
+   [ToggleButton] h=283
+   [FormHeader] h=354
+      Label        'Radnr Label'                L=56 T=57 W=729 H=240 cs=''
+      Label        'DebetProc Label'            L=795 T=57 W=957 H=240 cs=''
+      Label        'KreditProc Label'           L=1814 T=57 W=957 H=240 cs=''
+      Label        'Konto Label'                L=2851 T=57 W=1929 H=240 cs=''
+      Label        'Kostnadsb├ñrare Label'       L=5045 T=57 W=1692 H=240 cs=''
+   [Section] h=340
+      TextBox      'Kortkod'                    L=60 T=60 W=102 H=255 cs='Kortkod'
+      TextBox      'Radnr'                      L=56 T=57 W=729 H=255 cs='Radnr'
+      TextBox      'DebetProc'                  L=795 T=57 W=957 H=255 cs='DebetProc'
+      TextBox      'KreditProc'                 L=1814 T=57 W=957 H=255 cs='KreditProc'
+      ComboBox     'Kostnadsb├ñrare'             L=5045 T=57 W=1692 H=255 cs='Kostnadsb├ñrare' rowsrc=SELECT DISTINCTROW Kostnadsb├ñrare.Kostnadsb├ñrare, Kostnadsb├ñrare.Beskr bound= cols=2
+      ComboBox     'Konto'                      L=2834 T=60 W=2046 H= cs='Konto' rowsrc=SELECT DISTINCTROW Konto, Konto & \"- \" & Benamning FROM konto ORDER  bound= cols=2
+   [FormFooter] h=0
+== frm_sub_RapportRad | view=continuous | w=7920 inH=None | nav=- recsel=-
+   RS: SELECT DISTINCTROW RapportRad.* FROM RapportRad ORDER BY RapportRad.Rapport, Rap
+   ORD: 
+   [Label] h=
+   [Rectangle] h=850
+   [Line] h=
+   [Image] h=1701
+   [CommandButton] h=283
+   [OptionButton] h=
+   [CheckBox] h=
+   [OptionGroup] h=1701
+   [BoundObjectFrame] h=2835
+   [TextBox] h=
+   [ListBox] h=1417
+   [ComboBox] h=
+   [Subform] h=1701
+   [UnboundObjectFrame] h=2835
+   [ToggleButton] h=283
+   [FormHeader] h=354
+      Label        'Radnr Label'                L=57 T=57 W=1026 H=240 cs=''
+      Label        'KontoFrom Label'            L=1140 T=57 W=1026 H=240 cs=''
+      Label        'KontoTom Label'             L=2223 T=57 W=1026 H=240 cs=''
+      Label        'RadFromTom Label'           L=3306 T=57 W=1995 H=240 cs=''
+      Label        'Radben├ñmning Label'         L=5358 T=57 W=1995 H=240 cs=''
+      Label        'OmAdderaIB Label'           L=7410 T=57 W=453 H=240 cs=''
+   [Section] h=564
+      TextBox      'Radnr'                      L=57 T=57 W=1026 H=255 cs='Radnr'
+      ComboBox     'KontoFrom'                  L=1140 T=57 W=1026 H=255 cs='KontoFrom' rowsrc=SELECT DISTINCTROW konto.Konto, konto.Benamning FROM konto ORDER BY ko bound= cols=2
+      ComboBox     'KontoTom'                   L=2223 T=57 W=1026 H=255 cs='KontoTom' rowsrc=SELECT DISTINCTROW konto.Konto, konto.Benamning FROM konto ORDER BY ko bound= cols=2
+      TextBox      'RadFromTom'                 L=3306 T=57 W=1995 H=450 cs='RadFromTom'
+      TextBox      'Radben├ñmning'               L=5358 T=57 W=1995 H=450 cs='Radbenamning'
+      CheckBox     'OmAdderaIB'                 L=7410 T=57 W= H= cs='OmAdderaIB'
+   [FormFooter] h=0
+== frm_sub_Transaktion | view=single | w=9184 inH=None | nav=- recsel=-
+   RS: SELECT DISTINCTROW Transaktion.Verifikation, Transaktion.Radnummer, Transaktion.
+   ORD: 
+   [Label] h=
+   [Rectangle] h=850
+   [Line] h=
+   [Image] h=1701
+   [CommandButton] h=283
+   [OptionButton] h=
+   [CheckBox] h=
+   [OptionGroup] h=1701
+   [BoundObjectFrame] h=2835
+   [TextBox] h=
+   [ListBox] h=1417
+   [ComboBox] h=
+   [Subform] h=1701
+   [UnboundObjectFrame] h=2835
+   [ToggleButton] h=283
+   [FormHeader] h=354
+      Label        'Verifikation Label'         L=-45 T=60 W=615 H=240 cs=''
+      Label        'Radnummer Label'            L=210 T=60 W=930 H=240 cs=''
+      Label        'Konto Label'                L=1197 T=57 W=1311 H=240 cs=''
+      Label        'DebetKr Label'              L=3118 T=57 W=1311 H=240 cs=''
+      Label        'KreditKr Label'             L=4486 T=57 W=1311 H=240 cs=''
+   [Section] h=396
+      TextBox      'Verifikation'               L=57 T=57 W=513 H=255 cs='Verifikation'
+      TextBox      'Radnummer'                  L=627 T=57 W=513 H=255 cs='Radnummer'
+      ComboBox     'Konto'                      L=1197 T=57 W=1806 H=255 cs='Konto' rowsrc=SELECT DISTINCTROW Konto.Konto, Konto.Konto & \"-\" & Konto.Benamning  bound= cols=2
+      TextBox      'DebetKr'                    L=3118 T=57 W=1311 H=255 cs='DebetKr'
+      TextBox      'KreditKr'                   L=4486 T=57 W=1311 H=255 cs='KreditKr'
+   [FormFooter] h=0
+== frm_sys_valj_ny_db | view=single | w=5827 inH=None | nav=NotDefault recsel=NotDefault
+   RS: 
+   ORD: 
+   [Label] h=
+   [CommandButton] h=283
+   [TextBox] h=
+   [CustomControl] h=2835
+   [Section] h=3011
+      CommandButton 'cmd_ok'                     L=2607 T=2607 W=948 H=340 cs=''
+      CommandButton 'cmd_cancel'                 L=3684 T=2607 W=948 H=340 cs=''
+      TextBox      'nuv_db'                     L=2211 T=396 W=2826 H=915 cs=''
+      TextBox      'vald_db'                    L=2211 T=1423 W=2826 H=930 cs=''
+      CustomControl 'CommonDialog1'              L=340 T=1587 W=480 H=480 cs=''
+      CommandButton 'cmd_choose'                 L=5215 T=1474 W=498 H=340 cs=''
+== frm_valj_konto | view=single | w=3306 inH=None | nav=NotDefault recsel=NotDefault
+   RS: 
+   ORD: 
+   [Label] h=
+   [CommandButton] h=283
+   [TextBox] h=
+   [ListBox] h=1417
+   [Section] h=3855
+      ListBox      'List_konto'                 L= T=1303 W=3300 H=2152 cs=''
+      CommandButton 'cmd_select'                 L=1133 T=3514 W=1071 H= cs=''
+      TextBox      'Text_konto_search'          L= T=340 W=3306 H= cs=''
+      CommandButton 'cmd_search'                 L=1021 T=680 W=1071 H= cs=''
+== frm_valj_rapport | view=single | w=4195 inH=None | nav=NotDefault recsel=NotDefault
+   RS: 
+   ORD: 
+   [Label] h=
+   [CommandButton] h=283
+   [TextBox] h=
+   [ListBox] h=1417
+   [Section] h=3968
+      ListBox      'ListRapport'                L=226 T=623 W=3000 H=2662 cs=''
+      CommandButton 'cmdPrint'                   L=1133 T=3514 W=1071 H= cs=''

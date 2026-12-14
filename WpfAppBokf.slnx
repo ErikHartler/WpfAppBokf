@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="EfData/EfData.csproj" Id="44def4aa-4631-488a-8565-3a7416be8e5f" />
+    <Project Path="WpfAppBokf/WpfAppBokf.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="AdministrationDB.Tests/AdministrationDB.Tests.csproj" />
+  </Folder>
+</Solution>
