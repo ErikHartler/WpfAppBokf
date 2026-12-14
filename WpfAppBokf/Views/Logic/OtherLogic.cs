@@ -23,7 +23,7 @@ public sealed class FakturaUtskriftLogic : FormLogicBase
                 Approve(form);
                 break;
             case "cmdprint":
-                AccessApp.OpenReport("rpt_Faktura");
+                AccessApp.OpenReport("rpt_Faktura", $"Fakturanummer={form.Long("Fakturanummer")}");
                 break;
         }
     }
@@ -269,13 +269,25 @@ public sealed class MomsrapportLogic : FormLogicBase
     {
         string name = FormViewBase.Normalize(control.Name);
         if (name is "cmdprint" or "listmoms")
-            AccessApp.OpenReport("rpt_momsdeklaration");
+            Print(form);
     }
 
     public override void DblClick(AccessForm form, ControlModel control)
     {
         if (FormViewBase.Normalize(control.Name) == "listmoms")
-            AccessApp.OpenReport("rpt_momsdeklaration");
+            Print(form);
+    }
+
+    private static void Print(AccessForm form)
+    {
+        if (form.SelectedRow("ListMoms") is not { } row ||
+            !row.DataView.Table.Columns.Contains("MomsperiodStart"))
+        {
+            FormViewBase.Warn("Välj en momsperiod först.");
+            return;
+        }
+        string start = Convert.ToString(row["MomsperiodStart"], CultureInfo.InvariantCulture) ?? "";
+        AccessApp.OpenReport("rpt_momsdeklaration", "MomsperiodStart=" + Sql.Literal(start));
     }
 }
 

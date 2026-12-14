@@ -408,7 +408,7 @@ public sealed class AccessForm : FormViewBase
                 UpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged,
                 Converter = BoolIntConverter.Instance
             };
-            check.SetBinding(CheckBox.IsCheckedProperty, binding);
+            check.SetBinding(System.Windows.Controls.Primitives.ToggleButton.IsCheckedProperty, binding);
             if (c.HasEvent("AfterUpdate"))
                 check.Click += (_, _) => RaiseAfterUpdate(c);
         }

@@ -5,6 +5,7 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="AdministrationDB.Tests/AdministrationDB.Tests.csproj" />
+    <Project Path="WpfAppBokf.UITests/WpfAppBokf.UITests.csproj" />
+    <Project Path="WpfFormsTests/WpfFormsTests.csproj" Id="a55cef29-ab31-4eef-8e86-86414bfd3201" />
   </Folder>
-  <Project Path="WpfFormsTests/WpfFormsTests.csproj" Id="a55cef29-ab31-4eef-8e86-86414bfd3201" />
 </Solution>

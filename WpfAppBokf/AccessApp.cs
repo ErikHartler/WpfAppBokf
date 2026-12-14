@@ -4,6 +4,7 @@ using System.Windows;
 using System.Windows.Controls;
 using WpfAppBokf.Controls;
 using WpfAppBokf.Data;
+using WpfAppBokf.Reports;
 using WpfAppBokf.Views;
 
 namespace WpfAppBokf;
@@ -67,6 +68,18 @@ public static class AccessApp
 
     public static void OpenReport(string name, string? where = null)
     {
+        try
+        {
+            if (ConvertedReports.Open(name, where))
+                return;
+        }
+        catch (Exception ex)
+        {
+            App.Log(ex);
+            FormViewBase.Warn($"Kunde inte skapa rapporten '{name}'.\n\n{ex.Message}");
+            return;
+        }
+
         string title = Db.Lookup("Benamning", "Rapport", "lower(Rapport)=lower(@n)", name) as string ?? name;
         string filter = string.IsNullOrWhiteSpace(where) ? "" : $"\nFilter: {where}";
         MessageBox.Show(

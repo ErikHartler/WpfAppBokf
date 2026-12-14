@@ -3,7 +3,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Windows.Media;
 using WpfAppBokf.Controls;
 
-namespace WpfAppBokf.Tests.Controls;
+namespace WpfFormsTests;
 
 [TestClass]
 public class FormViewBaseTests

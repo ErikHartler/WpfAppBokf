@@ -114,7 +114,7 @@ public sealed class FakturaLogic : FormLogicBase
                 if (string.IsNullOrWhiteSpace(form.Text("Utskriftsdatum")))
                     form.SetField("Utskriftsdatum", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
                 form.Commit();
-                AccessApp.OpenReport("rpt_Faktura");
+                AccessApp.OpenReport("rpt_Faktura", $"Fakturanummer={form.Long("Fakturanummer")}");
                 break;
         }
     }
