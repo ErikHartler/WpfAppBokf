@@ -20,7 +20,7 @@ namespace EfData.Models
 
         public int? IntroViaknappar { get; set; }
 
-        public ICollection<MenyvalPerson> Menyval { get; set; } = new List<MenyvalPerson>();
-        public ICollection<Projekt> LeddaProjekt { get; set; } = new List<Projekt>();
+        public ICollection<MenyvalPerson> Menyval { get; set; } = [];
+        public ICollection<Projekt> LeddaProjekt { get; set; } = [];
     }
 }

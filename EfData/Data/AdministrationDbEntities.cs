@@ -1,5 +1,6 @@
 using EfData.Models;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyModel;
 
 namespace EfData.Data
 {
@@ -8,7 +9,7 @@ namespace EfData.Data
     // 3. EF CORE 10 DBCONTEXT
     // =========================================================================
 
-    public class AdministrationDbContext : DbContext
+    public partial class AdministrationDbContext : DbContext
     {
         public AdministrationDbContext(DbContextOptions<AdministrationDbContext> options)
             : base(options)
@@ -65,7 +66,7 @@ namespace EfData.Data
 
             // Column mapping where property name differs from SQLite table name
             modelBuilder.Entity<Betalsatt>()
-                .Property(static e => e.BetalsattId)
+                .Property(static e => e.Kod)
                 .HasColumnName("Betalsatt");
 
             // Map Keyless Entities to SQLite Views
@@ -96,9 +97,17 @@ namespace EfData.Data
                 .WithMany()
                 .HasForeignKey(static r => r.KontoTom)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            SeedData(modelBuilder);
+            OnModelCreatingPartial(modelBuilder);
         }
-
-
+        partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
+        private static void SeedData(ModelBuilder modelBuilder)
+        {
+            Enhet.SeedData(modelBuilder);
+            Landskod.SeedData(modelBuilder);
+            Models.Installningar.SeedData(modelBuilder);   
+        }
         private async Task EnsureDatabaseAndViewsCreatedAsync(
            CancellationToken cancellationToken = default)
         {
@@ -110,8 +119,8 @@ namespace EfData.Data
             }
         }
 
-        private static readonly IReadOnlyList<string> SqliteViewStatements = new[]
-        {
+        private static readonly IReadOnlyList<string> SqliteViewStatements =
+        [
             @"CREATE VIEW IF NOT EXISTS q_KundreskontraOversikt AS
               SELECT
                   f.Fakturanummer,
@@ -215,6 +224,6 @@ namespace EfData.Data
 
             @"CREATE VIEW IF NOT EXISTS v_Lookup_Rapport AS
               SELECT DISTINCT Rapport, Benamning FROM Rapport ORDER BY Rapport;"
-        };
+        ];
     }
 }

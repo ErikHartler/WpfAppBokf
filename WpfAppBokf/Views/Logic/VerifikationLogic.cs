@@ -10,17 +10,17 @@ public sealed class VerifikationLogic : FormLogicBase
     public override void Loaded(AccessForm form)
     {
         var trans = form.SubForm("frm_sub_Transaktion");
-        if (trans?.Cursor != null)
+        if (trans?.RecordCursor != null)
         {
-            trans.Cursor.Saved += (_, _) => UpdateSums(form);
-            trans.Cursor.ListChanged += (_, _) => UpdateSums(form);
-            trans.Cursor.CurrentChanged += (_, _) => UpdateSums(form);
+            trans.RecordCursor.Saved += (_, _) => UpdateSums(form);
+            trans.RecordCursor.ListChanged += (_, _) => UpdateSums(form);
+            trans.RecordCursor.CurrentChanged += (_, _) => UpdateSums(form);
         }
     }
 
     public override void Current(AccessForm form)
     {
-        if (form.Cursor is { IsReadOnly: false, IsNew: true })
+        if (form.RecordCursor is { IsReadOnly: false, IsNew: true })
         {
             if (form.Long("Verifikation") == 0)
                 form.SetField("Verifikation", Db.NextNumber("Verifikation", "Verifikation"));
@@ -110,7 +110,7 @@ public sealed class VerifikationLogic : FormLogicBase
 
     private static void UpdateSums(AccessForm form)
     {
-        if (form.Cursor is not { IsReadOnly: false })
+        if (form.RecordCursor is not { IsReadOnly: false })
             return;
         long number = form.Long("Verifikation");
         if (number <= 0)
@@ -171,7 +171,7 @@ public sealed class KontaktpersonLogic : FormLogicBase
 {
     public override void Current(AccessForm form)
     {
-        if (form.Cursor is not { IsReadOnly: false, IsNew: true })
+        if (form.RecordCursor is not { IsReadOnly: false, IsNew: true })
             return;
         if (form.Long("Radnummer") != 0)
             return;
@@ -191,7 +191,7 @@ public sealed class KundLogic : FormLogicBase
 {
     public override void Current(AccessForm form)
     {
-        if (form.Cursor is not { IsReadOnly: false, IsNew: true })
+        if (form.RecordCursor is not { IsReadOnly: false, IsNew: true })
             return;
         if (form.Long("Kundnummer") == 0)
             form.SetField("Kundnummer", Db.NextNumber("Kund", "Kundnummer"));
@@ -203,7 +203,7 @@ public sealed class ProjektLogic : FormLogicBase
 {
     public override void Current(AccessForm form)
     {
-        if (form.Cursor is { IsReadOnly: false, IsNew: true } && form.Long("Projektnr") == 0)
+        if (form.RecordCursor is { IsReadOnly: false, IsNew: true } && form.Long("Projektnr") == 0)
             form.SetField("Projektnr", Db.NextNumber("Projekt", "Projektnr"));
         form.RefreshCombo("ErReferens");
     }

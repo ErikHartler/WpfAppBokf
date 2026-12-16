@@ -32,6 +32,7 @@ public sealed class DbComboBox : ComboBox
 
     private string? _cacheSql;
     private DataTable? _cacheTable;
+    private string? _cacheDisplayMember;
     private bool _updating;
 
     public string Query
@@ -86,6 +87,8 @@ public sealed class DbComboBox : ComboBox
         {
             if (!string.IsNullOrWhiteSpace(ValueList))
             {
+                DisplayMemberPath = "";
+                SelectedValuePath = "";
                 string[] items = ValueList.Split(';')
                     .Select(s => s.Trim().Trim('"'))
                     .Where(s => s.Length > 0)
@@ -104,12 +107,12 @@ public sealed class DbComboBox : ComboBox
             {
                 _cacheTable = Db.Connection.Query(sql);
                 _cacheSql = sql;
+                _cacheDisplayMember = null;
             }
             var table = _cacheTable;
             if (table == null || table.Columns.Count == 0)
                 return;
 
-            int widthIndex = VisibleColumnIndex();
             int boundColumn = Math.Max(_formModel.BoundColumn,1);
 
             ValueMember = table.Columns[
@@ -117,7 +120,9 @@ public sealed class DbComboBox : ComboBox
             ].ColumnName;
 
             SelectedValuePath = ValueMember;
-            DisplayMemberPath = DisplayMember;
+            DisplayMemberPath = string.IsNullOrWhiteSpace(DisplayMember) || !table.Columns.Contains(DisplayMember)
+                ? (_cacheDisplayMember ??= AddCombinedDisplayColumn(table))
+                : DisplayMember;
             ItemsSource = table.DefaultView;
 
             if (current is not null and not DBNull)
@@ -140,21 +145,24 @@ public sealed class DbComboBox : ComboBox
     }
     
 
-    /// <summary>The first column that is not hidden by ColumnWidths (0).</summary>
-    private int VisibleColumnIndex()
+    private static string AddCombinedDisplayColumn(DataTable table)
     {
-        if (string.IsNullOrWhiteSpace(ColumnWidths))
-            return 0;
-        string[] widths = ColumnWidths.Split(';');
-        for (int i = 0; i < widths.Length; i++)
+        const string prefix = "__DbComboDisplayText";
+        string columnName = prefix;
+        for (int suffix = 2; table.Columns.Contains(columnName); suffix++)
+            columnName = prefix + suffix.ToString(CultureInfo.InvariantCulture);
+
+        table.Columns.Add(columnName, typeof(string));
+        foreach (DataRow row in table.Rows)
         {
-            string text = widths[i].Trim();
-            if (text.Length == 0)
-                continue;
-            if (text != "0" && double.TryParse(text, NumberStyles.Any, CultureInfo.InvariantCulture, out double w) && w > 0)
-                return i;
+            row[columnName] = string.Join(" - ", table.Columns.Cast<DataColumn>()
+                .Where(column => column.ColumnName != columnName)
+                .Select(column => row[column] is DBNull
+                    ? ""
+                    : Convert.ToString(row[column], CultureInfo.CurrentCulture)?.Trim() ?? "")
+                .Where(value => value.Length > 0));
         }
-        return 0;
+        return columnName;
     }
 
     public string ColumnWidths { get; set; } = "";

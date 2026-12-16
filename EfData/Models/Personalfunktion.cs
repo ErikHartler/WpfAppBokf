@@ -12,7 +12,7 @@ namespace EfData.Models
 
         public string? Beskrivning { get; set; }
 
-        public ICollection<Personal> Personal { get; set; } = new List<Personal>();
-        public ICollection<MenyvalPersFunkt> MenyvalBehorigheter { get; set; } = new List<MenyvalPersFunkt>();
+        public ICollection<Personal> Personal { get; set; } = [];
+        public ICollection<MenyvalPersFunkt> MenyvalBehorigheter { get; set; } = [];
     }
 }

@@ -23,6 +23,6 @@ namespace EfData.Models
         public string? Query { get; set; }
         public string? ShellFunction { get; set; }
 
-        public ICollection<MenyvalPerson> AnvandarBehorigheter { get; set; } = new List<MenyvalPerson>();
+        public ICollection<MenyvalPerson> AnvandarBehorigheter { get; set; } = [];
     }
 }

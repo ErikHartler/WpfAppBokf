@@ -1,4 +1,7 @@
-﻿using System.IO;
+﻿using EfData.Data;
+using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
+using System.IO;
 using System.Windows;
 using System.Windows.Threading;
 using WpfAppBokf.Data;
@@ -7,8 +10,8 @@ namespace WpfAppBokf;
 
 public partial class App : Application
 {
-    private static readonly object LogLock = new();
-
+    private static readonly Lock LogLock = new();
+    
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
@@ -20,10 +23,20 @@ public partial class App : Application
             string dbPath = Path.Combine(AppContext.BaseDirectory, "AdminDBProd.db");
             if (!File.Exists(dbPath))
             {
-                MessageBox.Show($"Databasen hittades inte:\n{dbPath}", "Administration",
-                    MessageBoxButton.OK, MessageBoxImage.Error);
-                Shutdown(1);
-                return;
+                File.Create(dbPath).Dispose();
+                SqliteConnection connection = new($"Data Source={dbPath}");
+                connection.Open();
+                var options = new DbContextOptionsBuilder<AdministrationDbContext>()
+                    .UseSqlite(connection)
+                    .Options;
+                 
+                var dbContext = new AdministrationDbContext(options);
+                dbContext.Database.EnsureCreated();
+                
+                //MessageBox.Show($"Databasen hittades inte:\n{dbPath}", "Administration",
+                //    MessageBoxButton.OK, MessageBoxImage.Error);
+                //Shutdown(1);
+                //return;
             }
             Db.Initialize(dbPath);
         }

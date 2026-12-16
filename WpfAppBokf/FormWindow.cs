@@ -19,12 +19,21 @@ public sealed class FormWindow : Window
         Height = Math.Clamp(form.PreferredHeight + (form.HasNavigation ? 82 : 48), 260, 950);
         MinWidth = 320;
         MinHeight = 220;
+        bool scaleFormContents = true;
+        if (scaleFormContents)
+            ResizeMode = ResizeMode.CanResize;
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
         ShowInTaskbar = true;
 
-        var outer = new DockPanel { LastChildFill = true };
-
-        var scroll = new ScrollViewer
+        FrameworkElement contentHost = scaleFormContents
+            ? new Viewbox
+            {
+                Child = form,
+                Stretch = System.Windows.Media.Stretch.Fill,
+                StretchDirection = StretchDirection.Both,
+                Margin = new Thickness(0)
+            }
+            : new ScrollViewer
         {
             Content = form,
             HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
@@ -32,8 +41,11 @@ public sealed class FormWindow : Window
             Padding = new Thickness(6),
             Background = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0xF4, 0xF5, 0xF7))
         };
-        DockPanel.SetDock(scroll, Dock.Top);
-        outer.Children.Add(scroll);
+        var outer = new Grid();
+        outer.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
+        outer.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        Grid.SetRow(contentHost, 0);
+        outer.Children.Add(contentHost);
 
         var bottom = new DockPanel { LastChildFill = true };
         var close = new Button
@@ -49,6 +61,7 @@ public sealed class FormWindow : Window
         bottom.Children.Add(close);
         if (form.HasNavigation)
             bottom.Children.Add(new RecordNavigator(form));
+        Grid.SetRow(bottom, 1);
         outer.Children.Add(bottom);
 
         Content = outer;

@@ -13,6 +13,6 @@ namespace EfData.Models
         public string? Beskrivning { get; set; }
         public int? Presentationsordning { get; set; }
 
-        public ICollection<Menyval> Menyval { get; set; } = new List<Menyval>();
+        public ICollection<Menyval> Menyval { get; set; } = [];
     }
 }

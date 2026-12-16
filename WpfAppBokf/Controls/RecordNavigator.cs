@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using WpfAppBokf.Views;
 
 namespace WpfAppBokf.Controls;
 
@@ -14,12 +15,14 @@ public sealed class RecordNavigator : Border
     private readonly Button _next = MakeButton("►", "Nästa post");
     private readonly Button _last = MakeButton("►|", "Sista posten");
     private readonly Button _new = MakeButton("Ny", "Lägg till ny post");
-    private readonly Button _save = MakeButton("Spara", "Spara aktuell post");
+    private readonly Button _save = MakeButton("Spara", "Spara ändringar i formulär och underformulär");
     private readonly Button _delete = MakeButton("Radera", "Radera aktuell post");
 
     public RecordNavigator(FormViewBase form)
     {
         _form = form;
+        if (form is AccessForm accessForm && !accessForm.CanAddRecords)
+            _new.Visibility = Visibility.Collapsed;
         Background = new SolidColorBrush(Color.FromRgb(0xF0, 0xF2, 0xF5));
         BorderBrush = new SolidColorBrush(Color.FromRgb(0xC7, 0xCD, 0xD4));
         BorderThickness = new Thickness(0, 1, 0, 0);
@@ -37,25 +40,26 @@ public sealed class RecordNavigator : Border
         panel.Children.Add(_position);
         Child = panel;
 
-        _first.Click += (_, _) => Run(() => form.Cursor?.MoveFirst());
-        _prev.Click += (_, _) => Run(() => form.Cursor?.MovePrevious());
-        _next.Click += (_, _) => Run(() => form.Cursor?.MoveNext());
-        _last.Click += (_, _) => Run(() => form.Cursor?.MoveLast());
-        _new.Click += (_, _) => Run(() => form.Cursor?.AddNew());
-        _save.Click += (_, _) => Run(() => form.Cursor?.Commit());
+        _first.Click += (_, _) => Run(() => form.RecordCursor?.MoveFirst());
+        _prev.Click += (_, _) => Run(() => form.RecordCursor?.MovePrevious());
+        _next.Click += (_, _) => Run(() => form.RecordCursor?.MoveNext());
+        _last.Click += (_, _) => Run(() => form.RecordCursor?.MoveLast());
+        _new.Click += (_, _) => Run(() => form.RecordCursor?.AddNew());
+        _save.Click += (_, _) => Run(() => form.SavePendingChanges());
         _delete.Click += (_, _) =>
         {
             if (!FormViewBase.Confirm("Vill du radera den aktuella posten?"))
                 return;
-            Run(() => form.Cursor?.DeleteCurrent());
+            Run(() => form.RecordCursor?.DeleteCurrent());
         };
 
-        if (form.Cursor != null)
+        if (form.RecordCursor != null)
         {
-            var cursor = form.Cursor;
+            var cursor = form.RecordCursor;
             cursor.CurrentChanged += (_, _) => UpdateState();
             cursor.ListChanged += (_, _) => UpdateState();
         }
+        form.ChangesChanged += (_, _) => UpdateState();
         UpdateState();
     }
 
@@ -75,7 +79,7 @@ public sealed class RecordNavigator : Border
 
     private void UpdateState()
     {
-        var cursor = _form.Cursor;
+        var cursor = _form.RecordCursor;
         if (cursor == null)
         {
             _position.Text = "Obunden";
@@ -86,8 +90,9 @@ public sealed class RecordNavigator : Border
 
         _position.Text = cursor.Count == 0 ? "Inga poster" : $"Post {cursor.Position} av {cursor.Count}";
         bool editable = !cursor.IsReadOnly;
-        _new.IsEnabled = editable;
-        _save.IsEnabled = editable && cursor.HasChanges;
+        _new.IsEnabled = editable &&
+            (_form is not AccessForm accessForm || accessForm.CanAddRecords);
+        _save.IsEnabled = (editable || _form is AccessForm) && _form.HasPendingChanges;
         _delete.IsEnabled = editable && cursor.Count > 0;
         _first.IsEnabled = _prev.IsEnabled = cursor.Position > 1;
         _next.IsEnabled = _last.IsEnabled = cursor.Position < cursor.Count;

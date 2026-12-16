@@ -19,6 +19,6 @@ namespace EfData.Models
         public int? Kundnummer { get; set; }
         public int? Fakturanr { get; set; }
 
-        public ICollection<Transaktion> Transaktioner { get; set; } = new List<Transaktion>();
+        public ICollection<Transaktion> Transaktioner { get; set; } = [];
     }
 }

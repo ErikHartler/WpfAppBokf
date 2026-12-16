@@ -12,17 +12,17 @@ public sealed class FakturaLogic : FormLogicBase
     public override void Loaded(AccessForm form)
     {
         var rows = form.SubForm("Fakturarader");
-        if (rows?.Cursor != null)
+        if (rows?.RecordCursor != null)
         {
-            rows.Cursor.Saved += (_, _) => UpdateTotals(form);
-            rows.Cursor.ListChanged += (_, _) => UpdateTotals(form);
-            rows.Cursor.CurrentChanged += (_, _) => UpdateTotals(form);
+            rows.RecordCursor.Saved += (_, _) => UpdateTotals(form);
+            rows.RecordCursor.ListChanged += (_, _) => UpdateTotals(form);
+            rows.RecordCursor.CurrentChanged += (_, _) => UpdateTotals(form);
         }
     }
 
     public override void Current(AccessForm form)
     {
-        if (form.Cursor is { IsReadOnly: false, IsNew: true })
+        if (form.RecordCursor is { IsReadOnly: false, IsNew: true })
         {
             if (form.Long("Fakturanummer") == 0)
                 form.SetField("Fakturanummer", Db.NextNumber("Faktura", "Fakturanummer"));
@@ -172,7 +172,7 @@ public sealed class FakturaLogic : FormLogicBase
 
     private static void UpdateTotals(AccessForm form)
     {
-        if (form.Cursor is not { IsReadOnly: false })
+        if (form.RecordCursor is not { IsReadOnly: false })
             return;
         long number = form.Long("Fakturanummer");
         if (number <= 0)

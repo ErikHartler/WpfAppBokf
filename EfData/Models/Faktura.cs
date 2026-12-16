@@ -43,6 +43,6 @@ namespace EfData.Models
         public int? Godkann { get; set; }
         public string? Projekt { get; set; }
 
-        public ICollection<Fakturarad> Rader { get; set; } = new List<Fakturarad>();
+        public ICollection<Fakturarad> Rader { get; set; } = [];
     }
 }

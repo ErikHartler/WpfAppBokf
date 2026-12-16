@@ -26,13 +26,6 @@
                 <TextBlock x:Name="CompanyInfo" Margin="0,6,0,20" FontSize="14" Foreground="#444" />
                 <TextBlock Text="Snabbval" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,8" />
                 <WrapPanel x:Name="QuickButtons" />
-                <Border Margin="0,26,0,0" Padding="16" Background="#FFFFFF" BorderBrush="#D6DBE2" BorderThickness="1" CornerRadius="4">
-                    <StackPanel>
-                        <TextBlock Text="Om applikationen" FontWeight="SemiBold" Margin="0,0,0,6" />
-                        <TextBlock TextWrapping="Wrap" Foreground="#444"
-                                   Text="Detta är den konverterade versionen av bokföringsprogrammet. Formulären är omgjorda till WPF och databasen är migrerad till SQLite. Rapporterna är ännu inte konverterade och visas som en påminnelse när de anropas." />
-                    </StackPanel>
-                </Border>
             </StackPanel>
         </Grid>
     </DockPanel>

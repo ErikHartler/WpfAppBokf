@@ -119,9 +119,9 @@ namespace AdministrationDB.Tests
         {
             using (var db = CreateContext())
             {
-                db.Betalsatt.Add(new Betalsatt { BetalsattId = "BG", Beskrivning = "Bankgiro" });
+                db.Betalsatt.Add(new Betalsatt { Kod = "BG", Beskrivning = "Bankgiro" });
                 db.Bokforingsar.Add(new Bokforingsar { BokforingsarId = "2026", Start = "2026-01-01", Slut = "2026-12-31", OmStangt = 0 });
-                db.Enheter.Add(new Enhet { EnhetId = "tim", Beskrivning = "Timmar" });
+                db.Enheter.Add(new Enhet { Kod = "tim", Beskrivning = "Timmar" });
                 db.Konton.Add(new Konto
                 {
                     KontoNr = "1510",
@@ -149,7 +149,7 @@ namespace AdministrationDB.Tests
                     Villkor = "30 dagar netto",
                     IBKredit = 0.0
                 });
-                db.Landskoder.Add(new Landskod { LandskodId = "SE", Land = "Sverige" });
+                db.Landskoder.Add(new Landskod { Kod = "SE", Land = "Sverige" });
                 db.Menyer.Add(new Meny { MenyId = "REG", Beskrivning = "Registrering", Presentationsordning = 1 });
                 db.Momsperioder.Add(new Momsperioder
                 {
@@ -256,7 +256,7 @@ namespace AdministrationDB.Tests
             using (var db = CreateContext())
             {
                 var kund = new Kund { Kundnummer = 2001, Kundnamn = "Nordic Retail AB", Ort = "Stockholm" };
-                var enhet = new Enhet { EnhetId = "st", Beskrivning = "Styck" };
+                var enhet = new Enhet { Kod = "st", Beskrivning = "Styck" };
                 var produkt = new Produkt
                 {
                     ProduktTjanst = "KONSULT-SR",
@@ -360,7 +360,7 @@ namespace AdministrationDB.Tests
         {
             using (var db = CreateContext())
             {
-                var land = new Landskod { LandskodId = "SE", Land = "Sverige" };
+                var land = new Landskod { Kod = "SE", Land = "Sverige" };
                 var lev = new Leverantor
                 {
                     Leverantorsnummer = 501,

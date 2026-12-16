@@ -32,6 +32,6 @@ namespace EfData.Models
         public int? VerNr { get; set; }
         public int? Godkann { get; set; }
 
-        public ICollection<LevFakturaRad> Rader { get; set; } = new List<LevFakturaRad>();
+        public ICollection<LevFakturaRad> Rader { get; set; } = [];
     }
 }

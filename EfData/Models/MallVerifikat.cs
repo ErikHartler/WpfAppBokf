@@ -19,6 +19,6 @@ namespace EfData.Models
         public double? Belopp100Proc { get; set; }
         public int? OmKundnrSpec { get; set; }
 
-        public ICollection<MallTransaktioner> MallTransaktioner { get; set; } = new List<MallTransaktioner>();
+        public ICollection<MallTransaktioner> MallTransaktioner { get; set; } = [];
     }
 }

@@ -16,7 +16,8 @@ public abstract class FormViewBase : UserControl
     private double _detailHeight;
     private double _footerHeight;
 
-    public RecordCursor? Cursor { get; private set; }
+    public RecordCursor? RecordCursor { get; private set; }
+    public event EventHandler? ChangesChanged;
     public bool HasNavigation { get; protected set; } = true;
     public bool IsContinuous { get; private set; }
     public string FormCaption { get; protected set; } = "";
@@ -30,6 +31,7 @@ public abstract class FormViewBase : UserControl
     protected virtual string? TableName => null;
     protected virtual string[]? KeyFields => null;
     protected virtual bool ReadOnly => false;
+    protected virtual bool AllowAdditions => true;
 
     /// <summary>Raised after the current record (or a new blank record) becomes current.</summary>
     protected virtual void OnCurrent() { }
@@ -48,13 +50,17 @@ public abstract class FormViewBase : UserControl
             OnFormLoaded();
             return;
         }
-        Cursor = new RecordCursor(RecordSource, TableName, KeyFields, ReadOnly);
-        Cursor.CurrentChanged += (_, _) => PushCurrent();
-        Cursor.Saving += (_, e) => OnBeforeSave(e);
-        Cursor.ListChanged += (_, _) => SyncListItems();
-        Cursor.Load();
+        RecordCursor = new RecordCursor(RecordSource, TableName, KeyFields, ReadOnly, AllowAdditions);
+        RecordCursor.CurrentChanged += (_, _) => PushCurrent();
+        RecordCursor.Saving += (_, e) => OnBeforeSave(e);
+        RecordCursor.ListChanged += (_, _) =>
+        {
+            SyncListItems();
+            RaiseChangesChanged();
+        };
+        RecordCursor.Load();
         if (_list != null)
-            _list.ItemsSource = Cursor.View;
+            _list.ItemsSource = RecordCursor.View;
         PushCurrent();
         OnFormLoaded();
     }
@@ -95,49 +101,55 @@ public abstract class FormViewBase : UserControl
 
     private void PushCurrent()
     {
-        DataContext = Cursor?.Current;
-        if (_list != null && Cursor?.Current != null && !ReferenceEquals(_list.SelectedItem, Cursor.Current))
-            _list.SelectedItem = Cursor.Current;
+        DataContext = RecordCursor?.Current;
+        if (_list != null && RecordCursor?.Current != null && !ReferenceEquals(_list.SelectedItem, RecordCursor.Current))
+            _list.SelectedItem = RecordCursor.Current;
         OnCurrent();
     }
 
     private void SyncListItems()
     {
-        if (_list != null && !ReferenceEquals(_list.ItemsSource, Cursor?.View))
-            _list.ItemsSource = Cursor?.View;
+        if (_list != null && !ReferenceEquals(_list.ItemsSource, RecordCursor?.View))
+            _list.ItemsSource = RecordCursor?.View;
     }
 
     private void ListSelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         if (_list?.SelectedItem is DataRowView row)
-            Cursor?.SetPositionFromRow(row);
+            RecordCursor?.SetPositionFromRow(row);
     }
 
     /// <summary>Applies an Access style WHERE clause (translated to SQLite).</summary>
     public void ApplyWhere(string? where)
     {
-        if (Cursor == null)
+        if (RecordCursor == null)
             return;
         if (string.IsNullOrWhiteSpace(where))
         {
-            Cursor.ApplyFilter(null);
+            RecordCursor.ApplyFilter(null);
             return;
         }
         string translated = Sql.Translate(where);
-        Cursor.ApplyFilter(translated);
+        RecordCursor.ApplyFilter(translated);
     }
 
     /// <summary>Applies an already translated SQLite WHERE clause (no translation).</summary>
     public void ApplyWhereSql(string? where)
     {
-        if (Cursor == null)
+        if (RecordCursor == null)
             return;
-        Cursor.ApplyFilter(string.IsNullOrWhiteSpace(where) ? null : where);
+        RecordCursor.ApplyFilter(string.IsNullOrWhiteSpace(where) ? null : where);
     }
 
-    public void Requery() => Cursor?.Requery();
+    public void Requery() => RecordCursor?.Requery();
 
-    public void Commit() => Cursor?.Commit();
+    public virtual bool HasPendingChanges => RecordCursor?.HasChanges == true;
+
+    public virtual bool SavePendingChanges() => RecordCursor?.Commit() ?? true;
+
+    public void Commit() => SavePendingChanges();
+
+    protected void RaiseChangesChanged() => ChangesChanged?.Invoke(this, EventArgs.Empty);
 
     public void SetCaption(string caption)
     {
@@ -151,7 +163,7 @@ public abstract class FormViewBase : UserControl
     /// <summary>Accent/case tolerant field lookup on the current record.</summary>
     public object? Field(string name)
     {
-        var row = Cursor?.Current;
+        var row = RecordCursor?.Current;
         if (row == null)
             return null;
         string? column = FindColumn(row, name);
@@ -177,7 +189,7 @@ public abstract class FormViewBase : UserControl
 
     public void SetField(string name, object? value)
     {
-        var row = Cursor?.Current;
+        var row = RecordCursor?.Current;
         if (row == null)
             return;
         string? column = FindColumn(row, name);

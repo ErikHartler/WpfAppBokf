@@ -6,7 +6,7 @@ namespace WpfAppBokf.Data;
 
 /// <summary>
 /// A record cursor that emulates the behaviour of an Access bound form:
-/// one current row, navigation, add/delete and automatic save on record change.
+/// one current row, navigation, add/delete and explicit save.
 /// </summary>
 public sealed class RecordCursor : INotifyPropertyChanged
 {
@@ -14,6 +14,7 @@ public sealed class RecordCursor : INotifyPropertyChanged
     private readonly string? _table;
     private readonly string[] _keys;
     private readonly bool _readOnly;
+    private readonly bool _allowAdditions;
     private int _position;
 
     public DataTable Table { get; private set; } = new();
@@ -28,12 +29,13 @@ public sealed class RecordCursor : INotifyPropertyChanged
     public string FilterSql { get; private set; } = "";
     public object?[] FilterArgs { get; private set; } = [];
 
-    public RecordCursor(string sql, string? table, string[]? keys, bool readOnly)
+    public RecordCursor(string sql, string? table, string[]? keys, bool readOnly, bool allowAdditions = true)
     {
         _baseSql = Sql.Translate(sql);
         _table = string.IsNullOrWhiteSpace(table) ? null : table;
         _keys = keys is { Length: > 0 } ? keys : (_table != null ? Db.KeyFields(_table) : []);
         _readOnly = readOnly || _table == null || !Db.IsTable(_table);
+        _allowAdditions = allowAdditions;
     }
 
     public bool IsReadOnly => _readOnly;
@@ -42,7 +44,8 @@ public sealed class RecordCursor : INotifyPropertyChanged
     public int Count => View.Count;
     public int Position => View.Count == 0 ? 0 : _position + 1;
     public bool IsNew => Current?.Row.RowState == DataRowState.Added;
-    public bool HasChanges => Current is { } current && current.Row.RowState != DataRowState.Unchanged;
+    public bool HasChanges => View.Cast<DataRowView>().Any(row =>
+        row.IsEdit || row.Row.RowState is DataRowState.Added or DataRowState.Modified);
     public bool CurrentIsBlank => Current is { } current && IsBlank(current.Row);
 
     public DataRowView? Current
@@ -70,7 +73,9 @@ public sealed class RecordCursor : INotifyPropertyChanged
             sql = $"SELECT * FROM ({sql}) AS q";
         }
         Table = Db.Connection.Query(sql, FilterArgs);
+        Table.AcceptChanges();
         View = Table.DefaultView;
+        View.ListChanged += OnViewListChanged;
         _position = 0;
         if (oldKey != null)
         {
@@ -83,7 +88,7 @@ public sealed class RecordCursor : INotifyPropertyChanged
                 }
             }
         }
-        if (View.Count == 0 && !_readOnly)
+        if (View.Count == 0 && !_readOnly && _allowAdditions)
         {
             View.AddNew();
             _position = 0;
@@ -95,19 +100,13 @@ public sealed class RecordCursor : INotifyPropertyChanged
     public void Requery()
     {
         object? key = KeyOf(Current);
-        try
-        {
-            Commit();
-        }
-        catch
-        {
-            // ignore, requery reloads
-        }
         string sql = _baseSql;
         if (!string.IsNullOrWhiteSpace(FilterSql))
             sql = $"SELECT * FROM ({sql}) AS q WHERE {FilterSql}";
         Table = Db.Connection.Query(sql, FilterArgs);
+        Table.AcceptChanges();
         View = Table.DefaultView;
+        View.ListChanged += OnViewListChanged;
         _position = 0;
         if (key != null)
         {
@@ -144,8 +143,6 @@ public sealed class RecordCursor : INotifyPropertyChanged
     {
         if (View.Count == 0)
             return false;
-        if (!Commit())
-            return false;
         int target = Math.Clamp(index, 0, View.Count - 1);
         if (target == _position)
             return true;
@@ -172,10 +169,6 @@ public sealed class RecordCursor : INotifyPropertyChanged
 
         if (index >= 0 && index != _position)
         {
-            // Access saves the previous record when the user moves to another one.
-            if (!Commit())
-                return;
-
             _position = index;
             RaiseCurrent();
         }
@@ -185,9 +178,7 @@ public sealed class RecordCursor : INotifyPropertyChanged
 
     public DataRowView? AddNew()
     {
-        if (_readOnly)
-            return null;
-        if (!Commit())
+        if (_readOnly || !_allowAdditions)
             return null;
         var rv = View.AddNew();
         _position = View.Count - 1;
@@ -222,54 +213,54 @@ public sealed class RecordCursor : INotifyPropertyChanged
     {
         if (_readOnly)
             return true;
-        var rv = Current;
-        if (rv == null)
-            return true;
-        var row = rv.Row;
-        if (row.RowState == DataRowState.Unchanged)
-            return true;
-        if (row.RowState == DataRowState.Deleted)
-            return true;
+        foreach (var viewRow in View.Cast<DataRowView>().Where(viewRow => viewRow.IsEdit).ToArray())
+            viewRow.EndEdit();
 
-        var args = new SavingEventArgs(rv);
-        Saving?.Invoke(this, args);
-        if (args.Cancel)
-            return false;
-
-        if (row.RowState == DataRowState.Added && IsBlank(row))
+        foreach (var viewRow in View.Cast<DataRowView>().ToArray())
         {
-            Table.Rows.Remove(row);
-            if (_position >= View.Count)
-                _position = Math.Max(0, View.Count - 1);
-            ListChanged?.Invoke(this, EventArgs.Empty);
-            RaiseCurrent();
-            return true;
-        }
+            var row = viewRow.Row;
+            if (row.RowState is not (DataRowState.Added or DataRowState.Modified))
+                continue;
 
-        if (_table == null)
-            return true;
+            var args = new SavingEventArgs(viewRow);
+            Saving?.Invoke(this, args);
+            if (args.Cancel)
+                return false;
 
-        string[] columns = Table.Columns.Cast<DataColumn>().Select(c => c.ColumnName).ToArray();
-        if (row.RowState == DataRowState.Added)
-        {
-            string colSql = string.Join(",", columns.Select(c => $"\"{c}\""));
-            string parSql = string.Join(",", columns.Select((_, i) => $"@p{i}"));
-            object?[] values = columns.Select(c => ToDbValue(row[c])).ToArray();
-            Db.Connection.Execute($"INSERT INTO \"{_table}\" ({colSql}) VALUES ({parSql})", values);
-            row.AcceptChanges();
+            if (row.RowState == DataRowState.Added && IsBlank(row))
+            {
+                Table.Rows.Remove(row);
+                continue;
+            }
+            if (_table == null)
+                continue;
+
+            string[] columns = Table.Columns.Cast<DataColumn>().Select(c => c.ColumnName).ToArray();
+            if (row.RowState == DataRowState.Added)
+            {
+                string colSql = string.Join(",", columns.Select(c => $"\"{c}\""));
+                string parSql = string.Join(",", columns.Select((_, i) => $"@p{i}"));
+                object?[] values = columns.Select(c => ToDbValue(row[c])).ToArray();
+                Db.Connection.Execute($"INSERT INTO \"{_table}\" ({colSql}) VALUES ({parSql})", values);
+                row.AcceptChanges();
+            }
+            else
+            {
+                if (_keys.Length == 0)
+                    return true;
+                string setSql = string.Join(",", columns.Select((c, i) => $"\"{c}\"=@s{i}"));
+                string whereSql = string.Join(" AND ", _keys.Select((k, i) => $"\"{k}\"=@k{i}"));
+                var setValues = columns.Select(c => ToDbValue(row[c])).ToList();
+                var keyValues = _keys.Select(k => ToDbValue(row[k, DataRowVersion.Original])).ToList();
+                object?[] all = setValues.Concat(keyValues).ToArray();
+                Db.Connection.Execute($"UPDATE \"{_table}\" SET {setSql} WHERE {whereSql}", all);
+                row.AcceptChanges();
+            }
         }
-        else if (row.RowState == DataRowState.Modified)
-        {
-            if (_keys.Length == 0)
-                return true;
-            string setSql = string.Join(",", columns.Select((c, i) => $"\"{c}\"=@s{i}"));
-            string whereSql = string.Join(" AND ", _keys.Select((k, i) => $"\"{k}\"=@k{i}"));
-            var setValues = columns.Select(c => ToDbValue(row[c])).ToList();
-            var keyValues = _keys.Select(k => ToDbValue(row[k, DataRowVersion.Original])).ToList();
-            object?[] all = setValues.Concat(keyValues).ToArray();
-            Db.Connection.Execute($"UPDATE \"{_table}\" SET {setSql} WHERE {whereSql}", all);
-            row.AcceptChanges();
-        }
+        if (_position >= View.Count)
+            _position = Math.Max(0, View.Count - 1);
+        ListChanged?.Invoke(this, EventArgs.Empty);
+        RaiseCurrent();
         Saved?.Invoke(this, EventArgs.Empty);
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(HasChanges)));
         return true;
@@ -282,6 +273,12 @@ public sealed class RecordCursor : INotifyPropertyChanged
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Count)));
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsNew)));
         CurrentChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    private void OnViewListChanged(object? sender, ListChangedEventArgs e)
+    {
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(HasChanges)));
+        ListChanged?.Invoke(this, EventArgs.Empty);
     }
 
     private static object? ToDbValue(object? value)

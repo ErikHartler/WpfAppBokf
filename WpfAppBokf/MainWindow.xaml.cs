@@ -43,9 +43,13 @@ public partial class MainWindow : Window
         AddQuickButton("Projekt", "frm_Projekt");
         AddQuickButton("Huvudbok", "frmHuvudBok");
         AddQuickButton("Inställningar", "frm_Inställningar");
+        AddQuickButton("Importera från Access", ImportAccessDatabase);
     }
 
     private void AddQuickButton(string text, string form)
+        => AddQuickButton(text, () => AccessApp.OpenForm(form));
+
+    private void AddQuickButton(string text, Action onClick)
     {
         var button = new Button
         {
@@ -56,8 +60,36 @@ public partial class MainWindow : Window
             HorizontalContentAlignment = HorizontalAlignment.Left,
             Padding = new Thickness(10, 0, 10, 0)
         };
-        button.Click += (_, _) => AccessApp.OpenForm(form);
+        button.Click += (_, _) => onClick();
         QuickButtons.Children.Add(button);
+    }
+
+    private void ImportAccessDatabase()
+    {
+        const string sourcePath = @"C:\erikAdm\bokföring\AB2026\AdminDBProd.mdb";
+        string destinationPath = Db.DatabasePath;
+        var answer = MessageBox.Show(
+            $"Importera poster från:\n{sourcePath}\n\ntill:\n{destinationPath}\n\n" +
+            "Befintliga poster i tabeller som finns i båda databaserna ersätts. Vill du fortsätta?",
+            "Importera från Access", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+        if (answer != MessageBoxResult.Yes)
+            return;
+
+        try
+        {
+            AccessImportResult result = AccessDatabaseImporter.Import(sourcePath, Db.Connection);
+            Db.RefreshSetups();
+            MessageBox.Show(
+                $"Importen är klar. {result.Records:N0} poster från {result.Tables:N0} tabeller importerades.",
+                "Importera från Access", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+        catch (Exception ex)
+        {
+            App.Log(ex);
+            MessageBox.Show(
+                $"Importen misslyckades. Databasändringarna har återställts.\n\n{ex.Message}",
+                "Importera från Access", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
     }
 
     // ------------------------------------------------------------------ menu

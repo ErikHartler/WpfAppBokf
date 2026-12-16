@@ -12,6 +12,6 @@ namespace EfData.Models
 
         public string? Beskrivning { get; set; }
 
-        public ICollection<Transaktion> Transaktioner { get; set; } = new List<Transaktion>();
+        public ICollection<Transaktion> Transaktioner { get; set; } = [];
     }
 }

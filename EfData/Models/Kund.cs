@@ -23,8 +23,8 @@ namespace EfData.Models
         public string? Villkor { get; set; }
         public double? IBKredit { get; set; }
 
-        public ICollection<Faktura> Fakturor { get; set; } = new List<Faktura>();
-        public ICollection<KontaktpersonKund> Kontaktpersoner { get; set; } = new List<KontaktpersonKund>();
-        public ICollection<Projekt> Projekt { get; set; } = new List<Projekt>();
+        public ICollection<Faktura> Fakturor { get; set; } = [];
+        public ICollection<KontaktpersonKund> Kontaktpersoner { get; set; } = [];
+        public ICollection<Projekt> Projekt { get; set; } = [];
     }
 }

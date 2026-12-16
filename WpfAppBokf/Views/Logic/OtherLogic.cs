@@ -52,7 +52,7 @@ public sealed class FakturaUtskriftLogic : FormLogicBase
 
     private static void Sort(AccessForm form)
     {
-        if (form.Cursor == null)
+        if (form.RecordCursor == null)
             return;
 
         var fields = new (string Control, string Check, string Column)[]
@@ -70,7 +70,7 @@ public sealed class FakturaUtskriftLogic : FormLogicBase
             .Select(f => $"{f.Column} {(f.Desc ? "DESC" : "ASC")}")
             .ToList();
 
-        form.Cursor.View.Sort = order.Count == 0 ? "" : string.Join(", ", order);
+        form.RecordCursor.View.Sort = order.Count == 0 ? "" : string.Join(", ", order);
 
         foreach (var f in fields)
             form.SetControlValue(f.Control, null);
@@ -160,7 +160,7 @@ public sealed class MenyvalPersLogic : FormLogicBase
 
     private static void Sort(AccessForm form)
     {
-        if (form.Cursor == null)
+        if (form.RecordCursor == null)
             return;
         var fields = new (string Control, string Check, string Column)[]
         {
@@ -176,7 +176,7 @@ public sealed class MenyvalPersLogic : FormLogicBase
             .OrderBy(f => f.Rank)
             .Select(f => $"{f.Column} {(f.Desc ? "DESC" : "ASC")}")
             .ToList();
-        form.Cursor.View.Sort = order.Count == 0 ? "" : string.Join(", ", order);
+        form.RecordCursor.View.Sort = order.Count == 0 ? "" : string.Join(", ", order);
         foreach (var f in fields)
             form.SetControlValue(f.Control, null);
     }
@@ -296,8 +296,8 @@ public sealed class InstallningarLogic : FormLogicBase
 {
     public override void Loaded(AccessForm form)
     {
-        if (form.Cursor != null)
-            form.Cursor.Saved += static (_, _) =>
+        if (form.RecordCursor != null)
+            form.RecordCursor.Saved += static (_, _) =>
             {
                 Db.RefreshSetups();
                 if (Application.Current?.MainWindow is { } window)

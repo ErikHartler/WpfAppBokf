@@ -22,9 +22,9 @@ public sealed class FormModel
     public bool AutoCenter { get; set; }
     public bool DataEntry { get; set; }
     public int BorderStyle { get; set; }
-    public List<ControlModel> Header { get; set; } = new();
-    public List<ControlModel> Detail { get; set; } = new();
-    public List<ControlModel> Footer { get; set; } = new();
+    public List<ControlModel> Header { get; set; } = [];
+    public List<ControlModel> Detail { get; set; } = [];
+    public List<ControlModel> Footer { get; set; } = [];
 
     public double WidthPx => Width / 15.0;
     public double HeightPx => Height / 15.0;

@@ -33,8 +33,11 @@ public sealed class AccessForm : FormViewBase
     public IFormLogic? Logic { get; }
     public bool Embedded { get; init; }
     public bool IsUnbound => string.IsNullOrWhiteSpace(_model.RecordSource);
-    public DataRowView? Row => Cursor?.Current;
+    public bool CanAddRecords => _model.AllowAdditions;
+    public DataRowView? Row => RecordCursor?.Current;
     public IEnumerable<SubFormHost> SubForms => _subforms.Values;
+    public override bool HasPendingChanges => base.HasPendingChanges ||
+        _subforms.Values.Any(host => host.Form?.HasPendingChanges == true);
 
     public AccessForm(FormModel model)
     {
@@ -75,11 +78,11 @@ public sealed class AccessForm : FormViewBase
 
         if (_grid != null)
         {
-            _grid.IsReadOnly = !_model.AllowEdits || Cursor?.IsReadOnly == true;
+            _grid.IsReadOnly = !_model.AllowEdits || RecordCursor?.IsReadOnly == true;
             _grid.CanUserAddRows = _model.AllowAdditions && !_grid.IsReadOnly;
             SyncGridItems();
-            if (Cursor != null)
-                Cursor.ListChanged += (_, _) => SyncGridItems();
+            if (RecordCursor != null)
+                RecordCursor.ListChanged += (_, _) => SyncGridItems();
         }
     }
 
@@ -99,6 +102,7 @@ public sealed class AccessForm : FormViewBase
     protected override string RecordSource => _model.RecordSource;
     protected override string? TableName => _tableName;
     protected override bool ReadOnly => !_model.AllowEdits || _tableName == null;
+    protected override bool AllowAdditions => _model.AllowAdditions;
 
     protected override void OnFormLoaded()
     {
@@ -110,7 +114,7 @@ public sealed class AccessForm : FormViewBase
 
     protected override void OnCurrent()
     {
-        if (Cursor?.IsNew == true)
+        if (RecordCursor?.IsNew == true)
             ApplyDefaults();
         SyncGridSelection();
         if (_loaded)
@@ -120,7 +124,7 @@ public sealed class AccessForm : FormViewBase
     /// <summary>Applies the Access DefaultValue of the controls to a new record.</summary>
     private void ApplyDefaults()
     {
-        var row = Cursor?.Current;
+        var row = RecordCursor?.Current;
         if (row == null)
             return;
         int i = 0;
@@ -324,7 +328,7 @@ public sealed class AccessForm : FormViewBase
             FontSize = c.FontPx,
             TextWrapping = TextWrapping.NoWrap,
             VerticalContentAlignment = VerticalAlignment.Center,
-            IsReadOnly = !_model.AllowEdits || Cursor?.IsReadOnly == true
+            IsReadOnly = !_model.AllowEdits || RecordCursor?.IsReadOnly == true
         };
         if (c.Bold)
             box.FontWeight = FontWeights.Bold;
@@ -486,7 +490,22 @@ public sealed class AccessForm : FormViewBase
     {
         var host = new SubFormHost(c, this);
         _subforms[c.Name] = host;
+        if (host.Form != null)
+            host.Form.ChangesChanged += (_, _) => RaiseChangesChanged();
         return host;
+    }
+
+    public override bool SavePendingChanges()
+    {
+        // Save the master first so new child rows can use its generated key.
+        if (RecordCursor?.HasChanges == true && RecordCursor.Commit() == false)
+            return false;
+
+        foreach (var host in _subforms.Values)
+            if (host.Form?.SavePendingChanges() == false)
+                return false;
+
+        return true;
     }
 
     private Border BuildGroup(ControlModel c)
@@ -514,7 +533,7 @@ public sealed class AccessForm : FormViewBase
         var binding = new Binding($"[{column.ColumnName}]")
         {
             Mode = BindingMode.TwoWay,
-            UpdateSourceTrigger = UpdateSourceTrigger.LostFocus,
+            UpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged,
             TargetNullValue = ""
         };
         if (IsDate(c, column))
@@ -622,46 +641,28 @@ public sealed class AccessForm : FormViewBase
         grid.SelectionChanged += (_, _) =>
         {
             if (grid.SelectedItem is DataRowView row)
-                Cursor?.SetPositionFromRow(row);
+                RecordCursor?.SetPositionFromRow(row);
         };
 
         grid.CurrentCellChanged += (_, _) =>
         {
-            if (Cursor == null || Cursor.IsReadOnly)
-                return;
-            if (grid.SelectedItem is DataRowView row)
-                Cursor.SetPositionFromRow(row);
-            if (!Cursor.CurrentIsBlank)
-                Cursor.Commit();
+            if (RecordCursor != null && grid.SelectedItem is DataRowView row)
+                RecordCursor.SetPositionFromRow(row);
         };
 
         grid.RowEditEnding += (_, e) =>
         {
-            if (e.EditAction != DataGridEditAction.Commit || Cursor == null || Cursor.IsReadOnly)
-                return;
-            grid.Dispatcher.BeginInvoke(new Action(() =>
-            {
-                try
-                {
-                    if (grid.SelectedItem is DataRowView row)
-                        Cursor.SetPositionFromRow(row);
-                    if (!Cursor.CurrentIsBlank)
-                        Cursor.Commit();
-                }
-                catch (Exception ex)
-                {
-                    App.Log(ex);
-                }
-            }), System.Windows.Threading.DispatcherPriority.Background);
+            // End the grid's edit into the in-memory DataTable only. Persistence is
+            // performed by the explicit Spara action.
         };
 
         grid.PreviewKeyDown += (_, e) =>
         {
-            if (e.Key != Key.Delete || Cursor == null || Cursor.IsReadOnly || Cursor.Current == null)
+            if (e.Key != Key.Delete || RecordCursor == null || RecordCursor.IsReadOnly || RecordCursor.Current == null)
                 return;
             if (!Confirm("Vill du radera den aktuella raden?"))
                 return;
-            try { Cursor.DeleteCurrent(); }
+            try { RecordCursor.DeleteCurrent(); }
             catch (Exception ex) { App.Log(ex); Warn(ex.Message); }
             e.Handled = true;
         };
@@ -683,19 +684,19 @@ public sealed class AccessForm : FormViewBase
 
     private void SyncGridItems()
     {
-        if (_grid == null || Cursor == null)
+        if (_grid == null || RecordCursor == null)
             return;
-        if (!ReferenceEquals(_grid.ItemsSource, Cursor.View))
-            _grid.ItemsSource = Cursor.View;
+        if (!ReferenceEquals(_grid.ItemsSource, RecordCursor.View))
+            _grid.ItemsSource = RecordCursor.View;
     }
 
     private void SyncGridSelection()
     {
-        if (_grid == null || Cursor?.Current == null)
+        if (_grid == null || RecordCursor?.Current == null)
             return;
-        if (!ReferenceEquals(_grid.SelectedItem, Cursor.Current))
+        if (!ReferenceEquals(_grid.SelectedItem, RecordCursor.Current))
         {
-            try { _grid.SelectedItem = Cursor.Current; }
+            try { _grid.SelectedItem = RecordCursor.Current; }
             catch { /* the item may not be in the view yet */ }
         }
     }

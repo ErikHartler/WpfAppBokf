@@ -15,6 +15,6 @@ namespace EfData.Models
         public int? OmKol2IB { get; set; }
         public string? Kommentar { get; set; }
 
-        public ICollection<RapportRad> Rader { get; set; } = new List<RapportRad>();
+        public ICollection<RapportRad> Rader { get; set; } = [];
     }
 }

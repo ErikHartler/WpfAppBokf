@@ -27,6 +27,6 @@ namespace EfData.Models
         public string? VarReferens { get; set; }
         public string? ErReferens { get; set; }
 
-        public ICollection<ProjektAktivitet> Aktiviteter { get; set; } = new List<ProjektAktivitet>();
+        public ICollection<ProjektAktivitet> Aktiviteter { get; set; } = [];
     }
 }

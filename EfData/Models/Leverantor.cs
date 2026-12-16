@@ -22,8 +22,8 @@ namespace EfData.Models
         public string? Telefonnummer { get; set; }
         public string? Telefax { get; set; }
 
-        public ICollection<KontaktpersonLeverantor> Kontaktpersoner { get; set; } = new List<KontaktpersonLeverantor>();
-        public ICollection<LevFaktura> Leverantorsfakturor { get; set; } = new List<LevFaktura>();
-        public ICollection<LeverantorProjektAktivitet> ProjektAktiviteter { get; set; } = new List<LeverantorProjektAktivitet>();
+        public ICollection<KontaktpersonLeverantor> Kontaktpersoner { get; set; } = [];
+        public ICollection<LevFaktura> Leverantorsfakturor { get; set; } = [];
+        public ICollection<LeverantorProjektAktivitet> ProjektAktiviteter { get; set; } = [];
     }
 }

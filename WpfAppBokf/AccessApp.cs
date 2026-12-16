@@ -12,7 +12,7 @@ namespace WpfAppBokf;
 /// <summary>Central entry point for opening forms, reports, queries and shell commands.</summary>
 public static class AccessApp
 {
-    private static readonly List<FormWindow> Windows = new();
+    private static readonly List<FormWindow> Windows = [];
 
     public static Window? MainWindow { get; set; }
 
