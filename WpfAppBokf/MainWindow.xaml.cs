@@ -43,7 +43,9 @@ public partial class MainWindow : Window
         AddQuickButton("Projekt", "frm_Projekt");
         AddQuickButton("Huvudbok", "frmHuvudBok");
         AddQuickButton("Inställningar", "frm_Inställningar");
-        AddQuickButton("Importera från Access", ImportAccessDatabase);
+#if WINDOWS
+        AddQuickButton("Importera från Access", () => AccessDatabaseImporter.ImportAccessDatabase(@"C:\erikAdm\bokföring\AB2026\AdminDBProd.mdb"));
+#endif
     }
 
     private void AddQuickButton(string text, string form)
@@ -64,33 +66,7 @@ public partial class MainWindow : Window
         QuickButtons.Children.Add(button);
     }
 
-    private void ImportAccessDatabase()
-    {
-        const string sourcePath = @"C:\erikAdm\bokföring\AB2026\AdminDBProd.mdb";
-        string destinationPath = Db.DatabasePath;
-        var answer = MessageBox.Show(
-            $"Importera poster från:\n{sourcePath}\n\ntill:\n{destinationPath}\n\n" +
-            "Befintliga poster i tabeller som finns i båda databaserna ersätts. Vill du fortsätta?",
-            "Importera från Access", MessageBoxButton.YesNo, MessageBoxImage.Warning);
-        if (answer != MessageBoxResult.Yes)
-            return;
-
-        try
-        {
-            AccessImportResult result = AccessDatabaseImporter.Import(sourcePath, Db.Connection);
-            Db.RefreshSetups();
-            MessageBox.Show(
-                $"Importen är klar. {result.Records:N0} poster från {result.Tables:N0} tabeller importerades.",
-                "Importera från Access", MessageBoxButton.OK, MessageBoxImage.Information);
-        }
-        catch (Exception ex)
-        {
-            App.Log(ex);
-            MessageBox.Show(
-                $"Importen misslyckades. Databasändringarna har återställts.\n\n{ex.Message}",
-                "Importera från Access", MessageBoxButton.OK, MessageBoxImage.Error);
-        }
-    }
+    
 
     // ------------------------------------------------------------------ menu
 
@@ -133,7 +109,7 @@ public partial class MainWindow : Window
         MainMenu.Items.Add(BuildReportsMenu());
     }
 
-    private MenuItem BuildMenuItem(DataRow row)
+    private static MenuItem BuildMenuItem(DataRow row)
     {
         string text = Convert.ToString(row["Menyval"], CultureInfo.InvariantCulture) ?? "";
         var item = new MenuItem { Header = text };
