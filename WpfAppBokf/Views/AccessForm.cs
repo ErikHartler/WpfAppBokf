@@ -600,7 +600,11 @@ public sealed class AccessForm : FormViewBase
             if (!seen.Add(column.ColumnName))
                 continue;
             DataGridColumn gridColumn;
-            if (c.Type is "CheckBox" or "ToggleButton")
+            if (c.Type == "ComboBox")
+            {
+                gridColumn = BuildGridComboColumn(c, column);
+            }
+            else if (c.Type is "CheckBox" or "ToggleButton")
             {
                 gridColumn = new DataGridCheckBoxColumn
                 {
@@ -668,6 +672,39 @@ public sealed class AccessForm : FormViewBase
         };
 
         return grid;
+    }
+
+    private DataGridColumn BuildGridComboColumn(ControlModel control, DataColumn boundColumn)
+    {
+        try
+        {
+            if (!string.IsNullOrWhiteSpace(control.RowSource))
+            {
+                string sql = Sql.Translate(Sql.ResolveFormReferences(control.RowSource, AccessApp.ResolveField));
+                DataTable lookup = Db.Connection.Query(sql);
+                if (lookup.Columns.Count > 0)
+                    return GridComboColumnFactory.Create(control, boundColumn, lookup, HeaderFor(control));
+            }
+        }
+        catch (Exception ex)
+        {
+            App.Log(ex);
+        }
+
+        // Keep the field visible if a lookup query is unavailable; the query failure
+        // is logged above so the form itself remains usable.
+        return new DataGridTextColumn
+        {
+            Header = HeaderFor(control),
+            Binding = new Binding($"[{boundColumn.ColumnName}]")
+            {
+                Mode = BindingMode.TwoWay,
+                UpdateSourceTrigger = UpdateSourceTrigger.LostFocus,
+                TargetNullValue = ""
+            },
+            IsReadOnly = control.Locked,
+            Width = new DataGridLength(Math.Max(60, control.WidthPx))
+        };
     }
 
     private string HeaderFor(ControlModel field)

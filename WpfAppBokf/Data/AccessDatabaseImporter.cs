@@ -94,7 +94,7 @@ public static class AccessDatabaseImporter
         bool transactionStarted = false;
         int importedTables = 0;
         long importedRecords = 0;
-
+        var sbErrors = new System.Text.StringBuilder();
         try
         {
             Dictionary<string, string> targetTables = destination.Query(
@@ -145,8 +145,13 @@ public static class AccessDatabaseImporter
                     {
                         object?[] values = new object?[commonColumns.Count];
                         for (int i = 0; i < commonColumns.Count; i++)
-                            values[i] = ReadFieldValue(rows, commonColumns[i].Source);
+                            values[i] = ReadFieldValue(rows, commonColumns[i].Source); try
+                    {
                         destination.Execute(insertSql, values);
+                    }catch(Exception ex) 
+                    {
+                        sbErrors.AppendLine($"{ex}"); 
+                    }
                         importedRecords++;
                         rows.MoveNext();
                     }
@@ -164,7 +169,9 @@ public static class AccessDatabaseImporter
         catch
         {
             if (transactionStarted)
+            {
                 destination.Rollback();
+            }
             throw;
         }
         finally

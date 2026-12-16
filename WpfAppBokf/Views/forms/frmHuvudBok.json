@@ -1,7 +1,7 @@
 {
  "name": "frmHuvudBok",
  "caption": "Huvudbok översikt",
- "recordSource": "SELECT * FROM q_HuvudBokÖversikt;",
+ "recordSource": "SELECT * FROM vHuvudBokOversikt;",
  "filter": "",
  "orderBy": "",
  "defaultView": 1,

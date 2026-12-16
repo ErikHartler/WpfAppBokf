@@ -20,5 +20,8 @@ namespace EfData.Models
         public Konto? KontoNavigation { get; set; }
 
         public string? Kostnadsbarare { get; set; }
+        [ForeignKey(nameof(Kostnadsbarare))]
+        public Kostnadsbarare? KostnadsbarareNavigation { get; set; }
+
     }
 }

@@ -320,7 +320,7 @@ public sealed class HuvudBokLogic : FormLogicBase
         try
         {
             var table = Db.Connection.Query(
-                "SELECT * FROM q_huvudbok WHERE Konto=@k ORDER BY Verifikation, Radnummer", konto);
+                "SELECT * FROM vhuvudbok WHERE Konto=@k ORDER BY Verifikation, Radnummer", konto);
             AccessApp.ShowTable($"Huvudbok konto {konto}", table);
         }
         catch (Exception ex)
@@ -371,13 +371,13 @@ public sealed class ArsredovisningLogic : FormLogicBase
         switch (FormViewBase.Normalize(control.Name))
         {
             case "cmdarsredovrad":
-                RunQuery("q_HuvudBokÖversiktPerDeklRad");
+                RunQuery("vHuvudBokOversiktPerDeklRad");
                 break;
             case "cmdperarsredokonto":
-                RunQuery("q_HuvudBokÖversiktPerDeklRadKonto");
+                RunQuery("vHuvudBokOversiktPerDeklRadKonto");
                 break;
             case "cmdperskattekonto":
-                RunQuery("q_HuvudBokÖversiktPerSkattekonto");
+                RunQuery("vHuvudBokOversiktPerSkattekonto");
                 break;
             case "cmddebetminuskredit":
                 bool any = false;

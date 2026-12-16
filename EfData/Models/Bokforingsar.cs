@@ -3,11 +3,11 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace EfData.Models
 {
-    [Table("Bokforingsar")]
+    [Table("Bokföringsar")]
     public class Bokforingsar
     {
         [Key]
-        [Column("Bokforingsar")]
+        [Column("Bokföringsår")]
         public string BokforingsarId { get; set; } = string.Empty;
 
         public string? Start { get; set; }

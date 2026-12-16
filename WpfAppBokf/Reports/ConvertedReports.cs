@@ -105,7 +105,7 @@ public static class ConvertedReports
     {
         string? account = FilterValue(where, "Konto");
 
-        string sql = "SELECT * FROM q_huvudbok";
+        string sql = "SELECT * FROM vhuvudbok";
         if (!string.IsNullOrWhiteSpace(account))
             sql += " WHERE Konto=@konto";
         sql += " ORDER BY Konto, Transaktionsdatum, Verifikation";
