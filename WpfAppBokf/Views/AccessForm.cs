@@ -281,7 +281,7 @@ public sealed class AccessForm : FormViewBase
             "ListBox" => BuildListBox(c),
             "Subform" => BuildSubform(c),
             "OptionGroup" => BuildGroup(c),
-            "Rectangle" => BuildRectangle(c),
+            "Rectangle" => BuildRectangle(),
             _ => null
         };
         if (element == null)
@@ -418,7 +418,7 @@ public sealed class AccessForm : FormViewBase
         return check;
     }
 
-    private RadioButton BuildOptionButton(ControlModel c)
+    private static RadioButton BuildOptionButton(ControlModel c)
     {
         var radio = new RadioButton
         {
@@ -470,7 +470,7 @@ public sealed class AccessForm : FormViewBase
         return list;
     }
 
-    private void FillListBox(ListBox list, ControlModel c)
+    private static void FillListBox(ListBox list, ControlModel c)
     {
         if (!string.IsNullOrWhiteSpace(c.RowSource))
         {
@@ -487,7 +487,7 @@ public sealed class AccessForm : FormViewBase
 
     private SubFormHost BuildSubform(ControlModel c)
     {
-        var host = new SubFormHost(c, this);
+        var host = new SubFormHost(c);
         _subforms[c.Name] = host;
         host.Form?.ChangesChanged += (_, _) => RaiseChangesChanged();
         return host;
@@ -506,7 +506,7 @@ public sealed class AccessForm : FormViewBase
         return true;
     }
 
-    private Border BuildGroup(ControlModel c)
+    private static Border BuildGroup(ControlModel c)
     {
         return new Border
         {
@@ -516,7 +516,7 @@ public sealed class AccessForm : FormViewBase
         };
     }
 
-    private Rectangle BuildRectangle(ControlModel c)
+    private static Rectangle BuildRectangle()
     {
         return new Rectangle
         {
@@ -526,7 +526,7 @@ public sealed class AccessForm : FormViewBase
         };
     }
 
-    private Binding MakeBinding(ControlModel c, DataColumn column)
+    private static Binding MakeBinding(ControlModel c, DataColumn column)
     {
         var binding = new Binding($"[{column.ColumnName}]")
         {
@@ -534,7 +534,7 @@ public sealed class AccessForm : FormViewBase
             UpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged,
             TargetNullValue = ""
         };
-        if (IsDate(c, column))
+        if (IsDate(c))
             binding.Converter = ShortDateConverter.Instance;
         else if (IsMoney(c))
             binding.Converter = MoneyConverter.Instance;
@@ -543,7 +543,7 @@ public sealed class AccessForm : FormViewBase
         return binding;
     }
 
-    private static bool IsDate(ControlModel c, DataColumn column)
+    private static bool IsDate(ControlModel c)
     {
         if (c.Format.Contains("Date", StringComparison.OrdinalIgnoreCase))
             return true;
@@ -624,7 +624,7 @@ public sealed class AccessForm : FormViewBase
                     UpdateSourceTrigger = UpdateSourceTrigger.LostFocus,
                     TargetNullValue = ""
                 };
-                if (IsDate(c, column))
+                if (IsDate(c))
                     binding.Converter = ShortDateConverter.Instance;
                 else if (IsMoney(c))
                     binding.Converter = MoneyConverter.Instance;
@@ -752,21 +752,15 @@ public sealed class AccessForm : FormViewBase
     /// <summary>The value shown by a control (unbound dialogs as well as bound fields).</summary>
     public object? ControlValue(string name)
     {
-        switch (FindControl(name))
+        return FindControl(name) switch
         {
-            case TextBox box:
-                return box.Text;
-            case ComboBox combo:
-                return combo.SelectedValue ?? combo.SelectedItem;
-            case CheckBox check:
-                return check.IsChecked == true;
-            case ListBox list:
-                return list.SelectedItem;
-            case TextBlock block:
-                return block.Text;
-            default:
-                return null;
-        }
+            TextBox box => box.Text,
+            ComboBox combo => combo.SelectedValue ?? combo.SelectedItem,
+            CheckBox check => check.IsChecked == true,
+            ListBox list => list.SelectedItem,
+            TextBlock block => block.Text,
+            _ => null,
+        };
     }
 
     public string ControlText(string name) => Convert.ToString(ControlValue(name), CultureInfo.InvariantCulture) ?? "";
@@ -893,7 +887,7 @@ public sealed class AccessForm : FormViewBase
     private void RaiseEnter(ControlModel c) => Invoke(() => Logic?.Enter(this, c));
     private void RaiseExit(ControlModel c) => Invoke(() => Logic?.Exit(this, c));
 
-    private void Invoke(Action action)
+    private static void Invoke(Action action)
     {
         try
         {

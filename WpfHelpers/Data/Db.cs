@@ -107,11 +107,10 @@ public static class Db
     public static string[] KeyFields(string table)
     {
         var tableInfo = Connection.Query($"PRAGMA table_info(\"{table}\")");
-        string[] keys = tableInfo.Rows.Cast<DataRow>()
+        string[] keys = [.. tableInfo.Rows.Cast<DataRow>()
             .Where(static r => Convert.ToInt64(r["pk"]) > 0)
             .OrderBy(static r => Convert.ToInt64(r["pk"]))
-            .Select(static r => Convert.ToString(r["name"])!)
-            .ToArray();
+            .Select(static r => Convert.ToString(r["name"])!)];
         return keys;
     }
 

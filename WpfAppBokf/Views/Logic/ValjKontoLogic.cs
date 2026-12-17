@@ -44,7 +44,7 @@ public sealed class ValjKontoLogic : FormLogicBase
 
     private static void Select(AccessForm form)
     {
-        if (form.SelectedRow("List_konto") is not { } row || !row.DataView.Table.Columns.Contains("Konto"))
+        if (form.SelectedRow("List_konto") is not { } row || !row.DataView.Table!.Columns.Contains("Konto"))
             return;
         string konto = Convert.ToString(row["Konto"], CultureInfo.InvariantCulture) ?? "";
         if (konto.Length == 0)

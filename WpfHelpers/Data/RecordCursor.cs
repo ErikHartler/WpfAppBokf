@@ -198,7 +198,7 @@ public sealed class RecordCursor : INotifyPropertyChanged
         if (row.RowState != DataRowState.Added && _table != null)
         {
             string where = string.Join(" AND ", _keys.Select((k, i) => $"\"{k}\"=@p{i}"));
-            object[] args = _keys.Select(k => row[k, DataRowVersion.Original]).ToArray();
+            object[] args = [.. _keys.Select(k => row[k, DataRowVersion.Original])];
             Db.Connection.Execute($"DELETE FROM \"{_table}\" WHERE {where}", args);
         }
         Table.Rows.Remove(row);
@@ -235,12 +235,12 @@ public sealed class RecordCursor : INotifyPropertyChanged
             if (_table == null)
                 continue;
 
-            string[] columns = Table.Columns.Cast<DataColumn>().Select(c => c.ColumnName).ToArray();
+            string[] columns = [.. Table.Columns.Cast<DataColumn>().Select(c => c.ColumnName)];
             if (row.RowState == DataRowState.Added)
             {
                 string colSql = string.Join(",", columns.Select(c => $"\"{c}\""));
                 string parSql = string.Join(",", columns.Select((_, i) => $"@p{i}"));
-                object?[] values = columns.Select(c => ToDbValue(row[c])).ToArray();
+                object?[] values = [.. columns.Select(c => ToDbValue(row[c]))];
                 Db.Connection.Execute($"INSERT INTO \"{_table}\" ({colSql}) VALUES ({parSql})", values);
                 row.AcceptChanges();
             }
@@ -252,7 +252,7 @@ public sealed class RecordCursor : INotifyPropertyChanged
                 string whereSql = string.Join(" AND ", _keys.Select((k, i) => $"\"{k}\"=@k{i}"));
                 var setValues = columns.Select(c => ToDbValue(row[c])).ToList();
                 var keyValues = _keys.Select(k => ToDbValue(row[k, DataRowVersion.Original])).ToList();
-                object?[] all = setValues.Concat(keyValues).ToArray();
+                object?[] all = [.. setValues, .. keyValues];
                 Db.Connection.Execute($"UPDATE \"{_table}\" SET {setSql} WHERE {whereSql}", all);
                 row.AcceptChanges();
             }

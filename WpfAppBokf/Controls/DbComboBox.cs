@@ -89,10 +89,9 @@ public sealed class DbComboBox : ComboBox
             {
                 DisplayMemberPath = "";
                 SelectedValuePath = "";
-                string[] items = ValueList.Split(';')
+                string[] items = [.. ValueList.Split(';')
                     .Select(s => s.Trim().Trim('"'))
-                    .Where(s => s.Length > 0)
-                    .ToArray();
+                    .Where(s => s.Length > 0)];
                 ItemsSource = items;
                 SelectedItem = items.FirstOrDefault(s =>
                     string.Equals(s, Convert.ToString(current, CultureInfo.InvariantCulture), StringComparison.OrdinalIgnoreCase));

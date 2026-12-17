@@ -202,12 +202,12 @@ public abstract class FormViewBase : UserControl
     private static string? FindColumn(DataRowView row, string name)
     {
         string wanted = Normalize(name);
-        foreach (DataColumn c in row.DataView.Table.Columns)
+        foreach (DataColumn c in row.DataView.Table!.Columns)
         {
             if (string.Equals(c.ColumnName, name, StringComparison.OrdinalIgnoreCase))
                 return c.ColumnName;
         }
-        foreach (DataColumn c in row.DataView.Table.Columns)
+        foreach (DataColumn c in row.DataView.Table!.Columns)
         {
             if (Normalize(c.ColumnName) == wanted)
                 return c.ColumnName;

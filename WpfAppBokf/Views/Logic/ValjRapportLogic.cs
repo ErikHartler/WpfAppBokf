@@ -21,7 +21,7 @@ public sealed class ValjRapportLogic : FormLogicBase
 
     private static void Print(AccessForm form)
     {
-        string rapport = form.SelectedRow("ListRapport") is { } row && row.DataView.Table.Columns.Contains("Rapport")
+        string rapport = form.SelectedRow("ListRapport") is { } row && row.DataView.Table!.Columns.Contains("Rapport")
             ? Convert.ToString(row["Rapport"], CultureInfo.InvariantCulture) ?? ""
             : "";
         AccessApp.OpenReport("rpt_RapportRad", rapport);

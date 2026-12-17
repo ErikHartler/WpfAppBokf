@@ -15,7 +15,7 @@ public sealed class SubFormHost : Border
 
     public AccessForm? Form { get; }
 
-    public SubFormHost(ControlModel model, AccessForm parent)
+    public SubFormHost(ControlModel model)
     {
         _master = model.LinkMasterFields;
         _child = model.LinkChildFields;
@@ -58,12 +58,11 @@ public sealed class SubFormHost : Border
         {
             string[] masters = _master.Split([';'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
             string[] children = _child.Split([';'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-            var row = DataContext as DataRowView;
             var conditions = new List<string>();
             for (int i = 0; i < Math.Min(masters.Length, children.Length); i++)
             {
                 string childField = Form.ResolveField(children[i]) ?? children[i];
-                object? value = row == null ? null : ValueOf(row, masters[i]);
+                object? value = DataContext is not DataRowView row ? null : ValueOf(row, masters[i]);
                 conditions.Add(value is null
                     ? $"{Quote(childField)} IS NULL"
                     : $"{Quote(childField)}={Sql.Literal(value)}");
@@ -79,7 +78,7 @@ public sealed class SubFormHost : Border
     private static object? ValueOf(DataRowView row, string name)
     {
         string wanted = FormViewBase.Normalize(name);
-        foreach (DataColumn c in row.DataView.Table.Columns)
+        foreach (DataColumn c in row.DataView.Table!.Columns)
         {
             if (FormViewBase.Normalize(c.ColumnName) == wanted)
                 return row[c.ColumnName] is DBNull ? null : row[c.ColumnName];
