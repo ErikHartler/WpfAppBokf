@@ -172,7 +172,7 @@ public sealed class DbComboBox : ComboBox
         if (row == null || string.IsNullOrWhiteSpace(BoundField))
             return null;
         string wanted = FormViewBase.Normalize(BoundField);
-        foreach (DataColumn c in row.DataView.Table.Columns)
+        foreach (DataColumn c in row.DataView.Table!.Columns)
         {
             if (FormViewBase.Normalize(c.ColumnName) == wanted)
                 return c.ColumnName;
@@ -189,7 +189,7 @@ public sealed class DbComboBox : ComboBox
             return;
         foreach (object? item in items)
         {
-            if (item is DataRowView rv && rv.DataView.Table.Columns.Contains(ValueMember))
+            if (item is DataRowView rv && rv.DataView.Table!.Columns.Contains(ValueMember))
             {
                 if (string.Equals(Convert.ToString(rv[ValueMember], CultureInfo.InvariantCulture), wanted, StringComparison.Ordinal))
                 {
@@ -224,7 +224,7 @@ public sealed class DbComboBox : ComboBox
                 row[field] = DBNull.Value;
                 return;
             }
-            var column = row.DataView.Table.Columns[field]!;
+            var column = row.DataView.Table!.Columns[field]!;
             if (column.DataType == typeof(long) || column.DataType == typeof(int))
             {
                 if (long.TryParse(Convert.ToString(value, CultureInfo.InvariantCulture), out long l))

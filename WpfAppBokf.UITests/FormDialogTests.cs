@@ -13,6 +13,7 @@ namespace WpfAppBokf.UITests;
 
 [TestClass]
 [DoNotParallelize]
+[OSCondition(OperatingSystems.Windows)]
 public sealed class FormDialogTests
 {
     private static Process? _application;
@@ -50,7 +51,7 @@ public sealed class FormDialogTests
             TimeSpan.FromSeconds(30), "Appens huvudfönster öppnades inte.");
     }
 
-    [ClassCleanup(ClassCleanupBehavior.EndOfClass)]
+    [ClassCleanup]
     public static void StopApplication()
     {
         if (_application is { HasExited: false })
@@ -61,11 +62,11 @@ public sealed class FormDialogTests
         _application?.Dispose();
     }
 
-    [TestMethod,Ignore()]
+    [TestMethod,Ignore("does not work on all")]
     public void EveryFormDialogOpensAndCanBeClosed()
     {
         string[] formFiles = [.. Directory.GetFiles(_formsDirectory, "*.json").OrderBy(file => Path.GetFileName(file), StringComparer.CurrentCultureIgnoreCase)];
-        Assert.IsTrue(formFiles.Length > 0, $"Inga formulär hittades i {_formsDirectory}.");
+        Assert.IsNotEmpty(formFiles, $"Inga formulär hittades i {_formsDirectory}.");
         var sb = new StringBuilder();
         string formName = "";
         var thread = new Thread(() =>

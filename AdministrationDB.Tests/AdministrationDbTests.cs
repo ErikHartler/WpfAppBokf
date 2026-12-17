@@ -72,8 +72,8 @@ namespace AdministrationDB.Tests
             var tables = entityTypes.Where(static e => e.GetViewName() == null).ToList();
             var views = entityTypes.Where(static e => e.GetViewName() != null).ToList();
 
-            Assert.AreEqual(34, tables.Count, "DbContext should map all 34 base tables.");
-            Assert.AreEqual(5, views.Count, "DbContext should map all 21 keyless view entities.");
+            Assert.HasCount(34, tables, "DbContext should map all 34 base tables.");
+            Assert.HasCount(5, views, "DbContext should map all 21 keyless view entities.");
         }
 
         // =====================================================================
@@ -106,8 +106,8 @@ namespace AdministrationDB.Tests
             var tables = entityTypes.Where(static e => e.GetViewName() == null).ToList();
             var views = entityTypes.Where(static e => e.GetViewName() != null).ToList();
 
-            Assert.AreEqual(34, tables.Count, "DbContext should map all 34 base tables.");
-            Assert.AreEqual(5, views.Count, "DbContext should map all 5 keyless view entities.");
+            Assert.HasCount(34, tables, "DbContext should map all 34 base tables.");
+            Assert.HasCount(5, views, "DbContext should map all 5 keyless view entities.");
         }
 
         // =====================================================================
@@ -342,7 +342,7 @@ namespace AdministrationDB.Tests
                     .FirstAsync(static f => f.Fakturanummer == 9001);
 
                 Assert.AreEqual("Nordic Retail AB", loadedFaktura.Kund?.Kundnamn);
-                Assert.AreEqual(1, loadedFaktura.Rader.Count);
+                Assert.HasCount(1, loadedFaktura.Rader);
                 Assert.AreEqual(14500.0, loadedFaktura.Rader.First().SummaKr);
 
                 var loadedProjekt = await db.Projekt
@@ -351,7 +351,7 @@ namespace AdministrationDB.Tests
                     .FirstAsync(static p => p.Projektnr == 301);
 
                 Assert.AreEqual("Erik", loadedProjekt.ProjektledareNavigation?.Fornamn);
-                Assert.AreEqual(1, loadedProjekt.Aktiviteter.Count);
+                Assert.HasCount(1, loadedProjekt.Aktiviteter);
             }
         }
 
@@ -427,8 +427,8 @@ namespace AdministrationDB.Tests
                 Assert.AreEqual("Sverige", loadedLev.Landskod?.Land);
                 Assert.AreEqual("Sara", loadedLev.Kontaktpersoner.First().Fornamn);
                 Assert.AreEqual(5000.0, loadedLev.Leverantorsfakturor.First().BeloppInklMomsKr);
-                Assert.AreEqual(1, loadedLev.Leverantorsfakturor.First().Rader.Count);
-                Assert.AreEqual(1, loadedLev.ProjektAktiviteter.Count);
+                Assert.HasCount(1, loadedLev.Leverantorsfakturor.First().Rader);
+                Assert.HasCount(1, loadedLev.ProjektAktiviteter);
             }
         }
 
@@ -487,7 +487,7 @@ namespace AdministrationDB.Tests
                 var loadedMall = await db.MallVerifikat
                     .Include(static m => m.MallTransaktioner)
                     .FirstAsync(static m => m.Kortkod == "FÖRS25");
-                Assert.AreEqual(3, loadedMall.MallTransaktioner.Count);
+                Assert.HasCount(3, loadedMall.MallTransaktioner);
 
                 var loadedRapport = await db.Rapporter
                     .Include(static r => r.Rader)
@@ -558,7 +558,7 @@ namespace AdministrationDB.Tests
                 FormattableString sql = $"Select * from q_KundreskontraOversikt";
                 ///var rows = await db.Database.SqlQuery<KundreskontraOversiktView>(sql).ToListAsync();
                 var rows = await db.KundreskontraOversikt.ToListAsync();
-                Assert.AreEqual(3, rows.Count);
+                Assert.HasCount(3, rows);
 
                 var paid = rows.Single(static r => r.Fakturanummer == 101);
                 Assert.AreEqual("Betald", paid.Status);
@@ -614,13 +614,13 @@ namespace AdministrationDB.Tests
                 FormattableString sql= $"Select * from v_HuvudbokOversikt";
                 //var ledgerRows = await db.Database.SqlQuery<HuvudbokOversiktView>(sql).ToListAsync();
                 var ledgerRows = await db.HuvudbokOversikt.ToListAsync();
-                Assert.AreEqual(2, ledgerRows.Count);
+                Assert.HasCount(2, ledgerRows);
                 Assert.AreEqual(12500.0, ledgerRows[0].NettoKr);
                 Assert.AreEqual(-12500.0, ledgerRows[1].NettoKr);
                 Assert.AreEqual(0.0, ledgerRows.Sum(static r => r.NettoKr), "General ledger voucher must balance to zero.");
 
                 var lookupKonton = await db.LookupKonton.ToListAsync();
-                Assert.AreEqual(2, lookupKonton.Count);
+                Assert.HasCount(2, lookupKonton);
 
                 var lookupKunder = await db.LookupKunder.ToListAsync();
                 Assert.AreEqual("Testkund AB", lookupKunder.Single().Kundnamn);

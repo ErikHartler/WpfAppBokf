@@ -205,7 +205,7 @@ public static class Sql
     {
         string baseSql = Translate(sql).Trim().TrimEnd(';');
         string filtered = $"SELECT * FROM ({baseSql}) AS q WHERE {where}";
-        args = new[] { value };
+        args = [value];
         return filtered;
     }
 }

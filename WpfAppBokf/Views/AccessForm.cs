@@ -81,8 +81,7 @@ public sealed class AccessForm : FormViewBase
             _grid.IsReadOnly = !_model.AllowEdits || RecordCursor?.IsReadOnly == true;
             _grid.CanUserAddRows = _model.AllowAdditions && !_grid.IsReadOnly;
             SyncGridItems();
-            if (RecordCursor != null)
-                RecordCursor.ListChanged += (_, _) => SyncGridItems();
+            RecordCursor?.ListChanged += (_, _) => SyncGridItems();
         }
     }
 
@@ -490,8 +489,7 @@ public sealed class AccessForm : FormViewBase
     {
         var host = new SubFormHost(c, this);
         _subforms[c.Name] = host;
-        if (host.Form != null)
-            host.Form.ChangesChanged += (_, _) => RaiseChangesChanged();
+        host.Form?.ChangesChanged += (_, _) => RaiseChangesChanged();
         return host;
     }
 

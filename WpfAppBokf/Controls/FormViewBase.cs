@@ -59,8 +59,7 @@ public abstract class FormViewBase : UserControl
             RaiseChangesChanged();
         };
         RecordCursor.Load();
-        if (_list != null)
-            _list.ItemsSource = RecordCursor.View;
+        _list?.ItemsSource = RecordCursor.View;
         PushCurrent();
         OnFormLoaded();
     }

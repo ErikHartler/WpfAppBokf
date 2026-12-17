@@ -56,8 +56,8 @@ public sealed class SubFormHost : Border
             return;
         try
         {
-            string[] masters = _master.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-            string[] children = _child.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+            string[] masters = _master.Split([';'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+            string[] children = _child.Split([';'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
             var row = DataContext as DataRowView;
             var conditions = new List<string>();
             for (int i = 0; i < Math.Min(masters.Length, children.Length); i++)

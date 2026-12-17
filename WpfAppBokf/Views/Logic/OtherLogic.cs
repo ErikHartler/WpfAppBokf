@@ -296,8 +296,7 @@ public sealed class InstallningarLogic : FormLogicBase
 {
     public override void Loaded(AccessForm form)
     {
-        if (form.RecordCursor != null)
-            form.RecordCursor.Saved += static (_, _) =>
+        form.RecordCursor?.Saved += static (_, _) =>
             {
                 Db.RefreshSetups();
                 if (Application.Current?.MainWindow is { } window)
