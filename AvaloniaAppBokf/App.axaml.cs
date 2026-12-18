@@ -31,7 +31,7 @@ public partial class App : Application
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             string databasePath = Path.Combine(AppContext.BaseDirectory, "AdminDBProd.db");
-            AdministrationDbContext.CreateEfDatabaseAsync(databasePath).GetAwaiter().GetResult();
+            AdministrationDbContext.CreateEfDatabaseAsync(databasePath, CancellationToken.None).GetAwaiter().GetResult();
             Db.Initialize(databasePath);
             var mainWindow = new MainWindow();
             WpfAppBokf.AccessApp.MainWindow = mainWindow;

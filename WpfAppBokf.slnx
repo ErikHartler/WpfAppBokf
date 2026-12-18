@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="AvaloniaCmds.md" />
+  </Folder>
   <Folder Name="/src/">
     <Project Path="AvaloniaAppBokf/AvaloniaAppBokf.csproj" />
     <Project Path="EfData/EfData.csproj" Id="44def4aa-4631-488a-8565-3a7416be8e5f" />

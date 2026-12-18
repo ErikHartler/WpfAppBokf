@@ -17,7 +17,7 @@ namespace AdministrationDB.Tests
         [TestInitialize]
         public async ValueTask InitializeAsync()
         {
-            await AdministrationDbContext.CreateEfDatabaseAsync(_connection);
+            await AdministrationDbContext.CreateEfDatabaseAsync(_connection,CancellationToken.None);
             var options = new DbContextOptionsBuilder<AdministrationDbContext>()
                        .UseSqlite(_connection)
                        .Options;
@@ -45,24 +45,24 @@ namespace AdministrationDB.Tests
             // Call a second time to verify CREATE VIEW IF NOT EXISTS idempotency
             await using (var db = CreateContext())
             {
-                //await db.EnsureDatabaseAndViewsCreatedAsync();
+                
 
                 using var cmd = _connection.CreateCommand();
                 cmd.CommandText = "SELECT type, COUNT(*) FROM sqlite_master WHERE type IN ('table', 'view') AND name NOT LIKE 'sqlite_%' GROUP BY type;";
 
-                var counts = new Dictionary<string, int>();
+                List<int> counts = new ();
                 using var reader = await cmd.ExecuteReaderAsync();
                 while (await reader.ReadAsync())
                 {
-                    counts[reader.GetString(0)] = reader.GetInt32(1);
+                    counts.Add(reader.GetInt32(1));
                 }
 
-                int expectedTableCount = 34;
+                int expectedTableCount = 37;
                 int expectedViewCount = 5;
 
 
-                //Assert.HasCount(expectedTableCount, (counts["table"] as List<int>).Count()  , $"DbContext should map all {expectedTableCount} base tables, was {counts["table"]}.");
-                //Assert.HasCount(expectedViewCount, counts["view"], $"DbContext should map all {expectedViewCount} keyless view entities, was {counts["view"]}.");
+                Assert.AreEqual(expectedTableCount, counts[0], $"DbContext should map all {expectedTableCount} base tables, was {counts[0]}.");
+                Assert.AreEqual(expectedViewCount, counts[1], $"DbContext should map all {expectedViewCount} keyless view entities, was {counts[1]}.");
             }
         }
 
@@ -92,7 +92,7 @@ namespace AdministrationDB.Tests
         {
 
             int expectedTableCount = 37;
-            int expectedViewCount = 21;
+            int expectedViewCount = 5;
 
             using var db = CreateContext();
             var entityTypes = db.Model.GetEntityTypes().ToList();

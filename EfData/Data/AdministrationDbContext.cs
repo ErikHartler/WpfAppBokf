@@ -19,25 +19,23 @@ namespace EfData.Data
             using var _ = EnsureDatabaseAndViewsCreatedAsync();
         }
 
-        public static async Task<bool> CreateEfDatabaseAsync(SqliteConnection connection)
+        public static async Task<bool> CreateEfDatabaseAsync(SqliteConnection connection,CancellationToken cancellationToken)
         {
+                connection.Open();
+                var options = new DbContextOptionsBuilder<AdministrationDbContext>()
+                    .UseSqlite(connection)
+                    .Options;
 
-                    connection.Open();
-                    var options = new DbContextOptionsBuilder<AdministrationDbContext>()
-                        .UseSqlite(connection)
-                        .Options;
-
-                    var dbContext = new AdministrationDbContext(options);
-                    dbContext.Database.EnsureCreated();
+                var dbContext = new AdministrationDbContext(options);
+                await dbContext.Database.EnsureCreatedAsync(cancellationToken);
                 return true;
 
         }
 
-        public static async Task<bool> CreateEfDatabaseAsync(string databasePath)
+        public static async Task<bool> CreateEfDatabaseAsync(string databasePath, CancellationToken cancellationToken)
         {
             try
             {
-               
                 if (!File.Exists(databasePath))
                 {
                     File.Create(databasePath).Dispose();
@@ -48,7 +46,7 @@ namespace EfData.Data
                         .Options;
 
                     var dbContext = new AdministrationDbContext(options);
-                    dbContext.Database.EnsureCreated();   
+                    await dbContext.Database.EnsureCreatedAsync(cancellationToken);
                 }
                 return true;
             }

@@ -21,7 +21,7 @@ public partial class App : Application
         try
         {
             string databasePath = Path.Combine(AppContext.BaseDirectory, "AdminDBProd.db");
-            AdministrationDbContext.CreateEfDatabaseAsync(databasePath).GetAwaiter().GetResult();
+            AdministrationDbContext.CreateEfDatabaseAsync(databasePath, CancellationToken.None).GetAwaiter().GetResult();
             Db.Initialize(databasePath);
         }
         catch (Exception ex)
