@@ -5,7 +5,7 @@ namespace EfData.Models
 {
     [Table("Fakturarad")]
     [PrimaryKey(nameof(Fakturanummer), nameof(Radnummer))]
-    public class Fakturarad
+    public partial class Fakturarad
     {
         public int Fakturanummer { get; set; }
         [ForeignKey(nameof(Fakturanummer))]

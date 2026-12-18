@@ -119,16 +119,16 @@ namespace AdministrationDB.Tests
         {
             using (var db = CreateContext())
             {
-                db.Betalsatt.Add(new Betalsatt { Kod = "BG", Beskrivning = "Bankgiro" });
+                db.Betalsatts.Add(new Betalsatt { Kod = "BG", Beskrivning = "Bankgiro" });
                 db.Bokforingsar.Add(new Bokforingsar { BokforingsarId = "2026", Start = "2026-01-01", Slut = "2026-12-31", OmStangt = 0 });
                 db.Enheter.Add(new Enhet { Kod = "tim", Beskrivning = "Timmar" });
                 db.Konton.Add(new Konto
                 {
-                    KontoNr = "1510",
+                    Kontonummer = "1510",
                     Arsredovisningsrad = "1510",
                     Benamning = "Kundfordringar",
-                    IBDebetKr = 10000.0,
-                    IBKreditKr = 0.0,
+                    IbDebetKr = 10000.0,
+                    IbKreditKr = 0.0,
                     OmDebet = 1,
                     Skattekonto = "N"
                 });
@@ -229,7 +229,7 @@ namespace AdministrationDB.Tests
 
             using (var db = CreateContext())
             {
-                Assert.AreEqual("Bankgiro", (await db.Betalsatt.FindAsync("BG"))?.Beskrivning);
+                Assert.AreEqual("Bankgiro", (await db.Betalsatts.FindAsync("BG"))?.Beskrivning);
                 Assert.AreEqual("2026-12-31", (await db.Bokforingsar.FindAsync("2026"))?.Slut);
                 Assert.AreEqual("Timmar", (await db.Enheter.FindAsync("tim"))?.Beskrivning);
                 Assert.AreEqual("Kundfordringar", (await db.Konton.FindAsync("1510"))?.Benamning);
@@ -437,9 +437,9 @@ namespace AdministrationDB.Tests
         {
             using (var db = CreateContext())
             {
-                var konto1930 = new Konto { KontoNr = "1930", Benamning = "Företagskonto", OmDebet = 1 };
-                var konto3010 = new Konto { KontoNr = "3010", Benamning = "Försäljning tjänster", OmDebet = 0 };
-                var konto2610 = new Konto { KontoNr = "2610", Benamning = "Utgående moms 25%", OmDebet = 0 };
+                var konto1930 = new Konto { Kontonummer = "1930", Benamning = "Företagskonto", OmDebet = 1 };
+                var konto3010 = new Konto { Kontonummer = "3010", Benamning = "Försäljning tjänster", OmDebet = 0 };
+                var konto2610 = new Konto { Kontonummer = "2610", Benamning = "Utgående moms 25%", OmDebet = 0 };
 
                 var mall = new MallVerifikat
                 {
@@ -579,8 +579,8 @@ namespace AdministrationDB.Tests
         {
             using (var db = CreateContext())
             {
-                var konto1510 = new Konto { KontoNr = "1510", Benamning = "Kundfordringar", Arsredovisningsrad = "1510" };
-                var konto3010 = new Konto { KontoNr = "3010", Benamning = "Försäljning", Arsredovisningsrad = "3010" };
+                var konto1510 = new Konto { Kontonummer = "1510", Benamning = "Kundfordringar", Arsredovisningsrad = "1510" };
+                var konto3010 = new Konto { Kontonummer = "3010", Benamning = "Försäljning", Arsredovisningsrad = "3010" };
                 var kb = new Kostnadsbarare { KostnadsbarareId = "S1", Beskrivning = "Stockholm" };
 
                 var ver = new Verifikation

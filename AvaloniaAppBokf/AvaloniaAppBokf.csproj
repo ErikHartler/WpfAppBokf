@@ -1,0 +1,49 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Themes.Fluent2" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.2" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.15" />
+    <PackageReference Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3">
+      <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
+      <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\WpfAppBokf\Data\Db.cs" Link="Shared\Data\Db.cs" />
+    <Compile Include="..\WpfAppBokf\Data\RecordCursor.cs" Link="Shared\Data\RecordCursor.cs" />
+    <Compile Include="..\WpfAppBokf\Data\SavingEventArgs.cs" Link="Shared\Data\SavingEventArgs.cs" />
+    <Compile Include="..\WpfAppBokf\Data\Settings.cs" Link="Shared\Data\Settings.cs" />
+    <Compile Include="..\WpfAppBokf\Data\Sql.cs" Link="Shared\Data\Sql.cs" />
+    <Compile Include="..\WpfAppBokf\Views\ControlModel.cs" Link="Shared\Views\ControlModel.cs" />
+    <Compile Include="..\WpfAppBokf\Views\FormModel.cs" Link="Shared\Views\FormModel.cs" />
+    <Compile Include="..\WpfAppBokf\Views\IFormLogic.cs" Link="Shared\Views\IFormLogic.cs" />
+    <Compile Include="..\WpfAppBokf\Views\FormLogicRegistry.cs" Link="Shared\Views\FormLogicRegistry.cs" />
+    <Compile Include="..\WpfAppBokf\Views\Logic\ArsredovisningLogic.cs" Link="Shared\Views\Logic\ArsredovisningLogic.cs" />
+    <Compile Include="..\WpfAppBokf\Views\Logic\FakturaLogic.cs" Link="Shared\Views\Logic\FakturaLogic.cs" />
+    <Compile Include="..\WpfAppBokf\Views\Logic\FakturaRadLogic.cs" Link="Shared\Views\Logic\FakturaRadLogic.cs" />
+    <Compile Include="..\WpfAppBokf\Views\Logic\FakturaUtskriftLogic.cs" Link="Shared\Views\Logic\FakturaUtskriftLogic.cs" />
+    <Compile Include="..\WpfAppBokf\Views\Logic\HuvudBokLogic.cs" Link="Shared\Views\Logic\HuvudBokLogic.cs" />
+    <Compile Include="..\WpfAppBokf\Views\Logic\MenyvalPersLogic.cs" Link="Shared\Views\Logic\MenyvalPersLogic.cs" />
+    <Compile Include="..\WpfAppBokf\Views\Logic\MomsrapportLogic.cs" Link="Shared\Views\Logic\MomsrapportLogic.cs" />
+    <Compile Include="..\WpfAppBokf\Views\Logic\StartupLogic.cs" Link="Shared\Views\Logic\StartupLogic.cs" />
+    <Compile Include="..\WpfAppBokf\Views\Logic\ValjRapportLogic.cs" Link="Shared\Views\Logic\ValjRapportLogic.cs" />
+    <Compile Include="..\WpfAppBokf\Views\Logic\VerifikationLogic.cs" Link="Shared\Views\Logic\VerifikationLogic.cs" />
+    <None Include="..\WpfAppBokf\Views\forms\*.json" Link="Views\forms\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\tools\AdminDBProd.schema-backup.db" Link="AdminDBProd.db" CopyToOutputDirectory="PreserveNewest" Condition="!Exists('..\WpfAppBokf\bin\Debug\net10.0-windows7.0\AdminDBProd.db') and Exists('..\tools\AdminDBProd.schema-backup.db')" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EfData\EfData.csproj" />
+  </ItemGroup>
+</Project>

@@ -9,24 +9,13 @@ namespace EfData.Models
     // =========================================================================
 
     [Table("Betalsatt")]
-    public class Betalsatt
+    public partial class Betalsatt
     {
         [Key]
         public string Kod { get; set; } = string.Empty;
 
         public string? Beskrivning { get; set; }
 
-        private static List<Tuple<string,string>> ValueStorage { get; } = [Tuple.Create("Pg", "Postgiro"), Tuple.Create("Bg", "Bankgiro")];
-        public static void SeedData(ModelBuilder modelBuilder)
-        {
-            var betalsatt = new List<Betalsatt>();
-            foreach (var role in ValueStorage.ToList())
-            {
-                var valueToAdd = new Betalsatt { Kod = role.Item1, Beskrivning = role.Item2 };
-                betalsatt.Add(valueToAdd);
-            }
-            modelBuilder.Entity<Betalsatt>().HasData(betalsatt);
-            Console.WriteLine($"Added {betalsatt.Count} betalsatt");
-        }
+       
     }
 }

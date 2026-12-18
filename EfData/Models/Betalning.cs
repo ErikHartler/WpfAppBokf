@@ -5,7 +5,7 @@ namespace EfData.Models
 {
     [Table("Betalning")]
     [PrimaryKey(nameof(Transdatum), nameof(Betalsatt), nameof(Gironr))]
-    public class Betalning
+    public partial class Betalning
     {
         public string Transdatum { get; set; } = string.Empty;
         public string Betalsatt { get; set; } = string.Empty;

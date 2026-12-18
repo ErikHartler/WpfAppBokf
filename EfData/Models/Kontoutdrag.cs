@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace EfData.Models
 {
     [Table("Kontoutdrag")]
-    public class Kontoutdrag
+    public partial class Kontoutdrag
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.None)]

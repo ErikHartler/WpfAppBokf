@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace EfData.Models
 {
     [Table("Kostnadsbarare")]
-    public class Kostnadsbarare
+    public partial class Kostnadsbarare
     {
         [Key]
         [Column("Kostnadsbarare")]

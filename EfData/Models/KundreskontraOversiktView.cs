@@ -7,7 +7,7 @@ namespace EfData.Models
     // =========================================================================
 
     [Keyless]
-    public class KundreskontraOversiktView
+    public partial class KundreskontraOversiktView
     {
         public int Fakturanummer { get; set; }
         public string? Fakturadatum { get; set; }

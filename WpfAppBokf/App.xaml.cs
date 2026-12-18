@@ -33,10 +33,6 @@ public partial class App : Application
                 var dbContext = new AdministrationDbContext(options);
                 dbContext.Database.EnsureCreated();
                 
-                //MessageBox.Show($"Databasen hittades inte:\n{dbPath}", "Administration",
-                //    MessageBoxButton.OK, MessageBoxImage.Error);
-                //Shutdown(1);
-                //return;
             }
             Db.Initialize(dbPath);
         }

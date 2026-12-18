@@ -1,0 +1,27 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="AvaloniaAppBokf.MainWindow"
+        Title="Bokföring"
+        Width="1120" Height="760" MinWidth="760" MinHeight="520">
+  <DockPanel>
+    <Menu x:Name="MainMenu" DockPanel.Dock="Top" />
+    <Border DockPanel.Dock="Bottom" Padding="10,6" Background="#EEF1F5">
+      <StackPanel Orientation="Horizontal" Spacing="24">
+        <TextBlock x:Name="StatusCompany" />
+        <TextBlock x:Name="StatusUser" />
+        <TextBlock x:Name="StatusDatabase" />
+      </StackPanel>
+    </Border>
+    <ScrollViewer>
+      <StackPanel Margin="28" Spacing="18">
+        <TextBlock x:Name="CompanyTitle" FontSize="28" FontWeight="Bold" />
+        <TextBlock x:Name="CompanyInfo" FontSize="15" />
+        <TextBlock Text="Snabbval" FontSize="20" FontWeight="SemiBold" Margin="0,14,0,0" />
+        <WrapPanel x:Name="QuickButtons" />
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
+</Window>

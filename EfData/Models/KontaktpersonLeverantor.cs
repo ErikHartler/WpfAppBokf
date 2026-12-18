@@ -5,7 +5,7 @@ namespace EfData.Models
 {
     [Table("Kontaktperson_Leverantor")]
     [PrimaryKey(nameof(Leverantorsnummer), nameof(Radnummer))]
-    public class KontaktpersonLeverantor
+    public partial class KontaktpersonLeverantor
     {
         public int Leverantorsnummer { get; set; }
         [ForeignKey(nameof(Leverantorsnummer))]

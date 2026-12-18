@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 namespace EfData.Models
 {
     [Keyless]
-    public class HuvudbokOversiktView
+    public partial class HuvudbokOversiktView
     {
         public int Verifikation { get; set; }
         public string? Bokforingsdatum { get; set; }

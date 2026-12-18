@@ -18,7 +18,7 @@ namespace EfData.Data
         }
 
         // Base Tables
-        public DbSet<Betalsatt> Betalsatt => Set<Betalsatt>();
+        public DbSet<Betalsatt> Betalsatts => Set<Betalsatt>();
         public DbSet<Bokforingsar> Bokforingsar => Set<Bokforingsar>();
         public DbSet<Enhet> Enheter => Set<Enhet>();
         public DbSet<Konto> Konton => Set<Konto>();
@@ -104,9 +104,14 @@ namespace EfData.Data
         partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
         private static void SeedData(ModelBuilder modelBuilder)
         {
+            Betalsatt.SeedData(modelBuilder);
             Enhet.SeedData(modelBuilder);
+            Models.Installningar.SeedData(modelBuilder);
+            Konto.SeedData(modelBuilder);
+            Kontoklass.SeedData(modelBuilder);
             Landskod.SeedData(modelBuilder);
-            Models.Installningar.SeedData(modelBuilder);   
+            Skattedeklarationskod.SeedData(modelBuilder);
+            Valuta.SeedData(modelBuilder);
         }
         private async Task EnsureDatabaseAndViewsCreatedAsync(
            CancellationToken cancellationToken = default)
