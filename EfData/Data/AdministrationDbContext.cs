@@ -19,6 +19,20 @@ namespace EfData.Data
             using var _ = EnsureDatabaseAndViewsCreatedAsync();
         }
 
+        public static async Task<bool> CreateEfDatabaseAsync(SqliteConnection connection)
+        {
+
+                    connection.Open();
+                    var options = new DbContextOptionsBuilder<AdministrationDbContext>()
+                        .UseSqlite(connection)
+                        .Options;
+
+                    var dbContext = new AdministrationDbContext(options);
+                    dbContext.Database.EnsureCreated();
+                return true;
+
+        }
+
         public static async Task<bool> CreateEfDatabaseAsync(string databasePath)
         {
             try

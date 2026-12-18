@@ -10,8 +10,8 @@ namespace EfData.Models
         [Column("Bokföringsår")]
         public string BokforingsarId { get; set; } = string.Empty;
 
-        public string? Start { get; set; }
-        public string? Slut { get; set; }
-        public int? OmStangt { get; set; }
+        public DateTime? Start { get; set; }
+        public DateTime? Slut { get; set; }
+        public bool? OmStangt { get; set; }
     }
 }
