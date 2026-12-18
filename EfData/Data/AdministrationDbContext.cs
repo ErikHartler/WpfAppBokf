@@ -1,6 +1,8 @@
 using EfData.Models;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyModel;
+using System.Runtime.InteropServices;
 
 namespace EfData.Data
 {
@@ -17,6 +19,32 @@ namespace EfData.Data
             using var _ = EnsureDatabaseAndViewsCreatedAsync();
         }
 
+        public static async Task<bool> CreateEfDatabaseAsync(string databasePath)
+        {
+            try
+            {
+               
+                if (!File.Exists(databasePath))
+                {
+                    File.Create(databasePath).Dispose();
+                    SqliteConnection connection = new($"Data Source={databasePath}");
+                    connection.Open();
+                    var options = new DbContextOptionsBuilder<AdministrationDbContext>()
+                        .UseSqlite(connection)
+                        .Options;
+
+                    var dbContext = new AdministrationDbContext(options);
+                    dbContext.Database.EnsureCreated();   
+                }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error creating database: {ex.Message}");
+                return false;
+            }
+        
+        }
         // Base Tables
         public DbSet<Betalsatt> Betalsatts => Set<Betalsatt>();
         public DbSet<Bokforingsar> Bokforingsar => Set<Bokforingsar>();

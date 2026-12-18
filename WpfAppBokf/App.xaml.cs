@@ -20,21 +20,9 @@ public partial class App : Application
 
         try
         {
-            string dbPath = Path.Combine(AppContext.BaseDirectory, "AdminDBProd.db");
-            if (!File.Exists(dbPath))
-            {
-                File.Create(dbPath).Dispose();
-                SqliteConnection connection = new($"Data Source={dbPath}");
-                connection.Open();
-                var options = new DbContextOptionsBuilder<AdministrationDbContext>()
-                    .UseSqlite(connection)
-                    .Options;
-                 
-                var dbContext = new AdministrationDbContext(options);
-                dbContext.Database.EnsureCreated();
-                
-            }
-            Db.Initialize(dbPath);
+            string databasePath = Path.Combine(AppContext.BaseDirectory, "AdminDBProd.db");
+            AdministrationDbContext.CreateEfDatabaseAsync(databasePath).GetAwaiter().GetResult();
+            Db.Initialize(databasePath);
         }
         catch (Exception ex)
         {

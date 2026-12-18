@@ -16,13 +16,8 @@ namespace AdministrationDB.Tests
 
         public async ValueTask InitializeAsync()
         {
-            await _connection.OpenAsync();
-            var options = new DbContextOptionsBuilder<AdministrationDbContext>()
-                .UseSqlite(_connection)
-                .Options;
-            _options = options;
-            Context = new AdministrationDbContext(options);
-            await Context.Database.EnsureCreatedAsync();
+            string databasePath = Path.Combine(AppContext.BaseDirectory, "AdminDBProd.db");
+            await AdministrationDbContext.CreateEfDatabaseAsync(databasePath);
         }
        
 

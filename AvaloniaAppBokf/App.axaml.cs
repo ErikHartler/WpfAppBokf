@@ -31,20 +31,7 @@ public partial class App : Application
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             string databasePath = Path.Combine(AppContext.BaseDirectory, "AdminDBProd.db");
-            if (!File.Exists(databasePath))
-            {
-                File.Create(databasePath).Dispose();
-                SqliteConnection connection = new($"Data Source={databasePath}");
-                connection.Open();
-                var options = new DbContextOptionsBuilder<AdministrationDbContext>()
-                    .UseSqlite(connection)
-                    .Options;
-
-                var dbContext = new AdministrationDbContext(options);
-                dbContext.Database.EnsureCreated();
-
-            }
-
+            AdministrationDbContext.CreateEfDatabaseAsync(databasePath).GetAwaiter().GetResult();
             Db.Initialize(databasePath);
             var mainWindow = new MainWindow();
             WpfAppBokf.AccessApp.MainWindow = mainWindow;
