@@ -13,7 +13,7 @@ namespace EfData.Models
         public string? Kundnummer { get; set; }
         public string? Frankontonummer { get; set; }
         public string? Landskod { get; set; }
-        public string? Bokforingsdatum { get; set; }
+        public DateTime ? Bokforingsdatum { get; set; }
         public string? Referens { get; set; }
         public DateTime? Transaktionsdatum { get; set; }
         public DateTime? Valuteringsdatum { get; set; }

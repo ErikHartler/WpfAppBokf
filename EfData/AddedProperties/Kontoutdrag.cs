@@ -56,7 +56,7 @@ namespace EfData.Models
                     Kundnummer = role.Item1.ToString(),
                     Frankontonummer = role.Item2[0]?.ToString(),
                     Landskod = role.Item2[1]?.ToString(),
-                    Bokforingsdatum = role.Item2[2]?.ToString(), 
+                    Bokforingsdatum = DateTime.Parse(role.Item2[2]?.ToString() ?? string.Empty),
                     Referens =   role.Item2[3]?.ToString(),
                     Transaktionsdatum = DateTime.Parse(role.Item2[4]?.ToString() ?? string.Empty),
                     Valuteringsdatum = DateTime.Parse(role.Item2[5]?.ToString() ?? string.Empty),

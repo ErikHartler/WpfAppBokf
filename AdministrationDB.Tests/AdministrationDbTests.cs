@@ -17,7 +17,7 @@ namespace AdministrationDB.Tests
         [TestInitialize]
         public async ValueTask InitializeAsync()
         {
-            await AdministrationDbContext.CreateEfDatabaseAsync(_connection,CancellationToken.None);
+            await AdministrationDbContext.CreateEfDatabaseAsync(_connection, CancellationToken.None);
             var options = new DbContextOptionsBuilder<AdministrationDbContext>()
                        .UseSqlite(_connection)
                        .Options;
@@ -167,10 +167,10 @@ namespace AdministrationDB.Tests
                     Kundnummer = "1001",
                     Frankontonummer = "5000-123456",
                     Landskod = "SE",
-                    Bokforingsdatum = "2026-02-15",
+                    Bokforingsdatum = DateTime.Parse("2026-02-15"),
                     Referens = "Faktura 5001",
-                    Transaktionsdatum = "2026-02-15",
-                    Valuteringsdatum = "2026-02-15",
+                    Transaktionsdatum = DateTime.Parse("2026-02-15"),
+                    Valuteringsdatum = DateTime.Parse("2026-02-15"),
                     Valuta = "SEK",
                     Belopp = 12500.0,
                     TeckenBelopp = "+",
@@ -270,9 +270,9 @@ namespace AdministrationDB.Tests
                 var faktura = new Faktura
                 {
                     Fakturanummer = 9001,
-                    Fakturadatum = "2026-11-01",
-                    Forfallodatum = "2026-12-01",
-                    Utskriftsdatum = "2026-11-01",
+                    Fakturadatum = DateTime.Parse("2026-11-01"),
+                    Forfallodatum = DateTime.Parse("2026-12-01"),
+                    Utskriftsdatum = DateTime.Parse("2026-11-01"),
                     Kund = kund,
                     Kundnamn = "Nordic Retail AB",
                     BeloppExklMoms = 14500.0,
@@ -512,8 +512,8 @@ namespace AdministrationDB.Tests
                 db.Fakturor.Add(new Faktura
                 {
                     Fakturanummer = 101,
-                    Fakturadatum = "2026-01-10",
-                    Forfallodatum = "2026-02-10",
+                    Fakturadatum = DateTime.Parse("2026-01-10"),
+                    Forfallodatum = DateTime.Parse("2026-02-10"),
                     Kund = kund,
                     BeloppInklMomsKr = 10000.0,
                     BetaltKr = 10000.0,
@@ -524,8 +524,8 @@ namespace AdministrationDB.Tests
                 db.Fakturor.Add(new Faktura
                 {
                     Fakturanummer = 102,
-                    Fakturadatum = "2020-01-10",
-                    Forfallodatum = "2020-02-10",
+                    Fakturadatum = DateTime.Parse("2020-01-10"),
+                    Forfallodatum = DateTime.Parse("2020-02-10"),
                     Kund = kund,
                     BeloppInklMomsKr = 5000.0,
                     BetaltKr = 1000.0,
@@ -536,15 +536,15 @@ namespace AdministrationDB.Tests
                 db.Fakturor.Add(new Faktura
                 {
                     Fakturanummer = 103,
-                    Fakturadatum = "2099-01-10",
-                    Forfallodatum = "2099-02-10",
+                    Fakturadatum = DateTime.Parse("2099-01-10"),
+                    Forfallodatum = DateTime.Parse("2099-02-10"),
                     Kund = kund,
                     BeloppInklMomsKr = 7500.0,
                     BetaltKr = 0.0,
                     UtestaendeFordr = 7500.0
                 });
 
-                await db.SaveChangesAsync();
+                await db.SaveChangesAsync(CancellationToken.None);
             }
 
             using (var db = CreateContext())
