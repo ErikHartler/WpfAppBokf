@@ -15,8 +15,8 @@ namespace EfData.Models
         public string? Landskod { get; set; }
         public string? Bokforingsdatum { get; set; }
         public string? Referens { get; set; }
-        public string? Transaktionsdatum { get; set; }
-        public string? Valuteringsdatum { get; set; }
+        public DateTime? Transaktionsdatum { get; set; }
+        public DateTime? Valuteringsdatum { get; set; }
         public string? Valuta { get; set; }
         public double? Belopp { get; set; }
         public string? TeckenBelopp { get; set; }

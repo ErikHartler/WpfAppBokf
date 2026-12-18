@@ -10,9 +10,9 @@ namespace EfData.Models
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
         public int Fakturanummer { get; set; }
 
-        public string? Fakturadatum { get; set; }
-        public string? Forfallodatum { get; set; }
-        public string? Utskriftsdatum { get; set; }
+        public DateTime? Fakturadatum { get; set; }
+        public DateTime? Forfallodatum { get; set; }
+        public DateTime? Utskriftsdatum { get; set; }
 
         public int? Kundnummer { get; set; }
         [ForeignKey(nameof(Kundnummer))]
@@ -26,7 +26,7 @@ namespace EfData.Models
         public double? MomsKr { get; set; }
         public double? BeloppInklMomsKr { get; set; }
         public double? BetaltKr { get; set; }
-        public string? Betaldatum { get; set; }
+        public DateTime? Betaldatum { get; set; }
         public string? VarReferens { get; set; }
         public string? ErRefForN { get; set; }
         public string? Kommentar { get; set; }

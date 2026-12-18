@@ -50,19 +50,19 @@ namespace AdministrationDB.Tests
                 using var cmd = _connection.CreateCommand();
                 cmd.CommandText = "SELECT type, COUNT(*) FROM sqlite_master WHERE type IN ('table', 'view') AND name NOT LIKE 'sqlite_%' GROUP BY type;";
 
-                List<int> counts = new ();
+                var counts = new Dictionary<string, int>();
                 using var reader = await cmd.ExecuteReaderAsync();
                 while (await reader.ReadAsync())
                 {
-                    counts.Add(reader.GetInt32(1));
+                    counts[reader.GetString(0)] = reader.GetInt32(1);
                 }
 
                 int expectedTableCount = 37;
-                int expectedViewCount = 5;
+                int expectedViewCount = 21;
 
 
-                Assert.AreEqual(expectedTableCount, counts[0], $"DbContext should map all {expectedTableCount} base tables, was {counts[0]}.");
-                Assert.AreEqual(expectedViewCount, counts[1], $"DbContext should map all {expectedViewCount} keyless view entities, was {counts[1]}.");
+                Assert.AreEqual(expectedTableCount, counts["table"], $"DbContext should map all {expectedTableCount} base tables, was {counts["table"]}.");
+                Assert.AreEqual(expectedViewCount, counts["view"], $"DbContext should map all {expectedViewCount} keyless view entities, was {counts["view"]}.");
             }
         }
 

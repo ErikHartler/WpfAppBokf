@@ -19,7 +19,7 @@ public sealed class StartupLogic : FormLogicBase
             case "cmdfaktura": AccessApp.OpenForm("frm_Faktura"); break;
             case "cmdfakturautskrift": AccessApp.OpenForm("frm_Fakturautskrift"); break;
             case "cmdpersonal": AccessApp.OpenForm("frm_Personal"); break;
-            case "cmdmeny": AccessApp.OpenForm("frm_Meny"); break;
+            case "cmdmeny": AccessApp.OpenForm("frm_Menyval"); break;
             case "cmdmenypersFunkt": AccessApp.OpenForm("frm_MenyPersFunkt"); break;
             case "cmdmenyeranvändare": AccessApp.OpenForm("frm_MenyerAnvändare"); break;
             case "cmdkostnadsbärare": AccessApp.OpenForm("frm_Kostnadsbärare"); break;
