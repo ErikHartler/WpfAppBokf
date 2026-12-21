@@ -15,8 +15,7 @@ namespace EfData.Models
         public DateTime? Utskriftsdatum { get; set; }
 
         public int? Kundnummer { get; set; }
-        [ForeignKey(nameof(Kundnummer))]
-        public Kund? Kund { get; set; }
+        
 
         public string? Kundnamn { get; set; }
         public string? Box { get; set; }
@@ -43,6 +42,9 @@ namespace EfData.Models
         public int? Godkann { get; set; }
         public string? Projekt { get; set; }
 
+        [ForeignKey(nameof(Kundnummer))]
+        public virtual Kund? KundNavigation { get; set; }
+      
         public ICollection<Fakturarad> Rader { get; set; } = [];
     }
 }

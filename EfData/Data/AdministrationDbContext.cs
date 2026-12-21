@@ -23,7 +23,7 @@ namespace EfData.Data
         {
                 connection.Open();
                 var options = new DbContextOptionsBuilder<AdministrationDbContext>()
-                    .UseSqlite(connection)
+                    .UseSqlite(connection).EnableSensitiveDataLogging()
                     .Options;
 
                 var dbContext = new AdministrationDbContext(options);
@@ -44,6 +44,7 @@ namespace EfData.Data
                     var options = new DbContextOptionsBuilder<AdministrationDbContext>()
                         .UseSqlite(connection)
                         .Options;
+                    
 
                     var dbContext = new AdministrationDbContext(options);
                     await dbContext.Database.EnsureCreatedAsync(cancellationToken);
@@ -72,7 +73,7 @@ namespace EfData.Data
         public DbSet<Verifikation> Verifikationer => Set<Verifikation>();
         public DbSet<Kontoutdrag> Kontoutdrag => Set<Kontoutdrag>();
         public DbSet<Betalning> Betalningar => Set<Betalning>();
-        public DbSet<Installningar> Installningar => Set<Installningar>();
+        public DbSet<Installning> InstallningarLista => Set<Installning>();
         public DbSet<Faktura> Fakturor => Set<Faktura>();
         public DbSet<KontaktpersonKund> KontaktpersonerKund => Set<KontaktpersonKund>();
         public DbSet<Leverantor> Leverantorer => Set<Leverantor>();
@@ -145,13 +146,18 @@ namespace EfData.Data
         private static void SeedData(ModelBuilder modelBuilder)
         {
             Betalsatt.SeedData(modelBuilder);
+            Models.Bokforingsar.SeedData(modelBuilder);
             Enhet.SeedData(modelBuilder);
-            Models.Installningar.SeedData(modelBuilder);
+            Kund.SeedData(modelBuilder);
+            Installning.SeedData(modelBuilder);
             Konto.SeedData(modelBuilder);
             Kontoklass.SeedData(modelBuilder);
             Landskod.SeedData(modelBuilder);
+            Personalfunktion.SeedData(modelBuilder);
             Skattedeklarationskod.SeedData(modelBuilder);
             Valuta.SeedData(modelBuilder);
+            Models.Personal.SeedData(modelBuilder);
+            Faktura.SeedData(modelBuilder);
         }
         private async Task EnsureDatabaseAndViewsCreatedAsync(
            CancellationToken cancellationToken = default)

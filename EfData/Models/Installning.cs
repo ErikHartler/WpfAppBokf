@@ -5,7 +5,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace EfData.Models
 {
     [Table("Installningar")]
-    public partial class Installningar
+    public partial class Installning
     {
         [Key]
         public DateTime BokforingsarFrom { get; set; } 

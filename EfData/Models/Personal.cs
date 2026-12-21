@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace EfData.Models
 {
     [Table("Personal")]
-    public class Personal
+    public partial class Personal
     {
         [Key]
         public string Signatur { get; set; } = string.Empty;
@@ -15,11 +15,13 @@ namespace EfData.Models
         public string? Mobiltelefon { get; set; }
 
         public string? Personalfunktion { get; set; }
-        [ForeignKey(nameof(Personalfunktion))]
-        public Personalfunktion? PersonalfunktionNavigation { get; set; }
+       
+        
 
         public int? IntroViaknappar { get; set; }
 
+        [ForeignKey(nameof(Personalfunktion))]
+        public virtual Personalfunktion? PersonalfunktionNavigation { get; set; }
         public ICollection<MenyvalPerson> Menyval { get; set; } = [];
         public ICollection<Projekt> LeddaProjekt { get; set; } = [];
     }

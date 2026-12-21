@@ -17,14 +17,15 @@ namespace EfData.Models
 
         public static void SeedData(ModelBuilder modelBuilder)
         {
-            List<Faktura> items = new List<Faktura>();
+     
+            List<Faktura> items = new ();
             foreach (var item in ValueStorage.ToList())
             {
                 var valueToAdd = new Faktura { 
-                    Kundnummer = item.Item1, 
+                    Fakturanummer = item.Item1, 
                     Fakturadatum = item.Item2[0] as DateTime?, 
-                    Forfallodatum = item.Item2[1] as DateTime?, 
-                    Kund = item.Item2[2] as Kund,
+                    Forfallodatum = item.Item2[1] as DateTime?,
+                    Kundnummer = kund.Kundnummer,
                     BeloppInklMomsKr = item.Item2[3] as double?,
                     BetaltKr = item.Item2[4] as double?,
                     UtestaendeFordr = item.Item2[5] as double? };

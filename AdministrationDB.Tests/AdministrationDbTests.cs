@@ -201,7 +201,7 @@ namespace AdministrationDB.Tests
                     Registreringsdatum = "2026-02-16",
                     RegistreradAv = "EH"
                 });
-                db.Installningar.Add(new Installningar
+                db.InstallningarLista.Add(new Installning
                 {
                     BokforingsarFrom = DateTime.Parse("2026-01-01"),
                     BokforingsarTom = DateTime.Parse("2026-12-31"),
@@ -511,7 +511,7 @@ namespace AdministrationDB.Tests
                 // 1. Paid invoice
                 db.Fakturor.Add(new Faktura
                 {
-                    Fakturanummer = 101,
+                    Fakturanummer = 1010,
                     Fakturadatum = DateTime.Parse("2026-01-10"),
                     Forfallodatum = DateTime.Parse("2026-02-10"),
                     Kund = kund,
@@ -523,7 +523,7 @@ namespace AdministrationDB.Tests
                 // 2. Overdue invoice (Forfallodatum in the past)
                 db.Fakturor.Add(new Faktura
                 {
-                    Fakturanummer = 102,
+                    Fakturanummer = 1020,
                     Fakturadatum = DateTime.Parse("2020-01-10"),
                     Forfallodatum = DateTime.Parse("2020-02-10"),
                     Kund = kund,
@@ -535,7 +535,7 @@ namespace AdministrationDB.Tests
                 // 3. Open future invoice
                 db.Fakturor.Add(new Faktura
                 {
-                    Fakturanummer = 103,
+                    Fakturanummer = 1030,
                     Fakturadatum = DateTime.Parse("2099-01-10"),
                     Forfallodatum = DateTime.Parse("2099-02-10"),
                     Kund = kund,
@@ -554,15 +554,15 @@ namespace AdministrationDB.Tests
                 var rows = await db.KundreskontraOversikt.ToListAsync();
                 Assert.HasCount(3, rows);
 
-                var paid = rows.Single(static r => r.Fakturanummer == 101);
+                var paid = rows.Single(static row  => row.Fakturanummer == 1010);
                 Assert.AreEqual("Betald", paid.Status);
                 Assert.AreEqual(0.0, paid.UtestaendeFordr);
 
-                var overdue = rows.Single(static r => r.Fakturanummer == 102);
+                var overdue = rows.Single(static row => row.Fakturanummer == 1020);
                 Assert.AreEqual("Forfallen", overdue.Status);
                 Assert.AreEqual(4000.0, overdue.UtestaendeFordr);
 
-                var unpaid = rows.Single(static r => r.Fakturanummer == 103);
+                var unpaid = rows.Single(static row => row.Fakturanummer == 1030);
                 Assert.AreEqual("Obetald", unpaid.Status);
                 Assert.AreEqual(7500.0, unpaid.UtestaendeFordr);
             }
