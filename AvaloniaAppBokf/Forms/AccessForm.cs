@@ -75,9 +75,9 @@ public sealed class AccessForm
     {
         var row = Row;
         if (row == null) return null;
-        string normalized = WpfAppBokf.Controls.FormViewBase.Normalize(name);
+        string normalized = Controls.FormViewBase.Normalize(name);
         return row.DataView.Table!.Columns.Cast<DataColumn>()
-            .FirstOrDefault(column => WpfAppBokf.Controls.FormViewBase.Normalize(column.ColumnName) == normalized)?.ColumnName;
+            .FirstOrDefault(column => Controls.FormViewBase.Normalize(column.ColumnName) == normalized)?.ColumnName;
     }
 
     public object? Field(string name)

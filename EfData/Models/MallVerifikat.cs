@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace EfData.Models
 {
     [Table("MallVerifikat")]
-    public class MallVerifikat
+    public partial class MallVerifikat
     {
         [Key]
         public string Kortkod { get; set; } = string.Empty;

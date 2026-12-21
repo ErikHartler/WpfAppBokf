@@ -5,7 +5,7 @@ namespace EfData.Models
 {
     [Table("Menyval_Person")]
     [PrimaryKey(nameof(Anvandare), nameof(Menyvalsnummer))]
-    public class MenyvalPerson
+    public partial class MenyvalPerson
     {
         public string Anvandare { get; set; } = string.Empty;
         [ForeignKey(nameof(Anvandare))]

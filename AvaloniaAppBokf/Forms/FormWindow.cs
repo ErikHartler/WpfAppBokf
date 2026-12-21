@@ -98,7 +98,7 @@ public sealed class FormWindow : Window
         try { Form.SavePendingChanges(); }
         catch (Exception ex)
         {
-            AvaloniaAppBokf.App.Log(ex);
+            App.Log(ex);
             FormViewBase.Warn(ex.Message);
         }
     }

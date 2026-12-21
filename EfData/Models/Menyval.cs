@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace EfData.Models
 {
     [Table("Menyval")]
-    public class Menyval
+    public partial class Menyval
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.None)]

@@ -281,7 +281,7 @@ public sealed class AccessFormView : UserControl
                     }
                 }
             }
-            catch (Exception ex) { AvaloniaAppBokf.App.Log(ex); }
+            catch (Exception ex) { App.Log(ex); }
         }
         combo.SelectionChanged += (_, _) =>
         {
@@ -492,7 +492,7 @@ public sealed class AccessFormView : UserControl
                 Text = row == null ? "" : DisplayLookupRow(row.Row, row.DataView.Table!)
             }, true);
         }
-        catch (Exception ex) { AvaloniaAppBokf.App.Log(ex); }
+        catch (Exception ex) { App.Log(ex); }
     }
 
     public void SetCaptionOf(string name, string text)
@@ -526,7 +526,7 @@ public sealed class AccessFormView : UserControl
             }
             SetComboSelection(combo, current is DBNull ? null : current);
         }
-        catch (Exception ex) { AvaloniaAppBokf.App.Log(ex); }
+        catch (Exception ex) { App.Log(ex); }
         finally { _updating = false; }
     }
 

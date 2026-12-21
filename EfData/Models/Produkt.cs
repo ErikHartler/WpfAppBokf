@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace EfData.Models
 {
     [Table("Produkt")]
-    public class Produkt
+    public partial class Produkt
     {
         [Key]
         public string ProduktTjanst { get; set; } = string.Empty;

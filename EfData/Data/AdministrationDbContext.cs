@@ -40,12 +40,10 @@ namespace EfData.Data
                 {
                     File.Create(databasePath).Dispose();
                     SqliteConnection connection = new($"Data Source={databasePath}");
-                    connection.Open();
+                    await connection.OpenAsync(cancellationToken);
                     var options = new DbContextOptionsBuilder<AdministrationDbContext>()
                         .UseSqlite(connection)
                         .Options;
-                    
-
                     var dbContext = new AdministrationDbContext(options);
                     await dbContext.Database.EnsureCreatedAsync(cancellationToken);
                 }
@@ -53,7 +51,7 @@ namespace EfData.Data
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error creating database: {ex.Message}");
+                Console.WriteLine($"Error creating database: {ex}");
                 return false;
             }
         
@@ -67,7 +65,7 @@ namespace EfData.Data
         public DbSet<Kund> Kunder => Set<Kund>();
         public DbSet<Landskod> Landskoder => Set<Landskod>();
         public DbSet<Meny> Menyer => Set<Meny>();
-        public DbSet<Momsperioder> Momsperioder => Set<Momsperioder>();
+        public DbSet<Momsperiod> Momsperioder => Set<Momsperiod>();
         public DbSet<Personalfunktion> Personalfunktioner => Set<Personalfunktion>();
         public DbSet<Rapport> Rapporter => Set<Rapport>();
         public DbSet<Verifikation> Verifikationer => Set<Verifikation>();
@@ -149,6 +147,30 @@ namespace EfData.Data
             Models.Bokforingsar.SeedData(modelBuilder);
             Enhet.SeedData(modelBuilder);
             Kund.SeedData(modelBuilder);
+            Betalning.SeedData(modelBuilder);
+            Fakturarad.SeedData(modelBuilder);
+            KontaktpersonKund.SeedData(modelBuilder);
+            KontaktpersonLeverantor.SeedData(modelBuilder);
+            Models.Kontoutdrag.SeedData(modelBuilder); 
+            Models.Kostnadsbarare.SeedData(modelBuilder);
+            Leverantor.SeedData(modelBuilder);
+            LeverantorProjektAktivitet.SeedData(modelBuilder);
+            LevFaktura.SeedData(modelBuilder);
+            LevFakturaRad.SeedData(modelBuilder);
+            Models.MallTransaktioner.SeedData(modelBuilder);
+            Models.MallVerifikat.SeedData(modelBuilder);
+            Meny.SeedData(modelBuilder);
+            Models.Menyval.SeedData(modelBuilder);
+            Models.MenyvalPersFunkt.SeedData(modelBuilder);
+            Models.MenyvalPerson.SeedData(modelBuilder);
+            Momsperiod.SeedData(modelBuilder);
+            Produkt.SeedData(modelBuilder);
+            Models.Projekt.SeedData(modelBuilder);
+            ProjektAktivitet.SeedData(modelBuilder);
+            Rapport.SeedData(modelBuilder);
+            RapportRad.SeedData(modelBuilder);
+            Transaktion.SeedData(modelBuilder);
+            Verifikation.SeedData(modelBuilder);
             Installning.SeedData(modelBuilder);
             Konto.SeedData(modelBuilder);
             Kontoklass.SeedData(modelBuilder);

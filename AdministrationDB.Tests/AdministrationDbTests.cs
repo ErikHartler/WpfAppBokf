@@ -145,7 +145,7 @@ namespace AdministrationDB.Tests
                 });
                 db.Landskoder.Add(new Landskod { Kod = "SE", Land = "Sverige" });
                 db.Menyer.Add(new Meny { MenyId = "REG", Beskrivning = "Registrering", Presentationsordning = 1 });
-                db.Momsperioder.Add(new Momsperioder
+                db.Momsperioder.Add(new Momsperiod
                 {
                     MomsperiodStart = "2026-01-01",
                     MomsperiodSlut = "2026-03-31",

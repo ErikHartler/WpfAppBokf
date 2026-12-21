@@ -5,7 +5,7 @@ namespace EfData.Models
 {
     [Table("RapportRad")]
     [PrimaryKey(nameof(Rapport), nameof(Radnr))]
-    public class RapportRad
+    public partial class RapportRad
     {
         public string Rapport { get; set; } = string.Empty;
         [ForeignKey(nameof(Rapport))]

@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace EfData.Models
 {
     [Table("Verifikation")]
-    public class Verifikation
+    public partial class Verifikation
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.None)]

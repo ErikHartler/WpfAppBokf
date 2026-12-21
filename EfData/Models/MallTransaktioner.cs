@@ -5,7 +5,7 @@ namespace EfData.Models
 {
     [Table("MallTransaktioner")]
     [PrimaryKey(nameof(Kortkod), nameof(Radnr))]
-    public class MallTransaktioner
+    public partial class MallTransaktioner
     {
         public string Kortkod { get; set; } = string.Empty;
         [ForeignKey(nameof(Kortkod))]

@@ -41,7 +41,7 @@ namespace WpfAppBokf.Controls
         private static bool ShowMessage(string title, string message, bool confirm, bool warning)
         {
             bool? accepted = null;
-            var owner = WpfAppBokf.AccessApp.ActiveWindow;
+            var owner = AccessApp.ActiveWindow;
             var window = new Window
             {
                 Title = title,

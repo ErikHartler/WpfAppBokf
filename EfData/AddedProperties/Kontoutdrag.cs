@@ -27,19 +27,19 @@ namespace EfData.Models
         private static int seedKundnummer = 80005831;
         private static List<Tuple<int, object?[]>> ValueStorage { get; } = [
 
-            Tuple.Create(seedKundnummer, new object?[] 
+            Tuple.Create(1, new object?[] 
             { 
                 null, null, DateTime.Parse("2026-11-27"), null, DateTime.Parse("2026-11-27"),   DateTime.Parse("2026-11-27"), "SEK", -360,null, null, "SEK", -360, null, null, "ann erik mobil", 0, "ann erik mobil", null, null, "54559398", 1286539.95
             }),
-            Tuple.Create(seedKundnummer, new object?[] 
+            Tuple.Create(2, new object?[] 
             { 
                 null, null, DateTime.Parse("2026-11-26"), null, DateTime.Parse("2026-11-26") ,  DateTime.Parse("2026-11-27"), "SEK",84730.5,null, null, "SEK", 84730.5, null, null, "ann erik mobil", 0, "ann erik mobil", null, null, "54559398", 1371270.45
             }),
-            Tuple.Create(seedKundnummer, new object?[] 
+            Tuple.Create(3, new object?[] 
             { 
                 null, null, DateTime.Parse("2026-11-25"), null, DateTime.Parse("2026-11-25") ,  DateTime.Parse("2026-11-27"), "SEK",-7000,null, null, "SEK", -7000, null, null, "ann erik mobil", 0, "ann erik mobil", null, null, "54559398", 1364270.45
             }),
-            Tuple.Create(seedKundnummer, new object?[] 
+            Tuple.Create(4, new object?[] 
             { 
                 null, null, DateTime.Parse("2026-11-25"), null, DateTime.Parse("2026-11-25") ,  DateTime.Parse("2026-11-27"), "SEK",-43000,null, null, "SEK", -43000, null, null, "ann erik mobil", 0, "ann erik mobil", null, null, "54559398", 1321270.45
             }),
@@ -53,7 +53,8 @@ namespace EfData.Models
                     //Kundnummer Frånkontonummer Landskod    Bokföringsdatum Referens    Transaktionsdatum Valuteringsdatum
                     //Valuta Belopp  Tecken belopp   Mottagande kontonummer  Ursprunglig valuta  Ursprungligt belopp Egen referens ID Egen referens
                     //Transaktionskod Händelsetext    Transaktionskodtext Transaktionstext Bankgironummer  Saldo      Tecken saldo
-                    Kundnummer = role.Item1.ToString(),
+                    ID = role.Item1,
+                    Kundnummer = seedKundnummer.ToString(),
                     Frankontonummer = role.Item2[0]?.ToString(),
                     Landskod = role.Item2[1]?.ToString(),
                     Bokforingsdatum = DateTime.Parse(role.Item2[2]?.ToString() ?? string.Empty),

@@ -5,7 +5,7 @@ namespace EfData.Models
 {
     [Table("Transaktion")]
     [PrimaryKey(nameof(Verifikation), nameof(Radnummer))]
-    public class Transaktion
+    public partial class Transaktion
     {
         public int Verifikation { get; set; }
         [ForeignKey(nameof(Verifikation))]

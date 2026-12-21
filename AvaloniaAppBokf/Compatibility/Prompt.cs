@@ -12,7 +12,7 @@ public static class Prompt
     public static string? Show(string title, string label, string initial = "")
     {
         string? result = null;
-        var owner = WpfAppBokf.AccessApp.ActiveWindow;
+        var owner = AccessApp.ActiveWindow;
         var window = new Window
         {
             Title = title,

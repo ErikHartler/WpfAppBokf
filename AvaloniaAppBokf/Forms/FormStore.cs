@@ -46,7 +46,7 @@ internal static class FormStore
         }
         catch (Exception ex)
         {
-            AvaloniaAppBokf.App.Log(ex);
+            App.Log(ex);
             return null;
         }
     }

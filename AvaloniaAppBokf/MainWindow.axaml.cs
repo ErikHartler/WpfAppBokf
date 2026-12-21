@@ -54,7 +54,7 @@ public partial class MainWindow : Window
         if (!FormViewBase.Confirm($"Importera poster från:\n{source}\n\ntill:\n{Db.DatabasePath}\n\nBefintliga poster i tabeller som finns i båda databaserna ersätts. Vill du fortsätta?")) return;
         try
         {
-            var result = WpfAppBokf.Data.AccessDatabaseImporter.Import(source, Db.Connection);
+            var result = AccessDatabaseImporter.Import(source, Db.Connection);
             Db.RefreshSetups();
             FormViewBase.Info($"Importen är klar. {result.Records} poster importerades från {result.Tables} tabeller.");
         }

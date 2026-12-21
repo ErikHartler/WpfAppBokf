@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace EfData.Models
 {
     [Table("Projekt")]
-    public class Projekt
+    public partial class Projekt
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
