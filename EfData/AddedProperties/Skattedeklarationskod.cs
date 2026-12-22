@@ -5,10 +5,10 @@ namespace EfData.Models
 {
     public partial class Skattedeklarationskod
     {
-        public static void SeedData(ModelBuilder modelBuilder)
+        public static List<Skattedeklarationskod> Population()
         {
-            var skattekoder = new List<Skattedeklarationskod>
-            {
+            return
+            [
                 new() { Kod = "2.19", Benamning = "Kundfordringar",FaltKod="7251" },//7251
                 new() { Kod = "2.26", Benamning = "Kassa, bank och redovisningsmedel",FaltKod="7281" },//7281
                 new() { Kod = "2.27", Benamning = "Bundet eget kapital",FaltKod="7301" },//7301
@@ -21,9 +21,12 @@ namespace EfData.Models
                 new() { Kod = "3.18", Benamning = "Räntekostnader och liknande resultatposter",FaltKod="7522" },//7522
                 new() { Kod = "3.26", Benamning = "Skatt på årets resultat",FaltKod="7528" },//7528
                 new() { Kod = "3.27", Benamning = "Årets resultat",FaltKod="7650,7670" },//7650,7670
-            };
-             
-            modelBuilder.Entity<Skattedeklarationskod>().HasData(skattekoder);
+            ];
+        }
+        public static void SeedData(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<Skattedeklarationskod>().HasData(Population());
+            Console.WriteLine($"Added {Population().Count} {typeof(Skattedeklarationskod).Name}");
         }
     }
 }

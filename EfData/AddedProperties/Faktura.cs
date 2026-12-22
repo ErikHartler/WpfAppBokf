@@ -8,31 +8,63 @@ namespace EfData.Models
     public partial class Faktura
     {
  
-        private static Kund kund = new Kund { Kundnummer = 3001, Kundnamn = "Svea Bygg AB" };
-        private static List<Tuple<int, object[]>> ValueStorage { get; } = [
-             Tuple.Create(101, new object[] { DateTime.Parse("2026-01-10"), DateTime.Parse("2026-02-10"),kund,10000.0,10000.0,0.0 }),
-            Tuple.Create(102, new object[] { DateTime.Parse("2020-01-10"), DateTime.Parse("2020-02-10"),kund,5000.0,1000.0,0.0 }),
-            Tuple.Create(103, new object[] { DateTime.Parse("2099-01-10"), DateTime.Parse("2099-02-10"),kund,7500.0 ,0.0,7500.0 })
-         ];
+        private static readonly Kund _kund = new () { Kundnummer = 3001, Kundnamn = "Svea Bygg AB" };
 
+        public static List<Faktura> Population()
+        {
+            return
+            [
+                new(){
+                    Fakturanummer = 100,
+                    Fakturadatum = DateTime.Parse("2025-01-10"),
+                    Forfallodatum = DateTime.Parse("2025-02-10"),
+                    Kundnummer = _kund.Kundnummer,
+                    BeloppInklMomsKr = 10000.0,
+                    BetaltKr = 10000.0,
+                    UtestaendeFordr = 0.0
+                },
+                new(){
+                    Fakturanummer = 101,
+                    Fakturadatum = DateTime.Parse("2025-01-10"),
+                    Forfallodatum = DateTime.Parse("2025-02-10"),
+                    Kundnummer = _kund.Kundnummer,
+                    BeloppInklMomsKr = 7500.0,
+                    BetaltKr = 7500.0,
+                    UtestaendeFordr = 2500.0
+                },
+                new(){
+                    Fakturanummer = 102,
+                    Fakturadatum = DateTime.Parse("2025-01-10"),
+                    Forfallodatum = DateTime.Parse("2025-02-10"),
+                    Kundnummer = _kund.Kundnummer,
+                    BeloppInklMomsKr = 5000.0,
+                    BetaltKr = 5000.0,
+                    UtestaendeFordr = 0.0
+                },
+                new(){
+                    Fakturanummer = 103,
+                    Fakturadatum = DateTime.Parse("2025-01-10"),
+                    Forfallodatum = DateTime.Parse("2025-02-10"),
+                    Kundnummer = _kund.Kundnummer,
+                    BeloppInklMomsKr = 5000.0,
+                    BetaltKr = 5000.0,
+                    UtestaendeFordr = 0.0
+                },
+                new(){
+                    Fakturanummer = 104,
+                    Fakturadatum = DateTime.Parse("2025-01-10"),
+                    Forfallodatum = DateTime.Parse("2025-02-10"),
+                    Kundnummer = _kund.Kundnummer,
+                    BeloppInklMomsKr = 5000.0,
+                    BetaltKr = 0.0,
+                    UtestaendeFordr = 5000.0
+                }
+            ];
+        }
         public static void SeedData(ModelBuilder modelBuilder)
         {
-     
-            List<Faktura> items = new ();
-            foreach (var item in ValueStorage.ToList())
-            {
-                var valueToAdd = new Faktura { 
-                    Fakturanummer = item.Item1, 
-                    Fakturadatum = item.Item2[0] as DateTime?, 
-                    Forfallodatum = item.Item2[1] as DateTime?,
-                    Kundnummer = kund.Kundnummer,
-                    BeloppInklMomsKr = item.Item2[3] as double?,
-                    BetaltKr = item.Item2[4] as double?,
-                    UtestaendeFordr = item.Item2[5] as double? };
-                items.Add(valueToAdd);
-            }
-            modelBuilder.Entity<Faktura>().HasData(items);
-            Console.WriteLine($"Added {items.Count} {typeof(Faktura).Name}");
+            modelBuilder.Entity<Faktura>().HasData(Population());
+            Console.WriteLine($"Added {Population().Count} {typeof(Faktura).Name}");
         }
     }
 }

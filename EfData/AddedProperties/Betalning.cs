@@ -4,10 +4,10 @@ namespace EfData.Models
 {
     public partial class Betalning
     {
-        public static void SeedData(ModelBuilder modelBuilder)
+        public static List<Betalning> Population()
         {
-            var betalningar = new List<Betalning>
-            {
+            return
+            [
                 new()
                 {
                     Transdatum = "2026-02-10",
@@ -30,9 +30,12 @@ namespace EfData.Models
                     Registreringsdatum = "2020-02-10",
                     RegistreradAv = "Admin"
                 }
-            };
-            modelBuilder.Entity<Betalning>().HasData(betalningar);
-            Console.WriteLine($"Added {betalningar.Count} {typeof(Betalning).Name}");
+            ];
+        }
+        public static void SeedData(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<Betalning>().HasData(Population());
+            Console.WriteLine($"Added {Population().Count} {typeof(Betalning).Name}");
         }
     }
 }

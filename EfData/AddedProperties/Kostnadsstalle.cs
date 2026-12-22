@@ -4,14 +4,19 @@ namespace EfData.Models
 {
     public partial class Kostnadsstalle
     {
-        public static void SeedData(ModelBuilder modelBuilder)
+        public static List<Kostnadsstalle> Population()
         {
-            var items = new List<Kostnadsstalle>
-            {
+            return
+            [
                 new() { KostnadsstalleId = "ADM", Beskrivning = "Administration" },
                 new() { KostnadsstalleId = "BYGG", Beskrivning = "Byggprojekt" }
-            };
-            modelBuilder.Entity<Kostnadsstalle>().HasData(items);
+            ];
+        }
+        public static void SeedData(ModelBuilder modelBuilder)
+        {
+           
+            modelBuilder.Entity<Kostnadsstalle>().HasData(Population());
+            Console.WriteLine($"Added {Population().Count} {typeof(Kostnadsstalle).Name}");
         }
     }
 }

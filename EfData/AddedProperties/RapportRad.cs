@@ -4,14 +4,19 @@ namespace EfData.Models
 {
     public partial class RapportRad
     {
-        public static void SeedData(ModelBuilder modelBuilder)
+
+        public static List<RapportRad> Population()
         {
-            var items = new List<RapportRad>
-            {
+            return
+            [
                 new() { Rapport = "RR", Radnr = 1, KontoFrom = "3001", KontoTom = "3960", Radbenamning = "Intäkter" },
                 new() { Rapport = "BR", Radnr = 1, KontoFrom = "1510", KontoTom = "1510", Radbenamning = "Kundfordringar", OmAdderaIB = 1 }
-            };
-            modelBuilder.Entity<RapportRad>().HasData(items);
+            ];
+        }
+        public static void SeedData(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<RapportRad>().HasData(Population());
+            Console.WriteLine($"Added {Population().Count} {typeof(RapportRad).Name}");
         }
     }
 }

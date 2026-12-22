@@ -10,25 +10,30 @@ namespace EfData.Models
                 new() { PersonalfunktionId = "SAL", Beskrivning = "Sälj" },
                 new() { PersonalfunktionId = "KONS", Beskrivning = "Konsult hos kund" },
             };
-        private static List<Tuple<string, object?[]>> ValueStorage { get; } = [
-           Tuple.Create("AL", new object?[] { "Anna", "Lind" }),
-            Tuple.Create("PJ", new object?[] { "Pelle", "Jöns" }),
-        ];
+        public static List<Personal> Population()
+        {
+            return
+            [
+                new(){
+                    Signatur = "AL",
+                    Fornamn = "Anna",
+                    Efternamn = "Lind",
+                    Personalfunktion = personalfunktioner.First().PersonalfunktionId,
+                },
+                new(){
+                    Signatur = "PJ",
+                    Fornamn = "Pelle",
+                    Efternamn = "Jöns",
+                    Personalfunktion = personalfunktioner.First().PersonalfunktionId,
+                },
+            ];
+        }
+     
         public static void SeedData(ModelBuilder modelBuilder)
         {
-            var personalList = new List<Personal>();
-            foreach (var person in ValueStorage.ToList())
-            {
-                var valueToAdd = new Personal { 
-                    Signatur = person.Item1, 
-                    Fornamn = person.Item2[0] as string, 
-                    Efternamn = person.Item2[1] as string, 
-                    Personalfunktion= personalfunktioner.First().PersonalfunktionId
-                };
-                personalList.Add(valueToAdd);
-            }
-            modelBuilder.Entity<Personal>().HasData(personalList);
-            Console.WriteLine($"Added {personalList.Count} {typeof(Personal).Name}");
+           
+            modelBuilder.Entity<Personal>().HasData(Population());
+            Console.WriteLine($"Added {Population().Count} {typeof(Personal).Name}");
         }
     }
 }

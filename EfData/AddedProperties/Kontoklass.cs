@@ -8,24 +8,31 @@ namespace EfData.Models
     public partial class Kontoklass
 
     {
-
-        private static List<Tuple<int, string>> ValueStorage { get; } = [
-
-            Tuple.Create(1, "Tillgångar"),
-            Tuple.Create(2, "Skulder"),
-            Tuple.Create(3, "Intäkter"),
-            Tuple.Create(4, "Kostnader"),
-         ];
+        public static List<Kontoklass> Population()
+        {
+            return
+            [
+                new(){
+                    Id = 1,
+                    Beskrivning = "Tillgångar"},
+                    new(){
+                        Id = 2,
+                        Beskrivning = "Skulder"
+                    },
+                    new(){
+                        Id = 3,
+                        Beskrivning = "Intäkter"
+                    },
+                    new(){
+                        Id = 4,
+                        Beskrivning = "Kostnader"   
+                    },
+            ];
+        }
         public static void SeedData(ModelBuilder modelBuilder)
         {
-            var betalsatt = new List<Kontoklass>();
-            foreach (var role in ValueStorage.ToList())
-            {
-                var item = new Kontoklass { Id = role.Item1, Beskrivning = role.Item2};
-                betalsatt.Add(item);
-            }
-            modelBuilder.Entity<Kontoklass>().HasData(betalsatt);
-            Console.WriteLine($"Added {betalsatt.Count} {typeof(Kontoklass).Name}");
+            modelBuilder.Entity<Kontoklass>().HasData(Population());
+            Console.WriteLine($"Added {Population().Count} {typeof(Kontoklass).Name}");
         }
     }
 }

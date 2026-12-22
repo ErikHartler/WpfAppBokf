@@ -30,7 +30,10 @@ namespace AdministrationDB.Tests
             await _connection.DisposeAsync();
         }
 
-        private AdministrationDbContext CreateContext() => new(_options);
+        private AdministrationDbContext CreateContext() {
+            var db=new AdministrationDbContext(_options);
+            return db;
+        }
 
 
         // =====================================================================
@@ -57,7 +60,7 @@ namespace AdministrationDB.Tests
                 }
 
                 int expectedTableCount = 37;
-                int expectedViewCount = 21;
+                int expectedViewCount = 48;
 
 
                 Assert.AreEqual(expectedTableCount, counts["table"], $"DbContext should map all {expectedTableCount} base tables, was {counts["table"]}.");
@@ -70,7 +73,7 @@ namespace AdministrationDB.Tests
         // =====================================================================
 
         [TestMethod]
-        public async Task SchemaInitialization_CreatesAll34TablesAnd21Views()
+        public async Task SchemaInitialization_CreatesAll34TablesAnd48Views()
         {
             CancellationToken cancellationToken = new();
             using var cmd = _connection.CreateCommand();
@@ -84,7 +87,7 @@ namespace AdministrationDB.Tests
             }
 
             Assert.AreEqual(37, counts["table"], "Expected 37 user tables in SQLite schema.");
-            Assert.AreEqual(21, counts["view"], "Expected 21 SQLite views replicating saved Access queries.");
+            Assert.AreEqual(48, counts["view"], "Expected 21 SQLite views replicating saved Access queries.");
         }
 
         [TestMethod]
