@@ -3,12 +3,12 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace EfData.Models
 {
-    [Table("Kostnadsbarare")]
-    public partial class Kostnadsbarare
+    [Table("Kostnadsstalle")]
+    public partial class Kostnadsstalle
     {
         [Key]
-        [Column("Kostnadsbarare")]
-        public string KostnadsbarareId { get; set; } = string.Empty;
+        [Column("Kostnadsstalle")]
+        public string KostnadsstalleId { get; set; } = string.Empty;
 
         public string? Beskrivning { get; set; }
 

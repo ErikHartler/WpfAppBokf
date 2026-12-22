@@ -5,27 +5,6 @@ using WpfAppBokf.Views;
 
 namespace WpfAppBokf.Views.Logic;
 
-public sealed class ErrorsLogic : FormLogicBase
-{
-    public override void Click(AccessForm form, ControlModel control)
-    {
-        if (FormViewBase.Normalize(control.Name) == "cmdok") form.Close();
-    }
-}
-
-public sealed class InstallningarLogic : FormLogicBase
-{
-    public override void Loaded(AccessForm form)
-    {
-        if (form.RecordCursor == null) return;
-        form.RecordCursor.Saved += (_, _) =>
-        {
-            Db.RefreshSetups();
-            AccessApp.RefreshMainTitle();
-        };
-    }
-}
-
 public sealed class ValjKontoLogic : FormLogicBase
 {
     public override void Loaded(AccessForm form) => form.SetListSource("List_konto", "SELECT Konto, Benamning FROM Konto ORDER BY Konto");

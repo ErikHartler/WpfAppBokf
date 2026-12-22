@@ -61,7 +61,7 @@ namespace EfData.Data
         public DbSet<Bokforingsar> Bokforingsar => Set<Bokforingsar>();
         public DbSet<Enhet> Enheter => Set<Enhet>();
         public DbSet<Konto> Konton => Set<Konto>();
-        public DbSet<Kostnadsbarare> Kostnadsbarare => Set<Kostnadsbarare>();
+        public DbSet<Kostnadsstalle> Kostnadsstalle => Set<Kostnadsstalle>();
         public DbSet<Kund> Kunder => Set<Kund>();
         public DbSet<Landskod> Landskoder => Set<Landskod>();
         public DbSet<Meny> Menyer => Set<Meny>();
@@ -152,7 +152,7 @@ namespace EfData.Data
             KontaktpersonKund.SeedData(modelBuilder);
             KontaktpersonLeverantor.SeedData(modelBuilder);
             Models.Kontoutdrag.SeedData(modelBuilder); 
-            Models.Kostnadsbarare.SeedData(modelBuilder);
+            Models.Kostnadsstalle.SeedData(modelBuilder);
             Leverantor.SeedData(modelBuilder);
             LeverantorProjektAktivitet.SeedData(modelBuilder);
             LevFaktura.SeedData(modelBuilder);
@@ -228,8 +228,8 @@ namespace EfData.Data
                   t.Konto,
                   ko.Benamning AS KontoBenamning,
                   ko.arsredovisningsrad,
-                  t.Kostnadsbarare,
-                  kb.Beskrivning AS KostnadsbarareBeskrivning,
+                  t.Kostnadsstalle,
+                  kb.Beskrivning AS KostnadsstalleBeskrivning,
                   COALESCE(t.DebetKr, 0.0) AS DebetKr,
                   COALESCE(t.KreditKr, 0.0) AS KreditKr,
                   COALESCE(t.DebetKr, 0.0) - COALESCE(t.KreditKr, 0.0) AS NettoKr,
@@ -238,7 +238,7 @@ namespace EfData.Data
               FROM Verifikation v
               JOIN Transaktion t ON v.Verifikation = t.Verifikation
               LEFT JOIN Konto ko ON t.Konto = ko.Konto
-              LEFT JOIN Kostnadsbarare kb ON t.Kostnadsbarare = kb.Kostnadsbarare
+              LEFT JOIN Kostnadsstalle kb ON t.Kostnadsstalle = kb.Kostnadsstalle
               ORDER BY v.Verifikation, t.Radnummer;",
 
             @"CREATE VIEW IF NOT EXISTS v_Lookup_Betalsatt AS
@@ -256,8 +256,8 @@ namespace EfData.Data
             @"CREATE VIEW IF NOT EXISTS v_Lookup_Konto AS
               SELECT DISTINCT Konto, Benamning FROM Konto ORDER BY Konto;",
 
-            @"CREATE VIEW IF NOT EXISTS v_Lookup_Kostnadsbarare AS
-              SELECT DISTINCT Kostnadsbarare, Beskrivning FROM Kostnadsbarare ORDER BY Kostnadsbarare;",
+            @"CREATE VIEW IF NOT EXISTS v_Lookup_Kostnadsstalle AS
+              SELECT DISTINCT Kostnadsstalle, Beskrivning FROM Kostnadsstalle ORDER BY Kostnadsstalle;",
 
             @"CREATE VIEW IF NOT EXISTS v_Lookup_Kund AS
               SELECT DISTINCT Kundnummer, Kundnamn FROM Kund ORDER BY Kundnummer;",
@@ -296,7 +296,210 @@ namespace EfData.Data
               SELECT DISTINCT ProduktTjanst, Beskrivning FROM Produkt ORDER BY ProduktTjanst;",
 
             @"CREATE VIEW IF NOT EXISTS v_Lookup_Rapport AS
-              SELECT DISTINCT Rapport, Benamning FROM Rapport ORDER BY Rapport;"
+              SELECT DISTINCT Rapport, Benamning FROM Rapport ORDER BY Rapport;",
+
+            @"CREATE VIEW IF NOT EXISTS ""q_dagbok"" AS
+              SELECT DISTINCT v.Verifikation, v.Beskrivning, t.Konto, v.Bokforingsdatum,
+                     v.Transaktionsdatum, t.DebetKr, t.KreditKr, v.Kundnummer, v.Fakturanr,
+                     t.Kostnadsstalle AS Kostnadsbarare, t.Radnummer, k.IBDebetKr AS ""IB Debet Kr"", k.IBKreditKr AS ""IB Kredit Kr""
+              FROM Verifikation v
+              JOIN Transaktion t ON v.Verifikation = t.Verifikation
+              JOIN Konto k ON k.Konto = t.Konto
+              ORDER BY v.Verifikation, t.Radnummer;",
+
+            @"CREATE VIEW IF NOT EXISTS ""q_debet_minus_kredit"" AS
+              SELECT Verifikation, SUM(DebetKr - KreditKr) AS Uttryck1
+              FROM Transaktion GROUP BY Verifikation;",
+
+            @"CREATE VIEW IF NOT EXISTS ""q_diff SumKr Faktura-rad"" AS
+              SELECT f.Fakturanummer, SUM(r.SummaKr) AS faktsumma,
+                     SUM(f.BeloppExklMoms) AS Tot, SUM(r.SummaKr) - f.BeloppExklMoms AS diff
+              FROM Faktura f JOIN Fakturarad r ON f.Fakturanummer = r.Fakturanummer
+              GROUP BY f.Fakturanummer;",
+
+            @"CREATE VIEW IF NOT EXISTS ""q_huvudbok"" AS
+              SELECT DISTINCT v.Transaktionsdatum, k.Konto, k.IBDebetKr AS ""IB Debet Kr"",
+                     k.IBKreditKr AS ""IB Kredit Kr"", t.Verifikation, t.DebetKr, t.KreditKr,
+                     v.Bokforingsdatum, t.Kostnadsstalle AS Kostnadsbarare,
+                     COALESCE(v.Beskrivning, '') || ' ' || COALESCE(c.Kundnamn, '') AS Beskrivning, k.Benamning
+              FROM Verifikation v
+              LEFT JOIN Kund c ON v.Kundnummer = c.Kundnummer
+              JOIN Transaktion t ON v.Verifikation = t.Verifikation
+              JOIN Konto k ON k.Konto = t.Konto
+              ORDER BY v.Transaktionsdatum DESC, k.Konto;",
+
+            @"CREATE VIEW IF NOT EXISTS ""q_HuvudBokÖversikt"" AS
+              SELECT k.Konto || ' ' || COALESCE(k.Benamning, '') AS Konto,
+                     k.IBDebetKr AS ""IB Debet"", k.IBKreditKr AS ""IB Kredit"",
+                     k.IBDebetKr + SUM(t.DebetKr) AS ""Debet UB"",
+                     k.IBKreditKr + SUM(t.KreditKr) AS ""Kredit UB"",
+                     k.IBDebetKr + SUM(t.DebetKr) - k.IBKreditKr - SUM(t.KreditKr) AS UB
+              FROM Konto k LEFT JOIN Transaktion t ON k.Konto = t.Konto
+              GROUP BY k.Konto;",
+
+            @"CREATE VIEW IF NOT EXISTS ""q_HuvudBokÖversikt_"" AS
+              SELECT k.Konto || ' ' || COALESCE(k.Benamning, '') AS Uttryck1,
+                     k.IBDebetKr AS ""IB Debet"", k.IBKreditKr AS ""IB Kredit"",
+                     k.IBDebetKr + SUM(t.DebetKr) AS ""Debet UB"",
+                     k.IBKreditKr + SUM(t.KreditKr) AS ""Kredit UB"",
+                     k.IBDebetKr + SUM(t.DebetKr) - k.IBKreditKr - SUM(t.KreditKr) AS UB
+              FROM Konto k JOIN Transaktion t ON k.Konto = t.Konto
+              GROUP BY k.Konto;",
+
+            @"CREATE VIEW IF NOT EXISTS ""q_HuvudBokÖversiktPerDeklRad"" AS
+              SELECT k.arsredovisningsrad, SUM(o.UB) AS Expr1001, MIN(k.Konto) AS Expr1002, COUNT(k.Konto) AS Expr1003
+              FROM Konto k LEFT JOIN ""q_HuvudBokÖversikt"" o ON o.Konto = k.Konto || ' ' || COALESCE(k.Benamning, '')
+              GROUP BY k.arsredovisningsrad;",
+
+            @"CREATE VIEW IF NOT EXISTS ""q_HuvudBokÖversiktPerDeklRadKonto"" AS
+              SELECT k.arsredovisningsrad, o.UB AS UB, k.Konto AS ""konto.konto""
+              FROM Konto k LEFT JOIN ""q_HuvudBokÖversikt"" o ON o.Konto = k.Konto || ' ' || COALESCE(k.Benamning, '')
+              ORDER BY k.arsredovisningsrad;",
+
+            @"CREATE VIEW IF NOT EXISTS ""q_HuvudBokÖversiktPerSkattekonto"" AS
+              SELECT k.Skattekonto AS skattekonto, SUM(o.UB) AS Expr1001, MIN(k.Konto) AS Expr1002, COUNT(k.Konto) AS Expr1003
+              FROM Konto k LEFT JOIN ""q_HuvudBokÖversikt"" o ON o.Konto = k.Konto || ' ' || COALESCE(k.Benamning, '')
+              GROUP BY k.Skattekonto;",
+
+            @"CREATE VIEW IF NOT EXISTS ""q_konto_debetochkredit"" AS
+              SELECT IBDebetKr AS ""Konto.IB Debet Kr"", IBKreditKr AS ""Konto.IB Kredit Kr"",
+                     Konto, arsredovisningsrad, Benamning, OmDebet, Skattekonto
+              FROM Konto WHERE IBDebetKr <> 0 AND IBKreditKr <> 0;",
+
+            @"CREATE VIEW IF NOT EXISTS ""q_Kundreskontra_detalj"" AS
+              SELECT MIN(c.Kundnummer) AS FirstOfKundnr, MIN(c.Kundnamn) AS FirstOfKundnamn,
+                     v.Fakturanr, v.Transaktionsdatum, SUM(t.DebetKr - t.KreditKr) AS Belopp,
+                     MIN(CASE WHEN t.KreditKr > 0 THEN CAST(julianday(v.Transaktionsdatum) - julianday(f.Forfallodatum) AS INTEGER) ELSE 0 END) AS ""Förfallodagar"",
+                     MIN(f.Fakturadatum) AS FirstOfFakturadatum, MIN(v.Beskrivning) AS FirstOfBeskrivning,
+                     MIN(c.IBKredit) AS FirstOfIBKredit
+              FROM Installningar a CROSS JOIN Kund c
+              JOIN Verifikation v ON c.Kundnummer = v.Kundnummer
+              JOIN Faktura f ON v.Fakturanr = f.Fakturanummer
+              JOIN Transaktion t ON v.Verifikation = t.Verifikation
+              WHERE t.Konto BETWEEN a.KontoFordranFrom AND a.KontoFordranTom
+              GROUP BY v.Fakturanr, v.Transaktionsdatum
+              HAVING MIN(c.Kundnummer) <> 0
+              ORDER BY MIN(c.Kundnummer), v.Fakturanr, v.Transaktionsdatum;",
+
+            @"CREATE VIEW IF NOT EXISTS ""q_Kundreskontra_detalj2"" AS
+              SELECT MIN(c.Kundnummer) AS FirstOfKundnr, MIN(c.Kundnamn) AS FirstOfKundnamn,
+                     v.Fakturanr, MIN(f.Fakturadatum) AS FirstOfFakturadatum,
+                     MIN(v.Beskrivning) AS FirstOfBeskrivning, SUM(t.DebetKr - t.KreditKr) AS Uttryck1
+              FROM Kund c JOIN Verifikation v ON c.Kundnummer = v.Kundnummer
+              JOIN Faktura f ON v.Fakturanr = f.Fakturanummer
+              JOIN Transaktion t ON v.Verifikation = t.Verifikation
+              WHERE t.Konto = '1210'
+              GROUP BY v.Fakturanr
+              HAVING MIN(c.Kundnummer) <> 0 AND SUM(t.DebetKr - t.KreditKr) <> 0
+              ORDER BY MIN(c.Kundnummer), v.Fakturanr;",
+
+            @"CREATE VIEW IF NOT EXISTS ""q_KundreskontraÖversikt"" AS
+              SELECT 0 AS Expr1000, 'IB:' AS Expr1001, IBDebetKr AS ""IB Debet Kr"" FROM Konto WHERE Konto = '1210'
+              UNION
+              SELECT MIN(v.Kundnummer), MIN(c.Kundnamn), SUM(t.DebetKr - t.KreditKr)
+              FROM Transaktion t JOIN Verifikation v ON t.Verifikation = v.Verifikation
+              JOIN Kund c ON v.Kundnummer = c.Kundnummer
+              WHERE t.Konto = '1210' GROUP BY v.Kundnummer
+              UNION
+              SELECT 99, 'UB:', MIN(k.IBDebetKr) - MIN(k.IBKreditKr) + SUM(t.DebetKr) - SUM(t.KreditKr)
+              FROM Konto k JOIN Transaktion t ON k.Konto = t.Konto
+              WHERE t.Konto = '1210' GROUP BY t.Konto;",
+
+            @"CREATE VIEW IF NOT EXISTS ""q_KundreskontraÖversikt_"" AS
+              SELECT 0 AS Expr1000, 'IB:' AS Expr1001, IBDebetKr AS ""IB Debet Kr"" FROM Konto WHERE Konto = '1210'
+              UNION
+              SELECT MIN(v.Kundnummer), MIN(c.Kundnamn), SUM(t.DebetKr - t.KreditKr)
+              FROM Transaktion t JOIN Verifikation v ON t.Verifikation = v.Verifikation
+              JOIN Kund c ON v.Kundnummer = c.Kundnummer
+              WHERE t.Konto = '1210' GROUP BY v.Kundnummer;",
+
+            @"CREATE VIEW IF NOT EXISTS ""q_momsdekl_ing_moms"" AS
+              SELECT SUM(t.DebetKr) AS SumOfDebetKr, m.MomsperiodStart,
+                     MIN(m.MomsperiodSlut) AS FirstOfMomsperiodSlut
+              FROM Momsperioder m CROSS JOIN Installningar a
+              JOIN Verifikation v JOIN Transaktion t ON v.Verifikation = t.Verifikation
+              WHERE t.Konto = a.KontoIngMoms
+                AND v.Transaktionsdatum BETWEEN m.MomsperiodStart AND m.MomsperiodSlut
+              GROUP BY m.MomsperiodStart;",
+
+            @"CREATE VIEW IF NOT EXISTS ""q_momsdekl_intäkter"" AS
+              SELECT SUM(t.DebetKr - t.KreditKr) AS ""Summa Intäkter"", m.MomsperiodStart,
+                     MIN(m.MomsperiodSlut) AS FirstOfMomsperiodSlut
+              FROM Momsperioder m CROSS JOIN Installningar a
+              JOIN Verifikation v JOIN Transaktion t ON v.Verifikation = t.Verifikation
+              WHERE t.Konto BETWEEN a.KontoIntakterFrom AND a.KontoIntakterTom
+                AND v.Transaktionsdatum BETWEEN m.MomsperiodStart AND m.MomsperiodSlut
+              GROUP BY m.MomsperiodStart;",
+
+            @"CREATE VIEW IF NOT EXISTS ""q_momsdekl_utg_moms"" AS
+              SELECT f.Momssats, SUM(t.KreditKr) AS ""Summa Utg moms"", m.MomsperiodStart,
+                     MIN(m.MomsperiodSlut) AS FirstOfMomsperiodSlut
+              FROM Momsperioder m CROSS JOIN Installningar a
+              JOIN Verifikation v JOIN Faktura f ON v.Fakturanr = f.Fakturanummer
+              JOIN Transaktion t ON v.Verifikation = t.Verifikation
+              WHERE t.Konto = a.KontoUtgMoms
+                AND v.Transaktionsdatum BETWEEN m.MomsperiodStart AND m.MomsperiodSlut
+              GROUP BY f.Momssats, m.MomsperiodStart;",
+
+            @"CREATE VIEW IF NOT EXISTS ""q_momsdekl_utg_moms_temp"" AS
+              SELECT f.Momssats, SUM(t.KreditKr) AS ""Summa Utg moms"", m.MomsperiodStart,
+                     MIN(m.MomsperiodSlut) AS FirstOfMomsperiodSlut, v.Transaktionsdatum
+              FROM Momsperioder m CROSS JOIN Installningar a
+              JOIN Verifikation v JOIN Faktura f ON v.Fakturanr = f.Fakturanummer
+              JOIN Transaktion t ON v.Verifikation = t.Verifikation
+              WHERE t.Konto = a.KontoUtgMoms
+              GROUP BY f.Momssats, m.MomsperiodStart, v.Transaktionsdatum;",
+
+            @"CREATE VIEW IF NOT EXISTS ""q_momsdeklarationsverifikat"" AS
+              SELECT DISTINCT t.Konto, v.Transaktionsdatum AS Uttryck1, m.MomsperiodStart, t.Verifikation
+              FROM Transaktion t JOIN Verifikation v ON v.Verifikation = t.Verifikation
+              CROSS JOIN Momsperioder m CROSS JOIN Installningar a
+              WHERE t.Konto = a.KontoMomsAvstamning
+                AND v.Transaktionsdatum BETWEEN m.MomsperiodStart AND m.MomsperiodSlut;",
+
+            @"CREATE VIEW IF NOT EXISTS ""q_ÖresfelTransaktioner"" AS
+              SELECT Verifikation, Radnummer, Konto, DebetKr, KreditKr
+              FROM Transaktion
+              WHERE DebetKr <> ROUND(DebetKr, 2) OR KreditKr <> ROUND(KreditKr, 2);",
+
+            @"CREATE VIEW IF NOT EXISTS ""q_rapportrader"" AS
+              SELECT r.Rapport, MIN(r.Benamning) AS ""FirstOfBenämning"",
+                     MIN(r.OmTeckenvandning) AS ""FirstOfOmTeckenvändning"", MIN(r.OmKol2IB) AS FirstOfOmKol2IB,
+                     rr.Radnr, MIN(rr.Radbenamning) AS ""FirstOfRadbenämning"", MIN(rr.RadFromTom) AS FirstOfRadFromTom,
+                     MIN(rr.KontoFrom) AS FirstOfKontoFrom, MIN(rr.KontoTom) AS FirstOfKontoTom,
+                     MIN(rr.OmAdderaIB) AS FirstOfOmAdderaIB, SUM(t.DebetKr) AS SumOfDebetKr, SUM(t.KreditKr) AS SumOfKreditKr
+              FROM RapportRad rr LEFT JOIN Rapport r ON r.Rapport = rr.Rapport
+              LEFT JOIN Transaktion t ON rr.KontoFrom <= t.Konto AND rr.KontoTom >= t.Konto
+              GROUP BY r.Rapport, rr.Radnr
+              ORDER BY rr.Radnr;",
+
+            @"CREATE VIEW IF NOT EXISTS ""q_sum_fakt_antal"" AS
+              SELECT Fakturanummer, Enhet, SUM(Antal) AS ""SummaförAntal""
+              FROM Fakturarad GROUP BY Fakturanummer, Enhet;",
+
+            @"CREATE VIEW IF NOT EXISTS ""q_transaktion_debetOchKredit"" AS
+              SELECT DebetKr AS ""Transaktion.DebetKr"", KreditKr AS ""Transaktion.KreditKr"",
+                     Verifikation, Radnummer, Konto, Kostnadsstalle AS Kostnadsbarare
+              FROM Transaktion WHERE DebetKr <> 0 AND KreditKr <> 0;",
+
+            @"CREATE VIEW IF NOT EXISTS ""q_ver_olika_deb_kredit"" AS
+              SELECT Verifikation, SUM(DebetKr - KreditKr) AS Uttryck1
+              FROM Transaktion GROUP BY Verifikation HAVING SUM(DebetKr - KreditKr) <> 0;",
+
+            @"CREATE VIEW IF NOT EXISTS ""q_ver_trans_deb_kred_difference"" AS
+              SELECT v.Verifikation, SUM(v.DebetKr) AS SumOfDebetKr, SUM(v.KreditKr) AS SumOfKreditKr,
+                     SUM(t.DebetKr) AS SumOfDebetKr1, SUM(t.KreditKr) AS SumOfKreditKr1
+              FROM Verifikation v JOIN Transaktion t ON v.Verifikation = t.Verifikation
+              GROUP BY v.Verifikation
+              HAVING SUM(v.DebetKr) <> SUM(v.KreditKr) OR SUM(t.DebetKr) <> SUM(t.KreditKr);",
+
+            @"CREATE VIEW IF NOT EXISTS ""q_verifikationer i transdatumintervall"" AS
+              SELECT DISTINCT t.Verifikation, v.Transaktionsdatum
+              FROM Verifikation v JOIN Transaktion t ON v.Verifikation = t.Verifikation;",
+
+            @"CREATE VIEW IF NOT EXISTS ""qry_sub_sum_deb_kredit_per_konto"" AS
+              SELECT Konto, SUM(DebetKr) AS SumOfDebetKr, SUM(KreditKr) AS SumOfKreditKr
+              FROM Transaktion GROUP BY Konto ORDER BY Konto;"
         ];
     }
 }

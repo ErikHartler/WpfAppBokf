@@ -13,8 +13,8 @@ namespace EfData.Models
         public string? Konto { get; set; }
         public string? KontoBenamning { get; set; }
         public string? Arsredovisningsrad { get; set; }
-        public string? Kostnadsbarare { get; set; }
-        public string? KostnadsbarareBeskrivning { get; set; }
+        public string? Kostnadsstalle { get; set; }
+        public string? KostnadsstalleBeskrivning { get; set; }
         public double DebetKr { get; set; }
         public double KreditKr { get; set; }
         public double NettoKr { get; set; }

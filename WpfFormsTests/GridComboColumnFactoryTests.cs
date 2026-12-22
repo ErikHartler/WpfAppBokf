@@ -21,13 +21,13 @@ public sealed class GridComboColumnFactoryTests
             lookup.Columns.Add("Benamning", typeof(string));
             lookup.Rows.Add(1930L, "Företagskonto");
             var control = new ControlModel { BoundColumn = 1, Width = 900 };
-            var boundColumn = new DataColumn("Kostnadsbarare", typeof(string));
+            var boundColumn = new DataColumn("Kostnadsstalle", typeof(string));
 
-            var column = GridComboColumnFactory.Create(control, boundColumn, lookup, "Kostnadsbärare");
+            var column = GridComboColumnFactory.Create(control, boundColumn, lookup, "Kostnadsställe");
 
-            Assert.AreEqual("Kostnadsbärare", column.Header);
+            Assert.AreEqual("Kostnadsställe", column.Header);
             Assert.AreEqual("Konto", column.SelectedValuePath);
-            Assert.AreEqual("[Kostnadsbarare]", ((Binding)column.SelectedValueBinding).Path.Path);
+            Assert.AreEqual("[Kostnadsstalle]", ((Binding)column.SelectedValueBinding).Path.Path);
             Assert.AreEqual(60, column.Width.Value);
             Assert.IsFalse(column.IsReadOnly);
         });
@@ -47,7 +47,7 @@ public sealed class GridComboColumnFactoryTests
 
             var column = GridComboColumnFactory.Create(
                 new ControlModel { BoundColumn = 1, Width = 1800 },
-                new DataColumn("Kostnadsbarare", typeof(string)), lookup, "Kostnadsbärare");
+                new DataColumn("Kostnadsstalle", typeof(string)), lookup, "Kostnadsställe");
 
             string displayField = column.DisplayMemberPath;
             Assert.AreEqual("K1 - Resor - Ekonomi", lookup.Rows[0][displayField]);

@@ -1,7 +1,7 @@
 {
- "name": "frm_Kostnadsbarare",
- "caption": "Kostnadsbarare",
- "recordSource": "Kostnadsbarare",
+ "name": "frm_Kostnadsstalle",
+ "caption": "Kostnadsställe",
+ "recordSource": "Kostnadsstalle",
  "filter": "",
  "orderBy": "",
  "defaultView": 1,
@@ -21,13 +21,13 @@
  "header": [
   {
    "type": "Label",
-   "name": "Kostnadsbarare Label",
+   "name": "Kostnadsställe Label",
    "section": "header",
    "left": 57,
    "top": 57,
    "width": 1185,
    "height": 240,
-   "caption": "Kostnadsbärare",
+   "caption": "Kostnadsställe",
    "textAlign": 1,
    "visible": true,
    "enabled": true,
@@ -63,13 +63,13 @@
  "detail": [
   {
    "type": "TextBox",
-   "name": "Kostnadsbarare",
+   "name": "Kostnadsstalle",
    "section": "detail",
    "left": 57,
    "top": 57,
    "width": 1185,
    "height": 255,
-   "controlSource": "Kostnadsbarare",
+   "controlSource": "Kostnadsstalle",
    "visible": true,
    "enabled": true,
    "locked": false,

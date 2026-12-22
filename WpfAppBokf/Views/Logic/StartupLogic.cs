@@ -22,7 +22,7 @@ public sealed class StartupLogic : FormLogicBase
             case "cmdmeny": AccessApp.OpenForm("frm_Menyval"); break;
             case "cmdmenypersFunkt": AccessApp.OpenForm("frm_MenyPersFunkt"); break;
             case "cmdmenyeranvändare": AccessApp.OpenForm("frm_MenyerAnvändare"); break;
-            case "cmdkostnadsbärare": AccessApp.OpenForm("frm_Kostnadsbärare"); break;
+            case "cmdkostnadsställe": AccessApp.OpenForm("frm_Kostnadsstalle"); break;
             case "cmdbokfar": AccessApp.OpenForm("frm_Bokföringsår"); break;
             case "cmdhuvudboköversikt": AccessApp.OpenReport("rpt_Huvudboköversikt"); break;
             case "cmdleverantörsfakturor": AccessApp.OpenReport("rpt_Leverantörsfakturor"); break;

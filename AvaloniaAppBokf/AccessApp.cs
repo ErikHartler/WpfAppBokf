@@ -114,7 +114,7 @@ public static class AccessApp
     private static DataTable QueryLedger(string? where)
     {
         string? account = FilterValue(where, "Konto");
-        string sql = "SELECT * FROM vhuvudbok" + (account == null ? "" : " WHERE Konto=@p0") + " ORDER BY Konto, Transaktionsdatum, Verifikation";
+        string sql = "SELECT * FROM q_huvudbok" + (account == null ? "" : " WHERE Konto=@p0") + " ORDER BY Konto, Transaktionsdatum, Verifikation";
         return account == null ? Db.Connection.Query(sql) : Db.Connection.Query(sql, account);
     }
 

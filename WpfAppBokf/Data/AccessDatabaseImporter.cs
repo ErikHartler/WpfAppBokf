@@ -36,7 +36,7 @@ public static class AccessDatabaseImporter
                 "Personalfunktion",
                 "Produkt",
                 "Projekt",
-                "Kostnadsbarare",
+                "Kostnadsstalle",
                 "Landskod",
                 "Momsperioder",
                 "Kund",

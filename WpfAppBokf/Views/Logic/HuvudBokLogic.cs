@@ -17,7 +17,7 @@ public sealed class HuvudBokLogic : FormLogicBase
         try
         {
             var table = Db.Connection.Query(
-                "SELECT * FROM vhuvudbok WHERE Konto=@k ORDER BY Verifikation, Radnummer", konto);
+                "SELECT * FROM q_huvudbok WHERE Konto=@k ORDER BY Verifikation, Radnummer", konto);
             AccessApp.ShowTable($"Huvudbok konto {konto}", table);
         }
         catch (Exception ex)
