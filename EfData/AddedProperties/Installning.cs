@@ -10,6 +10,7 @@ namespace EfData.Models
          
         public static List<Installning> Population()
         {
+            List<Konto> kontolista = Konto.Population();
             return
             [
                new Installning
@@ -18,14 +19,14 @@ namespace EfData.Models
                     BokforingsarTom = DateTime.Parse("2026-12-31"),
                     Bolagsnamn = "Ditt Företag AB",
                     Organisationsnr = "123456-7890",
-                    KontoIngMoms = "2640",
-                    KontoUtgMoms = "2610",
+                    KontoIngMoms = "2641",
+                    KontoUtgMoms = "2611",
                     KontoMomsAvstamning = "2650",
-                    KontoIntakterFrom = "3000",
-                    KontoIntakterTom = "3999",
-                    KontoIntakterKund = "3010",
-                    KontoFordranFrom = "1500",
-                    KontoFordranTom = "1599",
+                    KontoIntakterFrom = "3001",
+                    KontoIntakterTom = "3740",
+                    KontoIntakterKund = "3001",
+                    KontoFordranFrom = "1510",
+                    KontoFordranTom = "1510",
                     KontoFordranKund = "1510",
                 }
             ];

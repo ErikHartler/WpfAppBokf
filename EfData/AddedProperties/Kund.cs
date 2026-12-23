@@ -12,7 +12,7 @@ namespace EfData.Models
         {
             return
             [
-                new() { Kundnummer = 3001, Kundnamn = "Svea Bygg AB" },
+                new() { Kundnummer = 3001, Kundnamn = "Svea Bygg AB", },
                 new() { Kundnummer = 3002, Kundnamn = "Another Customer" }
             ];
         }

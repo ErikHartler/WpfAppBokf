@@ -13,7 +13,7 @@ namespace EfData.Models
                  new(){
                     BokforingsarId = "2025",
                     Start = DateTime.Parse("2025-04-30"),
-                    Slut = DateTime.Parse("2026-05-01"),
+                    Slut = DateTime.Parse("2026-05-01"), 
                     OmStangt = true,
                 },
                 new(){

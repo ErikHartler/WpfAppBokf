@@ -144,6 +144,7 @@ namespace EfData.Data
         private static void SeedData(ModelBuilder modelBuilder)
         {
             Betalsatt.SeedData(modelBuilder);
+           
             Models.Bokforingsar.SeedData(modelBuilder);
             Enhet.SeedData(modelBuilder);
             Kund.SeedData(modelBuilder);

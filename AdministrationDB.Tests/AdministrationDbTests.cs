@@ -193,7 +193,7 @@ namespace AdministrationDB.Tests
                 });
                 db.Betalningar.Add(new Betalning
                 {
-                    Transdatum = "1926-02-15",
+                    Transdatum = DateTime.Parse("1926-02-15"),
                     Betalsatt = "BG",
                     Gironr = 4880886,
                     Inbetalning = 12500.0,
@@ -202,44 +202,45 @@ namespace AdministrationDB.Tests
                     Kundfakturanr = 5001,
                     Leverantorsnr = null,
                     Levfakturanr = null,
-                    Registreringsdatum = "1926-02-16",
+                    Registreringsdatum = DateTime.Parse("1926-02-16"),
                     RegistreradAv = "EH"
                 });
+                List<Konto> kontolista = Konto.Population();
                 db.InstallningarLista.Add(new Installning
                 {
                     BokforingsarFrom = DateTime.Parse("1926-01-01"),
                     BokforingsarTom = DateTime.Parse("1926-12-31"),
                     Bolagsnamn = "Erik Hartler AB",
                     Organisationsnr = "556944-9035",
-                    KontoIngMoms = "2640",
-                    KontoUtgMoms = "2610",
+                    KontoIngMoms = "2641",
+                    KontoUtgMoms = "2611",
                     KontoMomsAvstamning = "2650",
-                    KontoIntakterFrom = "3000",
-                    KontoIntakterTom = "3999",
-                    KontoIntakterKund = "3010",
-                    KontoFordranFrom = "1500",
-                    KontoFordranTom = "1599",
+                    KontoIntakterFrom = "3001",
+                    KontoIntakterTom = "3740",
+                    KontoIntakterKund = "3001",
+                    KontoFordranFrom = "1510",
+                    KontoFordranTom = "1510",
                     KontoFordranKund = "1510"
                 });
 
                 await db.SaveChangesAsync(cancellationToken);
             }
 
-            using (var db = CreateContext())
+            using (AdministrationDbContext db = CreateContext())
             {
-                Assert.AreEqual("Bankgiro", (await db.Betalsatts.FindAsync("BG", cancellationToken))?.Beskrivning);
-                Assert.AreEqual(DateTime.Parse("1926-12-31"), (await db.Bokforingsar.FindAsync("1926", cancellationToken))?.Slut);
-                Assert.AreEqual("Timmar", (await db.Enheter.FindAsync("tim", cancellationToken))?.Beskrivning);
-                Assert.AreEqual("Kundfordringar", (await db.Konton.FindAsync("1510", cancellationToken))?.Benamning);
-                Assert.AreEqual("IT-konsulting", (await db.Kostnadsstalle.FindAsync("IT", cancellationToken))?.Beskrivning);
-                Assert.AreEqual("Kungsholmen Tech AB", (await db.Kunder.FindAsync(1001, cancellationToken))?.Kundnamn);
-                Assert.AreEqual("Sverige", (await db.Landskoder.FindAsync("SE", cancellationToken))?.Land);
-                Assert.AreEqual("Registrering", (await db.Menyer.FindAsync("REG", cancellationToken))?.Beskrivning);
-                Assert.AreEqual(10, (await db.Momsperioder.FindAsync("1926-01-01", "1926-03-31", cancellationToken))?.Verifikationsnr);
-                Assert.AreEqual("Administratör", (await db.Personalfunktioner.FindAsync("ADM", cancellationToken))?.Beskrivning);
-                Assert.AreEqual("Resultaträkning", (await db.Rapporter.FindAsync("RR?", cancellationToken))?.Benamning);
-                Assert.AreEqual(12500.0, (await db.Kontoutdrag.FindAsync(-1, cancellationToken))?.Belopp);
-                Assert.AreEqual(12500.0, (await db.Betalningar.FindAsync("1926-02-15", "BG", 4880886, cancellationToken))?.Inbetalning);
+                Assert.AreEqual("Bankgiro", (await db.Betalsatts.FindAsync("BG", TestContext.CancellationToken))?.Beskrivning);
+                Assert.AreEqual(DateTime.Parse("1926-12-31"), (await db.Bokforingsar.FindAsync("1926",  TestContext.CancellationToken))?.Slut);
+                Assert.AreEqual("Timmar", (await db.Enheter.FindAsync("tim",  TestContext.CancellationToken))?.Beskrivning);
+                Assert.AreEqual("Kundfordringar", (await db.Konton.FindAsync("1510", TestContext.CancellationToken))?.Benamning);
+                Assert.AreEqual("IT-konsulting", (await db.Kostnadsstalle.FindAsync("IT", TestContext.CancellationToken))?.Beskrivning);
+                Assert.AreEqual("Kungsholmen Tech AB", (await db.Kunder.FindAsync(1001,  TestContext.CancellationToken))?.Kundnamn);
+                Assert.AreEqual("Sverige", (await db.Landskoder.FindAsync("SE",  TestContext.CancellationToken))?.Land);
+                Assert.AreEqual("Registrering", (await db.Menyer.FindAsync("REG", TestContext.CancellationToken))?.Beskrivning);
+                Assert.AreEqual(10, (await db.Momsperioder.FindAsync("1926-01-01", "1926-03-31", TestContext.CancellationToken))?.Verifikationsnr);
+                Assert.AreEqual("Administratör", (await db.Personalfunktioner.FindAsync("ADM",  TestContext.CancellationToken))?.Beskrivning);
+                Assert.AreEqual("Resultaträkning", (await db.Rapporter.FindAsync("RR?", TestContext.CancellationToken))?.Benamning);
+                Assert.AreEqual(12500.0, (await db.Kontoutdrag.FindAsync(-1, TestContext.CancellationToken))?.Belopp);
+                Assert.AreEqual(12500.0, (await db.Betalningar.FindAsync(DateTime.Parse("1926-02-15"), "BG", 4880886, TestContext.CancellationToken))?.Inbetalning);
                 
             }
         }
@@ -438,9 +439,9 @@ namespace AdministrationDB.Tests
             CancellationToken cancellationToken = new();
             using (var db = CreateContext())
             {
-                var konto1930 = new Konto { Kontonummer = "1930?", Benamning = "Företagskonto", OmDebet = true };
-                var konto3010 = new Konto { Kontonummer = "3010?", Benamning = "Försäljning tjänster", OmDebet = false };
-                var konto2610 = new Konto { Kontonummer = "2610?", Benamning = "Utgående moms 25%", OmDebet = false };
+                var konto1930 = new Konto { Kontonummer = "1930?", Benamning = "Företagskonto", OmDebet = true,Kontoklass=1 };
+                var konto3010 = new Konto { Kontonummer = "3010?", Benamning = "Försäljning tjänster", OmDebet = false, Kontoklass = 3 };
+                var konto2610 = new Konto { Kontonummer = "2610?", Benamning = "Utgående moms 25%", OmDebet = false, Kontoklass = 2 };
 
                 var mall = new MallVerifikat
                 {
@@ -487,18 +488,18 @@ namespace AdministrationDB.Tests
             {
                 var loadedMall = await db.MallVerifikat
                     .Include(static m => m.MallTransaktioner)
-                    .FirstAsync(static m => m.Kortkod == "FÖRS25?");
+                    .FirstAsync(static m => m.Kortkod == "FÖRS25?", TestContext.CancellationToken);
                 Assert.HasCount(3, loadedMall.MallTransaktioner);
 
                 var loadedRapport = await db.Rapporter
                     .Include(static r => r.Rader)
-                    .FirstAsync(static r => r.RapportId == "BR?");
+                    .FirstAsync(static r => r.RapportId == "BR?", TestContext.CancellationToken);
                 Assert.AreEqual("Kassa och bank", loadedRapport.Rader.First().Radbenamning);
 
                 var loadedMenyPers = await db.MenyvalPerson
                     .Include(static mp => mp.Personal)
                     .Include(static mp => mp.Menyval)
-                    .FirstAsync(static mp => mp.Anvandare == "AL?" && mp.Menyvalsnummer == 100);
+                    .FirstAsync(static mp => mp.Anvandare == "AL?" && mp.Menyvalsnummer == 100, TestContext.CancellationToken);
                 Assert.AreEqual("Huvudbok", loadedMenyPers.Menyval?.MenyvalNamn);
             }
         }
@@ -583,8 +584,8 @@ namespace AdministrationDB.Tests
             List<HuvudbokOversiktView> initialledgerRows;
             using (var db = CreateContext())
             {
-                initialKonton = await db.Konton.CountAsync();
-                initialledgerRows = await db.HuvudbokOversikt.ToListAsync();
+                initialKonton = await db.Konton.CountAsync(TestContext.CancellationToken);
+                initialledgerRows = await db.HuvudbokOversikt.ToListAsync(TestContext.CancellationToken);
                 var konto1510 = new Konto { Kontonummer = "1510?", Benamning = "Kundfordringar", Arsredovisningsrad = "1510" };
                 var konto3010 = new Konto { Kontonummer = "3010?", Benamning = "Försäljning", Arsredovisningsrad = "3010" };
                 var kb = new Kostnadsstalle { KostnadsstalleId = "S1", Beskrivning = "Stockholm" };
@@ -612,26 +613,26 @@ namespace AdministrationDB.Tests
                     new Personal { Signatur = "EH", Fornamn = "Erik", Efternamn = "Hartler?" }
                 );
 
-                await db.SaveChangesAsync();
+                await db.SaveChangesAsync(TestContext.CancellationToken);
             }
             
             using (var db = CreateContext())
             {
                 
                
-                var ledgerRows = await db.HuvudbokOversikt.ToListAsync();
+                var ledgerRows = await db.HuvudbokOversikt.ToListAsync(TestContext.CancellationToken);
                 Assert.HasCount(initialledgerRows.Count + 2, ledgerRows);
                 Assert.AreEqual(12500.0, ledgerRows[0].NettoKr);
                 Assert.AreEqual(-12500.0, ledgerRows[1].NettoKr);
                 Assert.AreEqual(0.0, ledgerRows.Sum(static r => r.NettoKr), "General ledger voucher must balance to zero.");
 
-                var lookupKonton = await db.LookupKonton.ToListAsync();
+                var lookupKonton = await db.LookupKonton.ToListAsync(TestContext.CancellationToken);
                 Assert.HasCount(initialKonton+2, lookupKonton);
 
-                var lookupKund = await db.LookupKunder.FirstOrDefaultAsync(k=>k.Kundnamn== "Testkund AB?");
+                var lookupKund = await db.LookupKunder.FirstOrDefaultAsync(k=>k.Kundnamn== "Testkund AB?", TestContext.CancellationToken);
                 Assert.IsNotNull(lookupKund);
 
-                var lookupPersonal = await db.LookupPersonalFullNamn.FirstOrDefaultAsync(p=>p.Namn== "Erik Hartler?");
+                var lookupPersonal = await db.LookupPersonalFullNamn.FirstOrDefaultAsync(p=>p.Namn== "Erik Hartler?", TestContext.CancellationToken);
                 Assert.IsNotNull(lookupPersonal);
             }
         }
@@ -652,8 +653,10 @@ namespace AdministrationDB.Tests
 
             await Assert.ThrowsExactlyAsync<DbUpdateException>(async () =>
             {
-                await db.SaveChangesAsync();
+                await db.SaveChangesAsync(TestContext.CancellationToken);
             });
         }
+
+        public TestContext TestContext { get; set; }
     }
 }

@@ -4,12 +4,13 @@ namespace EfData.Models
 {
     public partial class Personal
     {
-        private static List<Personalfunktion> personalfunktioner = new List<Personalfunktion>
-            {
+        private static readonly List<Personalfunktion> personalfunktioner =
+            [
                 new() { PersonalfunktionId = "EKO", Beskrivning = "Ekonomi" },
                 new() { PersonalfunktionId = "SAL", Beskrivning = "Sälj" },
                 new() { PersonalfunktionId = "KONS", Beskrivning = "Konsult hos kund" },
-            };
+            ];
+
         public static List<Personal> Population()
         {
             return

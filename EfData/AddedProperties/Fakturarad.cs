@@ -4,15 +4,41 @@ namespace EfData.Models
 {
     public partial class Fakturarad
     {
+        public static List<Fakturarad> Population()
+        {
+            var fakturor = Faktura.Population();
+            var enheter= Models.Enhet.Population();
+            var produkter = Models.Produkt.Population();
+
+            var items = new List<Fakturarad>();
+            int itemNumber = 1;
+            foreach(Faktura faktura in fakturor)
+            {
+                foreach(var enhet in enheter)
+                {
+                    int antal = 1;
+                    foreach(var produkt in produkter)
+                    {
+                        items.Add(new Fakturarad()
+                        {
+                            Fakturanummer = faktura.Fakturanummer,
+                            Radnummer = itemNumber++,
+                            ProduktTjanst = produkt.Beskrivning,
+                            Enhet = enhet.Kod,
+                            Enhetspris = produkt.Enhetspris ,
+                            Antal = antal,
+                            SummaKr = produkt.Enhetspris* antal
+                        });
+                        antal++;
+                    }
+                }
+            }
+            return items;
+        }
         public static void SeedData(ModelBuilder modelBuilder)
         {
-            var items = new List<Fakturarad>
-            {
-                new() { Fakturanummer = 101, Radnummer = 1, ProduktTjanst = "Byggkonsultation", Enhet = "Timmar", Enhetspris = 1000, Antal = 10, SummaKr = 10000 },
-                new() { Fakturanummer = 102, Radnummer = 1, ProduktTjanst = "Projektarbete", Enhet = "Timmar", Enhetspris = 1000, Antal = 5, SummaKr = 5000 },
-                new() { Fakturanummer = 103, Radnummer = 1, ProduktTjanst = "Besiktning", Enhet = "Styck", Enhetspris = 7500, Antal = 1, SummaKr = 7500 }
-            };
-            modelBuilder.Entity<Fakturarad>().HasData(items);
+            modelBuilder.Entity<Fakturarad>().HasData(Population());
+            Console.WriteLine($"Added {Population().Count} {typeof(Fakturarad).Name}");
         }
     }
 }

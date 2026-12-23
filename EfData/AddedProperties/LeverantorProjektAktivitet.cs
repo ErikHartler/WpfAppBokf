@@ -6,10 +6,21 @@ namespace EfData.Models
     {
         public static List<LeverantorProjektAktivitet> Population()
         {
-            return
-            [
-                new() { Projektnummer = 4001, Aktivitetsnummer = 1, Leverantorsnummer = 2001, StartFrom = "2026-01-10", TillOchMed = "2026-12-31"},
-            ];
+            var items = new List<LeverantorProjektAktivitet>();
+            int aktivitetsnummer = 1;
+            int projektnummer = 1;
+            foreach (var leverantor in Leverantor.Population())
+            {
+                items.Add(new LeverantorProjektAktivitet
+                {
+                    Projektnummer = projektnummer++,
+                    Aktivitetsnummer = aktivitetsnummer++,
+                    Leverantorsnummer = leverantor.Leverantorsnummer,
+                    StartFrom = "2026-01-10",
+                    TillOchMed = "2026-12-31"
+                });
+            }
+            return items;
         }
         public static void SeedData(ModelBuilder modelBuilder)
         {

@@ -12,54 +12,34 @@ namespace EfData.Models
 
         public static List<Faktura> Population()
         {
-            return
-            [
-                new(){
-                    Fakturanummer = 100,
-                    Fakturadatum = DateTime.Parse("2025-01-10"),
-                    Forfallodatum = DateTime.Parse("2025-02-10"),
-                    Kundnummer = _kund.Kundnummer,
+            int initialFakturaNummer = 100;
+            int initialMonths = 1;
+            var kunder = Kund.Population();
+            var items = new List<Faktura>();
+            foreach (Kund kund in kunder)
+            {
+                items.Add(new Faktura()
+                {
+                    Fakturanummer = initialFakturaNummer++,
+                    Fakturadatum = DateTime.Parse("2025-01-10").AddMonths(initialMonths++),
+                    Forfallodatum = DateTime.Parse("2025-02-10").AddMonths(initialMonths++),
+                    Kundnummer = kund.Kundnummer,
                     BeloppInklMomsKr = 10000.0,
                     BetaltKr = 10000.0,
                     UtestaendeFordr = 0.0
-                },
-                new(){
-                    Fakturanummer = 101,
-                    Fakturadatum = DateTime.Parse("2025-01-10"),
-                    Forfallodatum = DateTime.Parse("2025-02-10"),
+                });
+                items.Add(new Faktura()
+                {
+                    Fakturanummer = initialFakturaNummer++,
+                    Fakturadatum = DateTime.Parse("2025-01-11"),
+                    Forfallodatum = DateTime.Parse("2025-02-11"),
                     Kundnummer = _kund.Kundnummer,
                     BeloppInklMomsKr = 7500.0,
                     BetaltKr = 7500.0,
                     UtestaendeFordr = 2500.0
-                },
-                new(){
-                    Fakturanummer = 102,
-                    Fakturadatum = DateTime.Parse("2025-01-10"),
-                    Forfallodatum = DateTime.Parse("2025-02-10"),
-                    Kundnummer = _kund.Kundnummer,
-                    BeloppInklMomsKr = 5000.0,
-                    BetaltKr = 5000.0,
-                    UtestaendeFordr = 0.0
-                },
-                new(){
-                    Fakturanummer = 103,
-                    Fakturadatum = DateTime.Parse("2025-01-10"),
-                    Forfallodatum = DateTime.Parse("2025-02-10"),
-                    Kundnummer = _kund.Kundnummer,
-                    BeloppInklMomsKr = 5000.0,
-                    BetaltKr = 5000.0,
-                    UtestaendeFordr = 0.0
-                },
-                new(){
-                    Fakturanummer = 104,
-                    Fakturadatum = DateTime.Parse("2025-01-10"),
-                    Forfallodatum = DateTime.Parse("2025-02-10"),
-                    Kundnummer = _kund.Kundnummer,
-                    BeloppInklMomsKr = 5000.0,
-                    BetaltKr = 0.0,
-                    UtestaendeFordr = 5000.0
-                }
-            ];
+                });
+            }
+            return items;
         }
         public static void SeedData(ModelBuilder modelBuilder)
         {

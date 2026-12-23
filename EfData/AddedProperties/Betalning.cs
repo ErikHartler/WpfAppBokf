@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using System.Runtime.InteropServices;
 
 namespace EfData.Models
 {
@@ -6,32 +7,34 @@ namespace EfData.Models
     {
         public static List<Betalning> Population()
         {
-            return
-            [
-                new()
+            var initialPayment =DateTime.Parse("2026-01-10");
+            var days = 0;
+            var items = new List<Betalning>();
+            {
+                foreach (Faktura faktura in Faktura.Population())
                 {
-                    Transdatum = "2026-02-10",
-                    Betalsatt = "Pg",
-                    Gironr = 101,
-                    Inbetalning = 10000,
-                    Kundnr = 3001,
-                    Kundfakturanr = 101,
-                    Registreringsdatum = "2026-02-10",
-                    RegistreradAv = "Admin"
-                },
-                new()
-                {
-                    Transdatum = "2020-02-10",
-                    Betalsatt = "Bg",
-                    Gironr = 102,
-                    Inbetalning = 1000,
-                    Kundnr = 3001,
-                    Kundfakturanr = 102,
-                    Registreringsdatum = "2020-02-10",
-                    RegistreradAv = "Admin"
-                }
-            ];
+                    foreach (Betalsatt betalsatt in Models.Betalsatt.Population())
+                    {
+                        items.Add(new Betalning()
+                            {
+                                Transdatum = initialPayment.AddDays(days++).AddDays(-1),
+                                Betalsatt = betalsatt.Kod,
+                                Gironr = 100,
+                                Inbetalning = 10000,
+                                Kundnr = faktura.Kundnummer,
+                                Kundfakturanr = faktura.Fakturanummer,
+                                Registreringsdatum = initialPayment.AddDays(days++),
+                                Utbetalning = 100,
+                                RegistreradAv = "Admin",
+                            }
+                        );
+                    }
+                }  
+            }
+            return items;
         }
+
+            
         public static void SeedData(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Betalning>().HasData(Population());

@@ -6,10 +6,29 @@ namespace EfData.Models
     {
         public static List<KontaktpersonLeverantor> Population()
         {
-            return
-            [
-               new() { Leverantorsnummer = 2001, Radnummer = 1, Fornamn = "Kim", Efternamn = "Dahl", TelefonDirekt = "08-555 0102" }
-            ];
+            var items = new List<KontaktpersonLeverantor>();
+            foreach (var leverantor in Leverantor.Population())
+            {
+                int radnr = 1;
+                items.Add(new KontaktpersonLeverantor
+                {
+                    Leverantorsnummer = leverantor.Leverantorsnummer,
+                    Radnummer = radnr,
+                    Fornamn = $"Sara{leverantor.Leverantorsnummer} {radnr}",
+                    Efternamn = "Berg",
+                    TelefonDirekt = $"08-555 010{radnr}"
+                });
+                radnr++;
+                items.Add(new KontaktpersonLeverantor
+                {
+                    Leverantorsnummer = leverantor.Leverantorsnummer,
+                    Radnummer = radnr,
+                    Fornamn = $"Alex{leverantor.Leverantorsnummer} {radnr}",
+                    Efternamn = "Holm",
+                    TelefonDirekt = $"08-555 010{radnr}"
+                });
+            }
+            return items;
         }
         public static void SeedData(ModelBuilder modelBuilder)
         {

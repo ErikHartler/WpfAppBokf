@@ -6,11 +6,32 @@ namespace EfData.Models
     {
         public static List<KontaktpersonKund> Population()
         {
-            return
-            [
-               new() { Kundnummer = 3001, Radnummer = 1, Fornamn = "Sara", Efternamn = "Berg", TelefonDirekt = "08-555 0101" },
-               new() { Kundnummer = 3002, Radnummer = 1, Fornamn = "Alex", Efternamn = "Ek" }
-            ];
+            var items = new List<KontaktpersonKund>();
+            foreach (var kund in Kund.Population())
+            {
+                int radnr = 1;
+                items.Add(new KontaktpersonKund
+                {
+                    Kundnummer = kund.Kundnummer,
+                    Radnummer = radnr,
+                    Fornamn = $"Sara{kund.Kundnummer} {radnr}",
+                    Efternamn = "Berg",
+                    TelefonDirekt = $"08-555 010{radnr}"
+                });
+                radnr++; 
+                items.Add(new KontaktpersonKund
+                {
+                    Kundnummer = kund.Kundnummer,
+                    Radnummer = radnr,
+                    Fornamn = $"Alex{kund.Kundnummer} {radnr}",
+                    Efternamn = "Holm",
+                    TelefonDirekt = $"08-555 010{radnr}"
+                });
+
+            }
+            return items;
+
+           
         }
         public static void SeedData(ModelBuilder modelBuilder)
         {

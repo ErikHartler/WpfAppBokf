@@ -7,7 +7,7 @@ namespace EfData.Models
     [PrimaryKey(nameof(Transdatum), nameof(Betalsatt), nameof(Gironr))]
     public partial class Betalning
     {
-        public string Transdatum { get; set; } = string.Empty;
+        public DateTime Transdatum { get; set; } 
         public string Betalsatt { get; set; } = string.Empty;
         public int Gironr { get; set; }
         public double? Inbetalning { get; set; }
@@ -16,7 +16,7 @@ namespace EfData.Models
         public int? Kundfakturanr { get; set; }
         public int? Leverantorsnr { get; set; }
         public int? Levfakturanr { get; set; }
-        public string? Registreringsdatum { get; set; }
+        public DateTime? Registreringsdatum { get; set; }
         public string? RegistreradAv { get; set; }
     }
 }
